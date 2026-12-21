@@ -92,7 +92,7 @@ Every refresh, ClaudioStat runs your installed Claude Code once, headless, and s
 - Claude Code uses its own login. **Sign In** runs `claude auth login`, which finishes in your browser, and removing a profile runs `claude auth logout`. ClaudioStat never sees or stores a credential. It keeps only each profile's email, from `claude auth status`, to name it.
 - Hooks, plugins and MCP servers are off for that run, and no session is saved.
 - To know when Claude Code is writing a reply, it watches the session files in `~/.claude/projects` and in each shown profile's folder, and reads the end of the one that changed. It keeps and sends nothing.
-- **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, a notification says so once; clicking it offers Update Now.
+- **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, a notification says so once; clicking it offers Update Now. Before you choose, the question lists what's new in each version since yours, in the app's language.
 - Only one copy runs at a time: opening another one, say from the DMG, quits the copy already running.
 
 <details>
@@ -150,9 +150,11 @@ To try a change, run `./run.sh`. It builds a debug copy in `/tmp/claudiostat-run
 
 `./run.sh -testNotifications YES` also shows every notification, to check how they read: the update notice, offering the next version, then Week at 80% and 90% and each limit reached, 8 seconds apart. The installed app does the same with `open -a ClaudioStat --args -testNotifications YES` once quit.
 
-CI builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, and fails a pull request that changes the app without raising its version in `Info.plist`.
+CI builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without raising its version in `Info.plist`, and fails one whose version has no release notes.
 
-`./release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. `./release.sh --url` also makes the permanent url.zolfer.com download link.
+Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
+
+`./release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of the newest 20 versions (betas only in a beta), which the app shows before it updates. `./release.sh --url` also makes the permanent url.zolfer.com download link.
 
 Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. GitHub's Mac runs `./release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
 
