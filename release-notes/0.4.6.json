@@ -1,0 +1,16 @@
+{
+  "version": "0.4.6",
+  "date": "2026-10-01",
+  "de": ["Behoben: Tempo erschien in der Menüleiste allein, bevor es einen ersten Messwert gab. Tempo steht jetzt nur noch neben Woche."],
+  "en": ["Fixed Pace showing up alone in the menu bar before the first reading. Pace now appears only next to Week."],
+  "es": ["Corregido: Ritmo aparecía solo en la barra de menús antes de la primera lectura. Ahora aparece únicamente junto a Semana."],
+  "fr": ["Correction : Rythme apparaissait seul dans la barre des menus avant la première lecture. Il n’apparaît plus qu’à côté de Semaine."],
+  "it": ["Corretto: Ritmo compariva da solo nella barra dei menu prima della prima lettura. Ora compare solo accanto a Settimana."],
+  "ja": ["最初の読み取りの前に、ペースだけがメニューバーに表示される問題を修正しました。ペースは週間の隣にだけ表示されます。"],
+  "ko": ["첫 측정 전에 속도만 메뉴 막대에 따로 나타나던 문제를 고쳤습니다. 속도는 이제 주간 옆에만 표시됩니다."],
+  "pl": ["Naprawiono: Tempo pojawiało się samo na pasku menu przed pierwszym odczytem. Teraz pojawia się tylko obok Tygodnia."],
+  "pt": ["Corrigido: Ritmo aparecia sozinho na barra de menus antes da primeira leitura. Agora ele aparece só ao lado de Semana."],
+  "ru": ["Исправлено: «Темп» появлялся в строке меню один, до первого считывания. Теперь он показывается только рядом с «Неделей»."],
+  "uk": ["Виправлено: «Темп» з’являвся в рядку меню сам, до першого зчитування. Тепер він показується лише поруч із «Тижнем»."],
+  "zh": ["修复了首次读取之前菜单栏单独出现“速度”的问题。现在速度只会出现在“本周”旁边。"]
+}

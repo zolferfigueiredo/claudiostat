@@ -1,0 +1,16 @@
+{
+  "version": "0.3.3",
+  "date": "2026-09-30",
+  "de": ["Ist ein Update verfügbar, sendet ClaudioStat jetzt eine Mitteilung statt eines Hinweisfensters. Klicke darauf, um zu aktualisieren."],
+  "en": ["When an update is available, ClaudioStat now sends a notification instead of an alert. Click it to update."],
+  "es": ["Cuando hay una actualización, ClaudioStat ahora envía una notificación en lugar de un aviso. Haz clic en ella para actualizar."],
+  "fr": ["Quand une mise à jour est disponible, ClaudioStat envoie désormais une notification au lieu d’une alerte. Cliquez dessus pour mettre à jour."],
+  "it": ["Quando c’è un aggiornamento, ClaudioStat ora invia una notifica invece di un avviso. Fai clic su di essa per aggiornare."],
+  "ja": ["アップデートがあると、ClaudioStat は警告ではなく通知でお知らせします。通知をクリックするとアップデートできます。"],
+  "ko": ["업데이트가 있으면 이제 알림창 대신 알림으로 알려 줍니다. 알림을 클릭하면 업데이트할 수 있습니다."],
+  "pl": ["Gdy jest dostępne uaktualnienie, ClaudioStat wysyła teraz powiadomienie zamiast okna z komunikatem. Kliknij je, aby uaktualnić."],
+  "pt": ["Quando há uma atualização, o ClaudioStat agora envia uma notificação em vez de um alerta. Clique nela para atualizar."],
+  "ru": ["Когда доступно обновление, ClaudioStat теперь присылает уведомление вместо окна с предупреждением. Нажмите на него, чтобы обновить."],
+  "uk": ["Коли доступне оновлення, ClaudioStat тепер надсилає сповіщення замість вікна з попередженням. Натисніть на нього, щоб оновити."],
+  "zh": ["有可用更新时，ClaudioStat 现在会发出通知，而不是弹出提示框。点按通知即可更新。"]
+}

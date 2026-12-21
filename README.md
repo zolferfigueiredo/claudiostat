@@ -154,7 +154,7 @@ CI builds and tests every pull request on macOS, counting any compiler warning a
 
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
-`./release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of the newest 20 versions (betas only in a beta), which the app shows before it updates. `./release.sh --url` also makes the permanent url.zolfer.com download link.
+`./release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of every version (betas only in a beta), which the app shows before it updates. `./release.sh --url` also makes the permanent url.zolfer.com download link.
 
 Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. GitHub's Mac runs `./release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
 

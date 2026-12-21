@@ -1,0 +1,64 @@
+{
+  "version": "0.4.3",
+  "date": "2026-10-01",
+  "de": [
+    "Symbol und Zahlen in der Menüleiste bleiben auf den Displays, die du gerade nicht nutzt, gut sichtbar.",
+    "Wenn du eine zweite Kopie von ClaudioStat im selben Account öffnest, wird die erste beendet, sodass immer nur eine läuft.",
+    "„Pausieren, wenn Claude geschlossen ist“ zählt jetzt auch eine Claude-Code-Sitzung im Terminal als geöffnet."
+  ],
+  "en": [
+    "The icon and numbers in the menu bar stay bright on the displays you’re not using.",
+    "Opening a second copy of ClaudioStat in the same account quits the first one, so only one runs at a time.",
+    "Pause when Claude is closed now counts a Claude Code session in Terminal as open."
+  ],
+  "es": [
+    "El icono y los números de la barra de menús se ven bien también en las pantallas que no estás usando.",
+    "Si abres una segunda copia de ClaudioStat en la misma cuenta, se cierra la primera, así que solo hay una a la vez.",
+    "Pausar con Claude cerrado ahora considera abierta una sesión de Claude Code en Terminal."
+  ],
+  "fr": [
+    "L’icône et les chiffres de la barre des menus restent bien visibles sur les écrans que vous n’utilisez pas.",
+    "Ouvrir une deuxième copie de ClaudioStat dans le même compte quitte la première : une seule tourne à la fois.",
+    "Pause si Claude est fermé considère désormais qu’une session Claude Code dans Terminal est ouverte."
+  ],
+  "it": [
+    "L’icona e i numeri nella barra dei menu restano ben visibili anche sugli schermi che non stai usando.",
+    "Aprire una seconda copia di ClaudioStat nello stesso account chiude la prima, così ne resta in esecuzione una sola.",
+    "Pausa con Claude chiuso ora considera aperta una sessione di Claude Code nel Terminale."
+  ],
+  "ja": [
+    "使っていないディスプレイのメニューバーでも、アイコンと数字がはっきり見えるようになりました。",
+    "同じユーザで ClaudioStat をもう 1 つ開くと最初のものが終了し、常に 1 つだけが動作します。",
+    "「Claude を閉じているときは一時停止」で、ターミナルでの Claude Code のセッションも「開いている」と見なされるようになりました。"
+  ],
+  "ko": [
+    "사용하지 않는 디스플레이의 메뉴 막대에서도 아이콘과 숫자가 또렷하게 보입니다.",
+    "같은 사용자 계정에서 ClaudioStat을 하나 더 열면 먼저 열린 것이 종료되어, 항상 하나만 실행됩니다.",
+    "'Claude가 닫혀 있으면 일시 정지'가 이제 터미널에서 실행 중인 Claude Code 세션도 열려 있는 것으로 봅니다."
+  ],
+  "pl": [
+    "Ikona i liczby na pasku menu są dobrze widoczne także na ekranach, z których nie korzystasz.",
+    "Otwarcie drugiej kopii ClaudioStat na tym samym koncie zamyka pierwszą, więc działa zawsze tylko jedna.",
+    "Opcja „Wstrzymaj, gdy Claude jest zamknięty” uznaje teraz za otwartą także sesję Claude Code w Terminalu."
+  ],
+  "pt": [
+    "O ícone e os números na barra de menus continuam bem visíveis nas telas que você não está usando.",
+    "Abrir uma segunda cópia do ClaudioStat na mesma conta encerra a primeira, então só uma roda por vez.",
+    "Pausar com o Claude fechado agora considera aberta uma sessão do Claude Code no Terminal."
+  ],
+  "ru": [
+    "Значок и цифры в строке меню остаются яркими и на дисплеях, которыми вы сейчас не пользуетесь.",
+    "Если открыть вторую копию ClaudioStat в той же учётной записи, первая закроется, так что работает всегда только одна.",
+    "«Пауза, когда Claude закрыт» теперь считает открытой и сессию Claude Code в Терминале."
+  ],
+  "uk": [
+    "Іконка й цифри в рядку меню залишаються яскравими і на дисплеях, якими ви зараз не користуєтеся.",
+    "Якщо відкрити другу копію ClaudioStat в тому самому обліковому записі, перша закриється, тож працює завжди лише одна.",
+    "«Пауза, коли Claude закрито» тепер вважає відкритою і сесію Claude Code в Терміналі."
+  ],
+  "zh": [
+    "在你没有使用的显示器上，菜单栏里的图标和数字也保持清晰明亮。",
+    "在同一用户下打开第二个 ClaudioStat 时，第一个会退出，因此始终只运行一个。",
+    "“Claude 关闭时暂停”现在也会把终端里的 Claude Code 会话视为已打开。"
+  ]
+}

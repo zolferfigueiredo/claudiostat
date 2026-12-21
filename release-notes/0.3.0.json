@@ -1,0 +1,76 @@
+{
+  "version": "0.3.0",
+  "date": "2026-09-30",
+  "de": [
+    "Mitteilungen, wenn ein Limit erreicht ist, wenn es zurückgesetzt wird und wenn deine Woche 80% und 90% erreicht.",
+    "Das Menü zeigt, wenn ein Update verfügbar ist, und sagt dir nach dem Aktualisieren Bescheid.",
+    "Updates werden nur installiert, wenn sie vom selben Entwickler signiert sind.",
+    "Wenn du ClaudioStat erneut öffnest, erscheint sein Menü, auch wenn die Notch das Symbol verdeckt."
+  ],
+  "en": [
+    "Notifications when a limit is reached, when it resets, and when your week hits 80% and 90%.",
+    "The menu shows when an update is available, and tells you after you update.",
+    "Updates install only when they’re signed by the same developer.",
+    "Opening ClaudioStat again shows its menu, even when the notch hides the icon."
+  ],
+  "es": [
+    "Notificaciones cuando se alcanza un límite, cuando se reinicia y cuando tu semana llega al 80% y al 90%.",
+    "El menú muestra cuándo hay una actualización disponible y te avisa después de actualizar.",
+    "Las actualizaciones solo se instalan si están firmadas por el mismo desarrollador.",
+    "Al volver a abrir ClaudioStat se muestra su menú, incluso cuando el notch oculta el icono."
+  ],
+  "fr": [
+    "Notifications quand une limite est atteinte, quand elle est réinitialisée et quand votre semaine atteint 80% et 90%.",
+    "Le menu indique quand une mise à jour est disponible et vous le confirme après la mise à jour.",
+    "Les mises à jour ne s’installent que si elles sont signées par le même développeur.",
+    "Rouvrir ClaudioStat affiche son menu, même quand l’encoche cache l’icône."
+  ],
+  "it": [
+    "Notifiche quando un limite viene raggiunto, quando si azzera e quando la tua settimana arriva all’80% e al 90%.",
+    "Il menu mostra quando è disponibile un aggiornamento e te lo conferma dopo l’aggiornamento.",
+    "Gli aggiornamenti si installano solo se sono firmati dallo stesso sviluppatore.",
+    "Riaprendo ClaudioStat si mostra il suo menu, anche quando il notch nasconde l’icona."
+  ],
+  "ja": [
+    "制限に到達したとき、制限がリセットされたとき、週間が 80% と 90% に達したときに通知が届きます。",
+    "アップデートがあるとメニューに表示され、アップデート後にもお知らせします。",
+    "アップデートは、同じ開発元が署名したものだけをインストールします。",
+    "ClaudioStat をもう一度開くとメニューが表示されます。ノッチでアイコンが隠れていても大丈夫です。"
+  ],
+  "ko": [
+    "한도에 도달했을 때, 한도가 재설정될 때, 주간이 80%와 90%에 이를 때 알림을 받습니다.",
+    "업데이트가 있으면 메뉴에 표시되고, 업데이트한 뒤에도 알려 줍니다.",
+    "같은 개발자가 서명한 업데이트만 설치됩니다.",
+    "ClaudioStat을 다시 열면 노치가 아이콘을 가려도 메뉴가 표시됩니다."
+  ],
+  "pl": [
+    "Powiadomienia, gdy limit zostanie osiągnięty, gdy się zresetuje i gdy twój tydzień dojdzie do 80% i 90%.",
+    "Menu pokazuje, że jest dostępne uaktualnienie, i informuje cię po jego zakończeniu.",
+    "Uaktualnienia instalują się tylko wtedy, gdy są podpisane przez tego samego programistę.",
+    "Ponowne otwarcie ClaudioStat pokazuje jego menu, nawet gdy wcięcie ekranu zasłania ikonę."
+  ],
+  "pt": [
+    "Notificações quando um limite é atingido, quando é reiniciado e quando sua semana chega a 80% e 90%.",
+    "O menu mostra quando há uma atualização disponível e avisa você depois de atualizar.",
+    "As atualizações só são instaladas quando assinadas pelo mesmo desenvolvedor.",
+    "Abrir o ClaudioStat de novo mostra o menu, mesmo quando o notch esconde o ícone."
+  ],
+  "ru": [
+    "Уведомления, когда лимит исчерпан, когда он сброшен и когда ваша неделя достигает 80% и 90%.",
+    "Меню показывает, когда доступно обновление, и сообщает о его завершении.",
+    "Обновления устанавливаются, только если они подписаны тем же разработчиком.",
+    "Если открыть ClaudioStat снова, появится его меню, даже когда вырез экрана скрывает значок."
+  ],
+  "uk": [
+    "Сповіщення, коли ліміт вичерпано, коли його скинуто і коли ваш тиждень сягає 80% і 90%.",
+    "Меню показує, коли доступне оновлення, і повідомляє про його завершення.",
+    "Оновлення встановлюються, лише якщо їх підписав той самий розробник.",
+    "Якщо відкрити ClaudioStat знову, з’явиться його меню, навіть коли виріз екрана ховає іконку."
+  ],
+  "zh": [
+    "达到限额、限额重置，以及本周用量达到 80% 和 90% 时，都会发出通知。",
+    "有可用更新时，菜单会提示你；更新完成后也会告诉你。",
+    "只有由同一开发者签名的更新才会安装。",
+    "再次打开 ClaudioStat 会显示它的菜单，即使刘海遮住了图标也一样。"
+  ]
+}

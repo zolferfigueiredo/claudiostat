@@ -1,0 +1,52 @@
+{
+  "version": "0.11.1",
+  "date": "2026-11-20",
+  "de": [
+    "Im DMG-Fenster steht jeder Name auf einem hellen Kasten, damit er auch im Dunkelmodus lesbar ist.",
+    "Wenn du eine Beta nutzt, zeigt „Über“ einen Schalter „Nach Betaversionen suchen“, standardmäßig an. Ist er an, bietet die Update-Suche die neueste Beta oder Version an."
+  ],
+  "en": [
+    "In the DMG window, each name sits on a light box, so it reads in Dark Mode too.",
+    "While you run a beta, About shows a Check for beta releases switch, on by default. On, the update check offers the newest beta or release."
+  ],
+  "es": [
+    "En la ventana del DMG, cada nombre va sobre un recuadro claro, para que se lea también en modo oscuro.",
+    "Si usas una beta, Acerca de muestra un interruptor Buscar versiones beta, activado de fábrica. Si está activado, la búsqueda de actualizaciones ofrece la beta o la versión más reciente."
+  ],
+  "fr": [
+    "Dans la fenêtre du DMG, chaque nom est posé sur un cadre clair, pour rester lisible aussi en mode sombre.",
+    "Si vous utilisez une bêta, À propos affiche un interrupteur Rechercher les versions bêta, activé par défaut. Activé, la recherche de mises à jour propose la bêta ou la version la plus récente."
+  ],
+  "it": [
+    "Nella finestra del DMG, ogni nome si trova su un riquadro chiaro, così si legge bene anche in modalità scura.",
+    "Se usi una beta, Info mostra un interruttore Cerca versioni beta, attivo di default. Quando è attivo, la ricerca di aggiornamenti propone la beta o la versione più recente."
+  ],
+  "ja": [
+    "DMG のウインドウでは、各名前が明るい色の枠の上に表示され、ダークモードでも読みやすくなりました。",
+    "ベータ版を使っているとき、「情報」に「ベータ版を確認」スイッチが表示され、初期状態ではオンです。オンのあいだ、アップデートの確認では最新のベータ版または正式版が提示されます。"
+  ],
+  "ko": [
+    "DMG 창에서 각 이름이 밝은 상자 위에 표시되어 다크 모드에서도 읽기 쉽습니다.",
+    "베타 버전을 쓰는 동안 '정보'에 '베타 버전 확인' 스위치가 나타나며, 기본값은 켜짐입니다. 켜 두면 업데이트 확인에서 최신 베타 또는 정식 버전을 안내합니다."
+  ],
+  "pl": [
+    "W oknie DMG każda nazwa znajduje się na jasnym polu, więc czytelna jest także w trybie ciemnym.",
+    "Gdy używasz wersji beta, Informacje pokazują przełącznik Sprawdzaj wersje beta, domyślnie włączony. Gdy jest włączony, sprawdzanie uaktualnień proponuje najnowszą wersję beta lub zwykłą."
+  ],
+  "pt": [
+    "Na janela do DMG, cada nome fica sobre uma caixa clara, para ser legível também no modo escuro.",
+    "Quando você usa uma beta, Sobre mostra uma chave Buscar versões beta, ligada por padrão. Ligada, a busca de atualizações oferece a beta ou a versão mais recente."
+  ],
+  "ru": [
+    "В окне DMG каждое имя стоит на светлой плашке, так что оно читается и в тёмной теме.",
+    "Если вы используете бета-версию, в «О программе» появляется переключатель «Проверять бета-версии», по умолчанию включённый. Когда он включён, проверка обновлений предлагает самую новую бета-версию или релиз."
+  ],
+  "uk": [
+    "У вікні DMG кожна назва стоїть на світлій плашці, тож вона читається і в темній темі.",
+    "Якщо ви користуєтеся бета-версією, у «Про програму» з’являється перемикач «Перевіряти бета-версії», за замовчуванням увімкнений. Коли він увімкнений, перевірка оновлень пропонує найновішу бета-версію або реліз."
+  ],
+  "zh": [
+    "DMG 窗口里的每个名称都放在浅色底框上，深色模式下也能看清。",
+    "使用测试版时，“关于”里会出现“检查测试版”开关，默认开启。开启后，检查更新会提供最新的测试版或正式版。"
+  ]
+}

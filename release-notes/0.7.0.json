@@ -1,0 +1,64 @@
+{
+  "version": "0.7.0",
+  "date": "2026-10-21",
+  "de": [
+    "Wenn Claude die Nutzungsabfragen pausiert, bleiben die letzten Zahlen abgeblendet in der Menüleiste, und ClaudioStat wartet 25 Minuten, bevor es wieder fragt. „Aktualisieren“ fragt weiterhin sofort.",
+    "Das Menü sagt dann „Claude hat die Nutzungsabfragen pausiert. Erneut anmelden…“ und nennt die Zeit des nächsten Versuchs. Ein Klick öffnet die Anmeldung für dasselbe Profil.",
+    "Das Intervall von 30 Sekunden entfällt, weil Claude Code seine Antwort eine Minute lang wiederverwendet. Ein gespeicherter Wert von 30 Sekunden wird zu 3 Minuten."
+  ],
+  "en": [
+    "When Claude pauses usage checks, the last numbers stay on the bar, faded, and ClaudioStat waits 25 minutes before it asks again. Refresh still asks right away.",
+    "The menu then says “Claude paused usage checks. Sign in again…” with the time of the next try. A click opens Sign In for the same profile.",
+    "The 30 seconds refresh rate is gone, because Claude Code reuses its answer for a minute. A saved 30 seconds becomes 3 minutes."
+  ],
+  "es": [
+    "Cuando Claude pausa las consultas de uso, los últimos números se quedan en la barra, atenuados, y ClaudioStat espera 25 minutos antes de volver a preguntar. Actualizar sigue preguntando al instante.",
+    "El menú entonces dice «Claude pausó las consultas de uso. Volver a iniciar sesión…» e indica la hora del próximo intento. Un clic abre el inicio de sesión del mismo perfil.",
+    "Se quitó la frecuencia de 30 segundos, porque Claude Code reutiliza su respuesta durante un minuto. Si tenías 30 segundos, pasa a 3 minutos."
+  ],
+  "fr": [
+    "Quand Claude suspend les vérifications d’utilisation, les derniers chiffres restent dans la barre, atténués, et ClaudioStat attend 25 minutes avant de redemander. Actualiser redemande toujours tout de suite.",
+    "Le menu affiche alors « Claude a suspendu les vérifications d’utilisation. Se reconnecter… » avec l’heure du prochain essai. Un clic ouvre la connexion pour le même profil.",
+    "La fréquence de 30 secondes disparaît, car Claude Code réutilise sa réponse pendant une minute. Un réglage enregistré à 30 secondes passe à 3 minutes."
+  ],
+  "it": [
+    "Quando Claude sospende i controlli di utilizzo, gli ultimi numeri restano nella barra, attenuati, e ClaudioStat aspetta 25 minuti prima di chiedere di nuovo. Aggiorna chiede comunque subito.",
+    "Il menu mostra allora “Claude ha sospeso i controlli di utilizzo. Accedi di nuovo…” con l’ora del prossimo tentativo. Un clic apre l’accesso per lo stesso profilo.",
+    "La frequenza di 30 secondi non c’è più, perché Claude Code riutilizza la sua risposta per un minuto. Se avevi scelto 30 secondi, passa a 3 minuti."
+  ],
+  "ja": [
+    "Claude が使用量の確認を一時停止すると、直前の数字が薄くなってバーに残り、ClaudioStat は 25 分待ってからもう一度確認します。「更新」はこれまでどおりすぐに確認します。",
+    "するとメニューに「Claude が使用量の確認を一時停止しました。もう一度サインイン…」と次の確認の時刻が表示され、クリックすると同じプロファイルのサインインが開きます。",
+    "Claude Code は 1 分間は同じ答えを使い回すため、30 秒の更新間隔はなくなりました。30 秒に設定していた場合は 3 分になります。"
+  ],
+  "ko": [
+    "Claude가 사용량 확인을 일시 중지하면 마지막 숫자가 흐리게 막대에 남고, ClaudioStat은 25분 기다린 뒤 다시 확인합니다. '새로 고침'은 이전처럼 바로 확인합니다.",
+    "그러면 메뉴에 'Claude가 사용량 확인을 일시 중지했습니다. 다시 로그인…'과 다음 시도 시각이 표시되고, 클릭하면 같은 프로필의 로그인이 열립니다.",
+    "Claude Code가 한 분 동안 같은 응답을 재사용하므로 30초 새로 고침 간격은 없어졌습니다. 30초로 설정해 둔 경우 3분으로 바뀝니다."
+  ],
+  "pl": [
+    "Gdy Claude wstrzyma sprawdzanie użycia, ostatnie liczby zostają na pasku, wyszarzone, a ClaudioStat czeka 25 minut, zanim zapyta ponownie. Odśwież nadal pyta od razu.",
+    "Menu pokazuje wtedy „Claude wstrzymał sprawdzanie użycia. Zaloguj się ponownie…” oraz godzinę następnej próby. Kliknięcie otwiera logowanie dla tego samego profilu.",
+    "Opcja 30 sekund zniknęła, bo Claude Code używa swojej odpowiedzi przez minutę. Zapisane 30 sekund zmienia się na 3 minuty."
+  ],
+  "pt": [
+    "Quando o Claude pausa as consultas de uso, os últimos números ficam na barra, esmaecidos, e o ClaudioStat espera 25 minutos antes de perguntar de novo. Atualizar continua perguntando na hora.",
+    "O menu então diz “O Claude pausou as consultas de uso. Entrar de novo…” e mostra a hora da próxima tentativa. Um clique abre a entrada para o mesmo perfil.",
+    "A frequência de 30 segundos saiu, porque o Claude Code reaproveita a resposta por um minuto. Quem tinha 30 segundos passa para 3 minutos."
+  ],
+  "ru": [
+    "Когда Claude приостанавливает проверку лимитов, последние цифры остаются в строке меню в приглушённом виде, а ClaudioStat ждёт 25 минут, прежде чем спросить снова. «Обновить» по-прежнему спрашивает сразу.",
+    "Тогда в меню появляется «Claude приостановил проверку лимитов. Войти снова…» и время следующей попытки. Нажатие открывает вход для того же профиля.",
+    "Интервал в 30 секунд убран, потому что Claude Code повторно использует свой ответ в течение минуты. Сохранённые 30 секунд заменяются на 3 минуты."
+  ],
+  "uk": [
+    "Коли Claude призупиняє перевірку лімітів, останні цифри залишаються в рядку меню приглушеними, а ClaudioStat чекає 25 хвилин, перш ніж спитати знову. «Оновити» як і раніше питає одразу.",
+    "Тоді в меню з’являється «Claude призупинив перевірку лімітів. Увійти знову…» і час наступної спроби. Натискання відкриває вхід для того самого профілю.",
+    "Інтервал у 30 секунд прибрано, бо Claude Code повторно використовує свою відповідь протягом хвилини. Збережені 30 секунд замінюються на 3 хвилини."
+  ],
+  "zh": [
+    "Claude 暂停用量查询时，最后的数字会以淡色保留在菜单栏，ClaudioStat 会等 25 分钟再查询。“刷新”仍会立即查询。",
+    "此时菜单会显示“Claude 暂停了用量查询。重新登录…”和下次尝试的时间，点按会为同一个个人资料打开登录。",
+    "30 秒的刷新间隔已移除，因为 Claude Code 会在一分钟内重复使用它的回答。已保存的 30 秒会变成 3 分钟。"
+  ]
+}

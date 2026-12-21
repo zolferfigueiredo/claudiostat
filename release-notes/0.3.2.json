@@ -1,0 +1,76 @@
+{
+  "version": "0.3.2",
+  "date": "2026-09-30",
+  "de": [
+    "Neu: Aktivität zeigen. Symbol oder Zahlen pulsieren, während Claude eine Antwort schreibt.",
+    "Das Budget hat jetzt den eigenen Buchstaben B, und das Budget pro Tag oder pro Stunde steht unter Daten.",
+    "Neu im Menü: Nutzungsdetails anzeigen blendet die Limit-Zeilen aus.",
+    "Beim Aktualisieren zeigt ein Fenster jeden Schritt und danach die Taste „Neu öffnen“, sobald die neue Version bereit ist."
+  ],
+  "en": [
+    "New Show activity: the icon or the numbers pulse while Claude is writing a reply.",
+    "Budget now has its own letter, B, and the budget per day or per hour moved into Data.",
+    "New in the menu: Show usage details hides the limit lines.",
+    "When you update, a window shows each step, then a Reopen button once the new version is ready."
+  ],
+  "es": [
+    "Nueva opción Mostrar actividad: el icono o los números pulsan mientras Claude escribe una respuesta.",
+    "El presupuesto ahora tiene su propia letra, B, y el presupuesto por día o por hora pasó a Datos.",
+    "Nuevo en el menú: Mostrar detalles de uso oculta las líneas de los límites.",
+    "Al actualizar, una ventana muestra cada paso y, cuando la nueva versión está lista, el botón Volver a abrir."
+  ],
+  "fr": [
+    "Nouvelle option Afficher l’activité : l’icône ou les chiffres pulsent pendant que Claude écrit une réponse.",
+    "Le budget a désormais sa propre lettre, B, et le budget par jour ou par heure passe dans Données.",
+    "Nouveau dans le menu : Afficher les détails d’utilisation masque les lignes des limites.",
+    "Pendant la mise à jour, une fenêtre affiche chaque étape, puis le bouton Rouvrir quand la nouvelle version est prête."
+  ],
+  "it": [
+    "Nuova opzione Mostra attività: l’icona o i numeri pulsano mentre Claude scrive una risposta.",
+    "Il budget ha ora una sua lettera, B, e il budget al giorno o all’ora è passato in Dati.",
+    "Novità nel menu: Mostra i dettagli di utilizzo nasconde le righe dei limiti.",
+    "Durante l’aggiornamento una finestra mostra ogni passaggio e, quando la nuova versione è pronta, il pulsante Riapri."
+  ],
+  "ja": [
+    "新しい「アクティビティを表示」: Claude が返信を書いている間、アイコンまたは数字が脈打つように点滅します。",
+    "予算に専用の文字 B が付き、1 日あたりまたは 1 時間あたりの予算は「データ」に移りました。",
+    "メニューに「使用状況の詳細を表示」が加わり、制限の行を隠せます。",
+    "アップデート中は各手順がウインドウに表示され、新しいバージョンの準備ができると「開き直す」ボタンが現れます。"
+  ],
+  "ko": [
+    "새 옵션 '활동 표시': Claude가 답변을 작성하는 동안 아이콘이나 숫자가 깜박입니다.",
+    "예산에 전용 글자 B가 생겼고, 하루 또는 시간당 예산은 '데이터'로 옮겨졌습니다.",
+    "메뉴에 '사용량 세부정보 보기'가 추가되어 한도 줄을 숨길 수 있습니다.",
+    "업데이트하는 동안 창에 각 단계가 표시되고, 새 버전이 준비되면 '다시 열기' 버튼이 나타납니다."
+  ],
+  "pl": [
+    "Nowa opcja Pokaż aktywność: ikona lub liczby pulsują, gdy Claude pisze odpowiedź.",
+    "Budżet ma teraz własną literę B, a budżet dzienny lub godzinowy trafił do Danych.",
+    "Nowość w menu: Pokaż szczegóły użycia ukrywa wiersze z limitami.",
+    "Podczas uaktualniania okno pokazuje kolejne kroki, a gdy nowa wersja jest gotowa, przycisk Otwórz ponownie."
+  ],
+  "pt": [
+    "Nova opção Mostrar atividade: o ícone ou os números pulsam enquanto o Claude escreve uma resposta.",
+    "O orçamento agora tem sua própria letra, B, e o orçamento por dia ou por hora passou para Dados.",
+    "Novo no menu: Mostrar detalhes de uso esconde as linhas dos limites.",
+    "Ao atualizar, uma janela mostra cada etapa e, quando a nova versão está pronta, o botão Reabrir."
+  ],
+  "ru": [
+    "Новая опция «Показывать активность»: значок или цифры пульсируют, пока Claude пишет ответ.",
+    "У бюджета теперь своя буква B, а бюджет в день или в час перенесён в раздел «Данные».",
+    "Новое в меню: «Показывать подробности использования» скрывает строки с лимитами.",
+    "Во время обновления окно показывает каждый шаг, а когда новая версия готова, кнопку «Открыть снова»."
+  ],
+  "uk": [
+    "Нова опція «Показувати активність»: іконка або цифри пульсують, поки Claude пише відповідь.",
+    "Бюджет тепер має власну літеру B, а бюджет на день або на годину перенесено до розділу «Дані».",
+    "Нове в меню: «Показувати подробиці використання» ховає рядки з лімітами.",
+    "Під час оновлення вікно показує кожен крок, а коли нова версія готова, кнопку «Відкрити знову»."
+  ],
+  "zh": [
+    "新增“显示活动”：Claude 正在写回复时，图标或数字会闪动。",
+    "预算现在有了自己的字母 B，按天或按小时的预算移到了“数据”里。",
+    "菜单新增“显示用量详情”，可隐藏各限额所在的行。",
+    "更新时会有一个窗口显示每个步骤，新版本就绪后出现“重新打开”按钮。"
+  ]
+}

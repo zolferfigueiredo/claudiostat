@@ -1,0 +1,16 @@
+{
+  "version": "0.7.1",
+  "date": "2026-10-21",
+  "de": ["Behoben: „Claude Code nicht gefunden“ erschien, wenn die Claude-Desktop-App Claude Code in ihrer neueren Ordnerstruktur ablegt."],
+  "en": ["Fixed “Claude Code not found” when the Claude desktop app keeps Claude Code in its newer folder layout."],
+  "es": ["Corregido el aviso «No se encontró Claude Code» cuando la app de escritorio de Claude guarda Claude Code en su estructura de carpetas más nueva."],
+  "fr": ["Correction du message « Claude Code introuvable » quand l’app de bureau Claude range Claude Code dans sa nouvelle organisation de dossiers."],
+  "it": ["Corretto il messaggio “Claude Code non trovato” quando l’app desktop di Claude tiene Claude Code nella sua nuova struttura di cartelle."],
+  "ja": ["Claude デスクトップアプリが新しいフォルダ構成で Claude Code を置いている場合に「Claude Code が見つかりません」と表示される問題を修正しました。"],
+  "ko": ["Claude 데스크톱 앱이 Claude Code를 더 새로운 폴더 구조에 둘 때 'Claude Code를 찾을 수 없음'이 표시되던 문제를 고쳤습니다."],
+  "pl": ["Naprawiono komunikat „Nie znaleziono Claude Code”, gdy aplikacja Claude na komputer trzyma Claude Code w nowszym układzie folderów."],
+  "pt": ["Corrigido o aviso “Claude Code não encontrado” quando o app de desktop do Claude guarda o Claude Code em sua estrutura de pastas mais nova."],
+  "ru": ["Исправлено сообщение «Claude Code не найден», когда настольное приложение Claude хранит Claude Code в более новой структуре папок."],
+  "uk": ["Виправлено повідомлення «Claude Code не знайдено», коли настільний застосунок Claude зберігає Claude Code в новішій структурі тек."],
+  "zh": ["修复了当 Claude 桌面应用把 Claude Code 放在较新的文件夹结构里时，出现“未找到 Claude Code”的问题。"]
+}

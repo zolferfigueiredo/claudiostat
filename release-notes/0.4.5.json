@@ -1,0 +1,52 @@
+{
+  "version": "0.4.5",
+  "date": "2026-10-01",
+  "de": [
+    "„Pausieren, wenn Claude geschlossen ist“ ist jetzt standardmäßig aus. Wenn du es schon eingestellt hattest, bleibt deine Wahl.",
+    "Die Menüleiste lässt Limits ohne Wert weg und zeigt nur das Symbol, wenn es noch gar keine Zahlen gibt."
+  ],
+  "en": [
+    "Pause when Claude is closed is now off by default. If you set it before, your choice stays.",
+    "The menu bar leaves out limits that have no value yet, and shows just the icon when there are no numbers at all."
+  ],
+  "es": [
+    "Pausar con Claude cerrado ahora viene desactivado de fábrica. Si ya lo habías configurado, se mantiene tu elección.",
+    "La barra de menús omite los límites que aún no tienen valor y muestra solo el icono cuando no hay ningún número."
+  ],
+  "fr": [
+    "Pause si Claude est fermé est désormais désactivé par défaut. Si vous l’aviez déjà réglé, votre choix est conservé.",
+    "La barre des menus omet les limites sans valeur et n’affiche que l’icône quand il n’y a aucun chiffre."
+  ],
+  "it": [
+    "Pausa con Claude chiuso ora è disattivato di default. Se l’avevi già impostato, la tua scelta resta.",
+    "La barra dei menu omette i limiti senza valore e mostra solo l’icona quando non ci sono numeri."
+  ],
+  "ja": [
+    "「Claude を閉じているときは一時停止」は初期状態でオフになりました。すでに設定していた場合は、その選択が保たれます。",
+    "値がまだない制限はメニューバーに表示されなくなり、数字が 1 つもないときはアイコンだけが表示されます。"
+  ],
+  "ko": [
+    "'Claude가 닫혀 있으면 일시 정지'가 이제 기본값으로 꺼져 있습니다. 이미 설정했다면 선택이 그대로 유지됩니다.",
+    "값이 없는 한도는 메뉴 막대에서 빠지고, 숫자가 하나도 없으면 아이콘만 표시됩니다."
+  ],
+  "pl": [
+    "Opcja „Wstrzymaj, gdy Claude jest zamknięty” jest teraz domyślnie wyłączona. Jeśli była już ustawiona, twój wybór zostaje.",
+    "Pasek menu pomija limity bez wartości, a gdy nie ma żadnych liczb, pokazuje tylko ikonę."
+  ],
+  "pt": [
+    "Pausar com o Claude fechado agora vem desligado por padrão. Se você já tinha configurado, sua escolha continua.",
+    "A barra de menus omite limites sem valor e mostra só o ícone quando não há nenhum número."
+  ],
+  "ru": [
+    "«Пауза, когда Claude закрыт» теперь по умолчанию выключена. Если вы уже меняли этот параметр, ваш выбор сохраняется.",
+    "Строка меню пропускает лимиты без значения, а если чисел нет совсем, показывает только значок."
+  ],
+  "uk": [
+    "«Пауза, коли Claude закрито» тепер вимкнена за замовчуванням. Якщо ви вже змінювали цей параметр, ваш вибір зберігається.",
+    "Рядок меню пропускає ліміти без значення, а якщо чисел немає взагалі, показує лише іконку."
+  ],
+  "zh": [
+    "“Claude 关闭时暂停”现在默认关闭。如果你之前设置过，你的选择会保留。",
+    "菜单栏会省略还没有数值的限额；完全没有数字时只显示图标。"
+  ]
+}

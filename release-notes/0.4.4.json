@@ -1,0 +1,16 @@
+{
+  "version": "0.4.4",
+  "date": "2026-10-01",
+  "de": ["Werden mehrere Konten gezeigt, kannst du bei „Nutzungsdetails anzeigen“ zwischen „Profil pro Block zeigen“ und „Profil pro Untermenü zeigen“ wählen oder die Zeilen ausschalten."],
+  "en": ["With several accounts shown, Show usage details lets you choose Show profile per block or Show profile per submenu, or turn the lines off."],
+  "es": ["Con varias cuentas a la vista, Mostrar detalles de uso te deja elegir entre Mostrar perfil por bloque y Mostrar perfil por submenú, o desactivar las líneas."],
+  "fr": ["Quand plusieurs comptes sont affichés, Afficher les détails d’utilisation permet de choisir Afficher un profil par bloc ou Afficher un profil par sous-menu, ou de masquer les lignes."],
+  "it": ["Con più account mostrati, Mostra i dettagli di utilizzo ti lascia scegliere tra Mostra profilo per blocco e Mostra profilo per sottomenu, oppure disattivare le righe."],
+  "ja": ["複数のアカウントを表示しているとき、「使用状況の詳細を表示」で「プロファイルごとにブロック表示」か「プロファイルごとにサブメニュー表示」を選ぶか、行を非表示にできます。"],
+  "ko": ["계정을 여러 개 표시할 때 '사용량 세부정보 보기'에서 '프로필마다 블록으로 보기'나 '프로필마다 하위 메뉴로 보기'를 고르거나, 줄을 끌 수 있습니다."],
+  "pl": ["Gdy pokazywanych jest kilka kont, w pozycji Pokaż szczegóły użycia możesz wybrać Pokaż profil w bloku albo Pokaż profil w podmenu, albo wyłączyć wiersze."],
+  "pt": ["Com várias contas à mostra, Mostrar detalhes de uso deixa você escolher entre Mostrar perfil por bloco e Mostrar perfil por submenu, ou desligar as linhas."],
+  "ru": ["Если показано несколько аккаунтов, в «Показывать подробности использования» можно выбрать «Показывать профиль блоком» или «Показывать профиль подменю» либо отключить строки."],
+  "uk": ["Якщо показано кілька облікових записів, у «Показувати подробиці використання» можна вибрати «Показувати профіль блоком» або «Показувати профіль підменю» чи вимкнути рядки."],
+  "zh": ["显示多个账户时，“显示用量详情”可以选择“按区块显示个人资料”或“按子菜单显示个人资料”，也可以关闭这些行。"]
+}

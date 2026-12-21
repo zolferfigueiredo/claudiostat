@@ -1,0 +1,76 @@
+{
+  "version": "0.4.11",
+  "date": "2026-10-04",
+  "de": [
+    "ClaudioStat sucht Updates jetzt in seinen GitHub-Releases und lädt sie von dort.",
+    "Kürzere Menünamen (Aktualisieren, Aktualisierungsintervall, Reset in …), und beim Aktualisierungsintervall gibt es jetzt 30 Sekunden.",
+    "Werden mehrere Profile gezeigt, trennt jetzt eine Linie die Profile voneinander.",
+    "Tempo und die Farben von Sitzung und Woche setzen jetzt nach 10 Minuten Messwerten ein statt erst nach bis zu einer Stunde."
+  ],
+  "en": [
+    "ClaudioStat now checks for updates and downloads them from its GitHub releases.",
+    "Shorter menu names (Refresh, Refresh rate, Resets in …), and Refresh rate now offers 30 seconds.",
+    "With several profiles shown, a line now separates one profile from the next.",
+    "Pace and the Session and Week colors now start after 10 minutes of readings, instead of up to an hour."
+  ],
+  "es": [
+    "ClaudioStat ahora busca las actualizaciones en sus versiones de GitHub y las descarga de ahí.",
+    "Nombres de menú más cortos (Actualizar, Frecuencia de actualización, Se reinicia en …), y la frecuencia de actualización ahora ofrece 30 segundos.",
+    "Cuando se muestran varios perfiles, una línea separa ahora cada perfil del siguiente.",
+    "Ritmo y los colores de Sesión y Semana ahora empiezan tras 10 minutos de lecturas, en lugar de hasta una hora."
+  ],
+  "fr": [
+    "ClaudioStat recherche désormais les mises à jour dans ses versions GitHub et les télécharge à cet endroit.",
+    "Noms de menu plus courts (Actualiser, Fréquence d’actualisation, Réinitialisation dans …), et la fréquence d’actualisation propose désormais 30 secondes.",
+    "Quand plusieurs profils sont affichés, une ligne sépare désormais chaque profil du suivant.",
+    "Rythme et les couleurs de Session et de Semaine apparaissent désormais après 10 minutes de relevés, au lieu de jusqu’à une heure."
+  ],
+  "it": [
+    "ClaudioStat ora cerca gli aggiornamenti nelle sue release su GitHub e li scarica da lì.",
+    "Nomi dei menu più brevi (Aggiorna, Frequenza di aggiornamento, Si azzera tra …), e la frequenza di aggiornamento offre ora 30 secondi.",
+    "Quando si mostrano più profili, una linea separa ora un profilo dal successivo.",
+    "Ritmo e i colori di Sessione e Settimana ora compaiono dopo 10 minuti di letture, invece che fino a un’ora."
+  ],
+  "ja": [
+    "アップデートの確認とダウンロードは、GitHub のリリースから行うようになりました。",
+    "メニューの名前が短くなりました（更新、更新間隔、リセットまでの時間）。更新間隔には 30 秒も選べます。",
+    "複数のプロファイルを表示しているとき、プロファイルの間に区切り線が入るようになりました。",
+    "ペースとセッション・週間の色は、最大 1 時間待たずに、10 分間の読み取りで表示されるようになりました。"
+  ],
+  "ko": [
+    "이제 업데이트 확인과 다운로드를 GitHub 릴리스에서 합니다.",
+    "메뉴 이름이 짧아졌고(새로 고침, 새로 고침 간격, 재설정까지 남은 시간), 새로 고침 간격에 30초가 추가되었습니다.",
+    "프로필을 여러 개 표시할 때 프로필 사이에 구분선이 들어갑니다.",
+    "속도와 세션·주간의 색상이 최대 한 시간이 아니라 10분간 측정한 뒤부터 나타납니다."
+  ],
+  "pl": [
+    "ClaudioStat sprawdza teraz uaktualnienia w swoich wydaniach na GitHubie i stamtąd je pobiera.",
+    "Krótsze nazwy w menu (Odśwież, Częstotliwość odświeżania, Reset za …), a częstotliwość odświeżania ma teraz opcję 30 sekund.",
+    "Gdy pokazywanych jest kilka profili, linia oddziela teraz jeden profil od następnego.",
+    "Tempo i kolory Sesji i Tygodnia pojawiają się teraz po 10 minutach odczytów zamiast po nawet godzinie."
+  ],
+  "pt": [
+    "O ClaudioStat agora procura as atualizações nas versões do GitHub e as baixa de lá.",
+    "Nomes de menu mais curtos (Atualizar, Frequência de atualização, Reinicia em …), e a frequência de atualização agora oferece 30 segundos.",
+    "Quando vários perfis são mostrados, uma linha agora separa um perfil do seguinte.",
+    "Ritmo e as cores de Sessão e Semana agora aparecem após 10 minutos de leituras, em vez de até uma hora."
+  ],
+  "ru": [
+    "ClaudioStat теперь проверяет обновления в своих релизах на GitHub и скачивает их оттуда.",
+    "Названия в меню стали короче («Обновить», «Интервал обновления», «Сброс через …»), а в интервале обновления появилось 30 секунд.",
+    "Если показано несколько профилей, между ними теперь проходит разделительная линия.",
+    "«Темп» и цвета «Сессии» и «Недели» теперь появляются через 10 минут измерений вместо ожидания до часа."
+  ],
+  "uk": [
+    "ClaudioStat тепер перевіряє оновлення в своїх релізах на GitHub і завантажує їх звідти.",
+    "Назви в меню стали коротшими («Оновити», «Інтервал оновлення», «Скидання через …»), а в інтервалі оновлення з’явилося 30 секунд.",
+    "Якщо показано кілька профілів, між ними тепер проходить розділювальна лінія.",
+    "«Темп» і кольори «Сесії» та «Тижня» тепер з’являються через 10 хвилин вимірювань замість очікування до години."
+  ],
+  "zh": [
+    "ClaudioStat 现在从它在 GitHub 上的发布版本检查并下载更新。",
+    "菜单名称更短了（刷新、刷新间隔、重置倒计时），刷新间隔也新增了 30 秒。",
+    "显示多个个人资料时，现在会用分隔线把它们隔开。",
+    "速度以及会话和本周的颜色，现在读取满 10 分钟就会出现，不必再等上一个小时。"
+  ]
+}
