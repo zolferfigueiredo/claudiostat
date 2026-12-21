@@ -1,0 +1,88 @@
+{
+  "version": "0.4.1",
+  "date": "2026-09-30",
+  "de": [
+    "Einfachere Erstinstallation: Ein Einrichtungsfenster prüft Claude Code, meldet dich über deinen Browser an und endet mit der Taste „Neu öffnen“.",
+    "Mit „Profil hinzufügen…“ meldest du ein weiteres Konto über deinen Browser an.",
+    "Jedes Profil lässt sich entfernen, auch das Hauptprofil. Beim Entfernen wirst du auch bei Claude Code abgemeldet, im Terminal ebenfalls.",
+    "Profile heißen wie die E-Mail-Adresse ihres Kontos.",
+    "ClaudioStat findet jetzt auch die Kopie von Claude Code in der Claude-Desktop-App."
+  ],
+  "en": [
+    "Easier first install: a setup window checks Claude Code, signs you in through your browser, and ends with a Reopen button.",
+    "Add profile… signs another account in through your browser.",
+    "Any profile can be removed, even the main one. Removing a profile also signs it out of Claude Code, Terminal included.",
+    "Profiles are named by their account’s email.",
+    "ClaudioStat also finds the copy of Claude Code inside the Claude desktop app."
+  ],
+  "es": [
+    "Primera instalación más fácil: una ventana de configuración comprueba Claude Code, te hace iniciar sesión desde el navegador y termina con el botón Volver a abrir.",
+    "Añadir perfil… inicia sesión con otra cuenta desde el navegador.",
+    "Se puede quitar cualquier perfil, incluso el principal. Quitar un perfil también cierra su sesión en Claude Code, Terminal incluido.",
+    "Los perfiles se llaman como el correo de su cuenta.",
+    "ClaudioStat también encuentra la copia de Claude Code que viene con la app de escritorio de Claude."
+  ],
+  "fr": [
+    "Première installation plus simple : une fenêtre de configuration vérifie Claude Code, vous connecte via votre navigateur et se termine par le bouton Rouvrir.",
+    "Ajouter un profil… connecte un autre compte via votre navigateur.",
+    "Tout profil peut être retiré, même le principal. Retirer un profil le déconnecte aussi de Claude Code, Terminal compris.",
+    "Les profils portent le nom de l’e-mail de leur compte.",
+    "ClaudioStat trouve aussi la copie de Claude Code incluse dans l’app de bureau Claude."
+  ],
+  "it": [
+    "Prima installazione più semplice: una finestra di configurazione controlla Claude Code, ti fa accedere dal browser e termina con il pulsante Riapri.",
+    "Aggiungi profilo… fa accedere con un altro account dal browser.",
+    "Qualsiasi profilo può essere rimosso, anche quello principale. Rimuovere un profilo lo disconnette anche da Claude Code, Terminale incluso.",
+    "I profili prendono il nome dall’email del loro account.",
+    "ClaudioStat trova anche la copia di Claude Code inclusa nell’app desktop di Claude."
+  ],
+  "ja": [
+    "初回インストールが簡単になりました。設定ウインドウが Claude Code を確認し、ブラウザでのサインインを案内して、最後に「開き直す」ボタンが表示されます。",
+    "「プロファイルを追加…」で、ブラウザから別のアカウントにサインインできます。",
+    "どのプロファイルも削除でき、メインのものも例外ではありません。削除すると、ターミナルを含め Claude Code からもサインアウトされます。",
+    "プロファイルには、アカウントのメールアドレスが名前として表示されます。",
+    "Claude デスクトップアプリに含まれる Claude Code も見つけられるようになりました。"
+  ],
+  "ko": [
+    "처음 설치가 쉬워졌습니다. 설정 창이 Claude Code를 확인하고, 브라우저로 로그인하게 한 다음, '다시 열기' 버튼으로 끝납니다.",
+    "'프로필 추가…'로 브라우저에서 다른 계정에 로그인할 수 있습니다.",
+    "기본 프로필을 포함해 어떤 프로필이든 제거할 수 있습니다. 프로필을 제거하면 터미널을 포함해 Claude Code에서도 로그아웃됩니다.",
+    "프로필 이름은 해당 계정의 이메일로 표시됩니다.",
+    "Claude 데스크톱 앱에 들어 있는 Claude Code도 찾을 수 있습니다."
+  ],
+  "pl": [
+    "Łatwiejsza pierwsza instalacja: okno konfiguracji sprawdza Claude Code, loguje cię przez przeglądarkę i kończy się przyciskiem Otwórz ponownie.",
+    "Dodaj profil… loguje inne konto przez przeglądarkę.",
+    "Każdy profil można usunąć, także główny. Usunięcie profilu wylogowuje go też z Claude Code, razem z Terminalem.",
+    "Profile noszą nazwę e-maila swojego konta.",
+    "ClaudioStat znajduje też kopię Claude Code z aplikacji Claude na komputer."
+  ],
+  "pt": [
+    "Primeira instalação mais fácil: uma janela de configuração verifica o Claude Code, faz você entrar pelo navegador e termina com o botão Reabrir.",
+    "Adicionar perfil… faz você entrar com outra conta pelo navegador.",
+    "Qualquer perfil pode ser removido, até o principal. Remover um perfil também o desconecta do Claude Code, inclusive no Terminal.",
+    "Os perfis levam o nome do e-mail da conta.",
+    "O ClaudioStat também encontra a cópia do Claude Code que vem no app de desktop do Claude."
+  ],
+  "ru": [
+    "Первая установка стала проще: окно настройки проверяет Claude Code, помогает войти через браузер и завершается кнопкой «Открыть снова».",
+    "«Добавить профиль…» входит в другой аккаунт через браузер.",
+    "Любой профиль можно удалить, даже основной. При удалении профиль также выходит из Claude Code, в том числе в Терминале.",
+    "Профили называются по электронной почте их аккаунта.",
+    "ClaudioStat находит и копию Claude Code, которая входит в настольное приложение Claude."
+  ],
+  "uk": [
+    "Перше встановлення стало простішим: вікно налаштування перевіряє Claude Code, допомагає увійти через браузер і завершується кнопкою «Відкрити знову».",
+    "«Додати профіль…» входить в інший обліковий запис через браузер.",
+    "Будь-який профіль можна вилучити, навіть основний. Під час вилучення профіль також виходить із Claude Code, зокрема в Терміналі.",
+    "Профілі називаються за електронною поштою їхнього облікового запису.",
+    "ClaudioStat знаходить і копію Claude Code, що входить до настільного застосунку Claude."
+  ],
+  "zh": [
+    "首次安装更简单：设置窗口会检查 Claude Code，通过浏览器让你登录，最后以“重新打开”按钮收尾。",
+    "“添加个人资料…”会通过浏览器登录另一个账户。",
+    "任何个人资料都可以移除，包括主个人资料。移除时也会在 Claude Code 中退出登录，终端里也一样。",
+    "个人资料会以其账户的电子邮件命名。",
+    "ClaudioStat 也能找到 Claude 桌面应用里自带的 Claude Code。"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "0.3.4",
+  "date": "2026-09-30",
+  "de": [
+    "Die Taste „Neu öffnen“ im Update-Fenster ist repariert. Nach einem Update passierte beim Klicken nichts.",
+    "Das Update-Fenster behält seine Größe, und unter der Taste „Neu öffnen“ ist mehr Platz."
+  ],
+  "en": [
+    "Fixed the Reopen button in the update window, which did nothing after an update.",
+    "The update window keeps its size, and there is more room under the Reopen button."
+  ],
+  "es": [
+    "Corregido el botón Volver a abrir de la ventana de actualización, que no hacía nada tras actualizar.",
+    "La ventana de actualización mantiene su tamaño y hay más espacio bajo el botón Volver a abrir."
+  ],
+  "fr": [
+    "Correction du bouton Rouvrir de la fenêtre de mise à jour, qui ne faisait rien après une mise à jour.",
+    "La fenêtre de mise à jour garde sa taille, et il y a plus de place sous le bouton Rouvrir."
+  ],
+  "it": [
+    "Corretto il pulsante Riapri della finestra di aggiornamento, che dopo un aggiornamento non faceva nulla.",
+    "La finestra di aggiornamento mantiene le sue dimensioni e c’è più spazio sotto il pulsante Riapri."
+  ],
+  "ja": [
+    "アップデート後にアップデートのウインドウの「開き直す」ボタンを押しても何も起こらない問題を修正しました。",
+    "アップデートのウインドウの大きさが変わらなくなり、「開き直す」ボタンの下の余白も広がりました。"
+  ],
+  "ko": [
+    "업데이트 후 업데이트 창의 '다시 열기' 버튼을 눌러도 아무 일도 일어나지 않던 문제를 고쳤습니다.",
+    "업데이트 창이 크기를 유지하고, '다시 열기' 버튼 아래 여백도 넓어졌습니다."
+  ],
+  "pl": [
+    "Naprawiono przycisk Otwórz ponownie w oknie uaktualniania, który po uaktualnieniu nic nie robił.",
+    "Okno uaktualniania zachowuje rozmiar, a pod przyciskiem Otwórz ponownie jest więcej miejsca."
+  ],
+  "pt": [
+    "Corrigido o botão Reabrir da janela de atualização, que não fazia nada depois de atualizar.",
+    "A janela de atualização mantém o tamanho e há mais espaço sob o botão Reabrir."
+  ],
+  "ru": [
+    "Исправлена кнопка «Открыть снова» в окне обновления: после обновления она ничего не делала.",
+    "Окно обновления сохраняет размер, а под кнопкой «Открыть снова» стало больше места."
+  ],
+  "uk": [
+    "Виправлено кнопку «Відкрити знову» у вікні оновлення: після оновлення вона нічого не робила.",
+    "Вікно оновлення зберігає розмір, а під кнопкою «Відкрити знову» стало більше місця."
+  ],
+  "zh": [
+    "修复了更新窗口里的“重新打开”按钮：更新后点按它没有任何反应。",
+    "更新窗口的大小保持不变，“重新打开”按钮下方也留出了更多空间。"
+  ]
+}

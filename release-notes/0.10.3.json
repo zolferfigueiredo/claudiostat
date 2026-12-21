@@ -1,0 +1,16 @@
+{
+  "version": "0.10.3",
+  "date": "2026-10-28",
+  "de": ["⌘W und ⌘Q schließen jetzt das vorderste Fenster, etwa die Einstellungen. ClaudioStat läuft in der Menüleiste weiter."],
+  "en": ["⌘W and ⌘Q now close the window in front, such as Settings. ClaudioStat keeps running in the menu bar."],
+  "es": ["⌘W y ⌘Q ahora cierran la ventana que está delante, como Ajustes. ClaudioStat sigue funcionando en la barra de menús."],
+  "fr": ["⌘W et ⌘Q ferment désormais la fenêtre au premier plan, comme les Réglages. ClaudioStat continue de tourner dans la barre des menus."],
+  "it": ["⌘W e ⌘Q ora chiudono la finestra in primo piano, come Impostazioni. ClaudioStat continua a funzionare nella barra dei menu."],
+  "ja": ["⌘W と ⌘Q で、設定などいちばん手前のウインドウを閉じられるようになりました。ClaudioStat はメニューバーで動き続けます。"],
+  "ko": ["⌘W와 ⌘Q로 설정 같은 맨 앞의 창을 닫을 수 있습니다. ClaudioStat은 메뉴 막대에서 계속 실행됩니다."],
+  "pl": ["⌘W i ⌘Q zamykają teraz okno na wierzchu, na przykład Ustawienia. ClaudioStat nadal działa na pasku menu."],
+  "pt": ["⌘W e ⌘Q agora fecham a janela da frente, como Ajustes. O ClaudioStat continua rodando na barra de menus."],
+  "ru": ["⌘W и ⌘Q теперь закрывают окно на переднем плане, например настройки. ClaudioStat продолжает работать в строке меню."],
+  "uk": ["⌘W і ⌘Q тепер закривають вікно на передньому плані, наприклад налаштування. ClaudioStat продовжує працювати в рядку меню."],
+  "zh": ["⌘W 和 ⌘Q 现在会关闭最前面的窗口，例如设置。ClaudioStat 会继续在菜单栏中运行。"]
+}

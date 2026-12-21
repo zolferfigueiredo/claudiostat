@@ -1,0 +1,76 @@
+{
+  "version": "0.3.8",
+  "date": "2026-09-30",
+  "de": [
+    "Neues Menü Profil: Füge einen weiteren Claude-Code-Ordner hinzu, etwa ~/.claude-work, und wähle, welches Profil angezeigt wird.",
+    "Die Menüleiste kann nacheinander alle Profile zeigen oder nur das, das du angehakt hast.",
+    "Bei mehr als einem Profil beginnen Mitteilungen mit dem Namen des Profils.",
+    "Während ein Update installiert wird, zeigt das Menü den Fortschritt, und eine zweite Installation lässt sich nicht starten."
+  ],
+  "en": [
+    "New Profile menu: add another Claude Code folder, such as ~/.claude-work, and pick which profile to show.",
+    "The menu bar can show every profile in turn, or only the one you checked.",
+    "With more than one profile, notifications start with the profile’s name.",
+    "While an update installs, the menu shows its progress, and a second install can’t start."
+  ],
+  "es": [
+    "Nuevo menú Perfil: añade otra carpeta de Claude Code, como ~/.claude-work, y elige qué perfil mostrar.",
+    "La barra de menús puede mostrar todos los perfiles uno tras otro o solo el que marcaste.",
+    "Con más de un perfil, las notificaciones empiezan con el nombre del perfil.",
+    "Mientras se instala una actualización, el menú muestra su avance y no se puede iniciar una segunda instalación."
+  ],
+  "fr": [
+    "Nouveau menu Profil : ajoutez un autre dossier Claude Code, comme ~/.claude-work, et choisissez le profil à afficher.",
+    "La barre des menus peut afficher tous les profils l’un après l’autre, ou seulement celui que vous avez coché.",
+    "Avec plusieurs profils, les notifications commencent par le nom du profil.",
+    "Pendant l’installation d’une mise à jour, le menu affiche sa progression et une deuxième installation ne peut pas démarrer."
+  ],
+  "it": [
+    "Nuovo menu Profilo: aggiungi un’altra cartella di Claude Code, come ~/.claude-work, e scegli quale profilo mostrare.",
+    "La barra dei menu può mostrare tutti i profili uno dopo l’altro oppure solo quello che hai selezionato.",
+    "Con più di un profilo, le notifiche iniziano con il nome del profilo.",
+    "Durante l’installazione di un aggiornamento, il menu mostra l’avanzamento e non si può avviare una seconda installazione."
+  ],
+  "ja": [
+    "新しい「プロファイル」メニュー: ~/.claude-work のような別の Claude Code フォルダを追加し、表示するプロファイルを選べます。",
+    "メニューバーには、すべてのプロファイルを順に表示することも、チェックを付けたものだけを表示することもできます。",
+    "プロファイルが複数あるとき、通知の冒頭にプロファイル名が付きます。",
+    "アップデートのインストール中は、メニューに進み具合が表示され、2 回目のインストールは始められません。"
+  ],
+  "ko": [
+    "새 '프로필' 메뉴에서 ~/.claude-work 같은 다른 Claude Code 폴더를 추가하고, 표시할 프로필을 고를 수 있습니다.",
+    "메뉴 막대에는 모든 프로필을 차례로 표시하거나, 체크한 프로필만 표시할 수 있습니다.",
+    "프로필이 둘 이상이면 알림이 프로필 이름으로 시작합니다.",
+    "업데이트를 설치하는 동안 메뉴에 진행 상황이 표시되고, 두 번째 설치는 시작할 수 없습니다."
+  ],
+  "pl": [
+    "Nowe menu Profil: dodaj kolejny folder Claude Code, na przykład ~/.claude-work, i wybierz, który profil pokazać.",
+    "Pasek menu może pokazywać po kolei wszystkie profile albo tylko ten, który zaznaczysz.",
+    "Przy więcej niż jednym profilu powiadomienia zaczynają się od nazwy profilu.",
+    "Podczas instalowania uaktualnienia menu pokazuje postęp i nie da się rozpocząć drugiej instalacji."
+  ],
+  "pt": [
+    "Novo menu Perfil: adicione outra pasta do Claude Code, como ~/.claude-work, e escolha qual perfil mostrar.",
+    "A barra de menus pode mostrar todos os perfis, um após o outro, ou só o que você marcou.",
+    "Com mais de um perfil, as notificações começam com o nome do perfil.",
+    "Enquanto uma atualização é instalada, o menu mostra o andamento e não é possível iniciar uma segunda instalação."
+  ],
+  "ru": [
+    "Новое меню «Профиль»: добавьте ещё одну папку Claude Code, например ~/.claude-work, и выберите, какой профиль показывать.",
+    "В строке меню можно показывать все профили по очереди или только тот, который вы отметили.",
+    "Если профилей несколько, уведомления начинаются с имени профиля.",
+    "Пока устанавливается обновление, меню показывает ход установки, а вторую установку запустить нельзя."
+  ],
+  "uk": [
+    "Нове меню «Профіль»: додайте ще одну теку Claude Code, наприклад ~/.claude-work, і виберіть, який профіль показувати.",
+    "У рядку меню можна показувати всі профілі по черзі або лише той, який ви позначили.",
+    "Якщо профілів кілька, сповіщення починаються з назви профілю.",
+    "Поки встановлюється оновлення, меню показує перебіг, а другу установку запустити не можна."
+  ],
+  "zh": [
+    "新增“个人资料”菜单：可以添加另一个 Claude Code 文件夹，例如 ~/.claude-work，并选择要显示哪一个。",
+    "菜单栏可以依次显示所有个人资料，也可以只显示你勾选的那一个。",
+    "有多个个人资料时，通知会以个人资料的名称开头。",
+    "更新安装期间，菜单会显示进度，并且无法再启动第二次安装。"
+  ]
+}

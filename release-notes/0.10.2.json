@@ -1,0 +1,16 @@
+{
+  "version": "0.10.2",
+  "date": "2026-10-28",
+  "de": ["Der kompakte Text ist größer, 12 statt 10 Punkt, und damit leichter zu lesen."],
+  "en": ["Compact text is bigger, 12 points instead of 10, so it’s easier to read."],
+  "es": ["El texto compacto es más grande, de 12 puntos en lugar de 10, y se lee mejor."],
+  "fr": ["Le texte compact est plus grand, 12 points au lieu de 10, et se lit plus facilement."],
+  "it": ["Il testo compatto è più grande, 12 punti invece di 10, e si legge meglio."],
+  "ja": ["コンパクトなテキストが 10 ポイントから 12 ポイントに大きくなり、読みやすくなりました。"],
+  "ko": ["간결한 텍스트가 10포인트에서 12포인트로 커져 읽기 쉬워졌습니다."],
+  "pl": ["Kompaktowy tekst jest większy, 12 punktów zamiast 10, więc łatwiej go czytać."],
+  "pt": ["O texto compacto ficou maior, 12 pontos em vez de 10, e é mais fácil de ler."],
+  "ru": ["Компактный текст стал крупнее, 12 пунктов вместо 10, и читается легче."],
+  "uk": ["Компактний текст став більшим, 12 пунктів замість 10, і читається легше."],
+  "zh": ["紧凑文字更大了，从 10 磅增加到 12 磅，读起来更轻松。"]
+}

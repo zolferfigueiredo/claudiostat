@@ -1,0 +1,112 @@
+{
+  "version": "0.10.0",
+  "date": "2026-10-26",
+  "de": [
+    "Neues Einstellungsfenster („Einstellungen…“ im Menü oder ⌘,) mit den Tabs „Allgemein“, „Menüleiste“ und „Über“. Das Menü ist kürzer.",
+    "Die Nutzungszeilen im Menü sind kürzer, und der Schalter dafür heißt jetzt „Nutzungsdetails anzeigen“.",
+    "Jedes Profil hat jetzt einen eigenen Schalter, und jedes eingeschaltete Profil erscheint in der Menüleiste. Deine frühere Wahl bleibt erhalten.",
+    "Jedes Profil lässt sich umbenennen, mit einem anderen Claude-Code-Ordner verknüpfen oder entfernen.",
+    "In der Menüleiste sind Buchstaben und Reset-Zeiten jetzt abgeblendet, statt Punkte und Klammern zu nutzen.",
+    "Neuer Schalter „Hintergrund“: ein weicher, abgerundeter Hintergrund hinter Symbol und Text.",
+    "Unter macOS 26 und neuer verwenden Menü und Fenster jetzt das aktuelle macOS-Design."
+  ],
+  "en": [
+    "New Settings window (Settings… in the menu, or ⌘,) with General, Menu Bar and About tabs. The menu is shorter.",
+    "The usage lines in the menu are shorter, and the switch that shows them is now called Show usage details.",
+    "Each profile now has its own switch, and every profile that’s on shows in the bar. Your old choice carries over.",
+    "Each profile can be renamed, linked to another Claude Code folder or removed.",
+    "In the menu bar, letters and reset times are dimmed instead of using dots and brackets.",
+    "New Background switch: a soft rounded background behind the icon and text.",
+    "On macOS 26 and later, the menu and windows now use the current macOS look."
+  ],
+  "es": [
+    "Nueva ventana de Ajustes (Ajustes… en el menú, o ⌘,) con las pestañas General, Barra de menús y Acerca de. El menú es más corto.",
+    "Las líneas de uso del menú son más cortas, y el interruptor que las muestra ahora se llama Mostrar detalles de uso.",
+    "Cada perfil tiene ahora su propio interruptor, y todos los que estén activados aparecen en la barra. Tu elección anterior se conserva.",
+    "Cada perfil se puede renombrar, vincular a otra carpeta de Claude Code o quitar.",
+    "En la barra de menús, las letras y los tiempos de reinicio se atenúan en lugar de usar puntos y paréntesis.",
+    "Nuevo interruptor Fondo: un fondo suave y redondeado detrás del icono y el texto.",
+    "En macOS 26 y posteriores, el menú y las ventanas usan ahora el aspecto actual de macOS."
+  ],
+  "fr": [
+    "Nouvelle fenêtre de Réglages (Réglages… dans le menu, ou ⌘,) avec les onglets Général, Barre des menus et À propos. Le menu est plus court.",
+    "Les lignes d’utilisation du menu sont plus courtes, et le réglage qui les affiche s’appelle désormais Afficher les détails d’utilisation.",
+    "Chaque profil a désormais son propre interrupteur, et tous les profils activés apparaissent dans la barre. Votre ancien choix est conservé.",
+    "Chaque profil peut être renommé, lié à un autre dossier Claude Code ou retiré.",
+    "Dans la barre des menus, les lettres et les durées avant réinitialisation sont atténuées au lieu d’utiliser des points et des parenthèses.",
+    "Nouvel interrupteur Arrière-plan : un fond doux aux coins arrondis derrière l’icône et le texte.",
+    "Sous macOS 26 et versions ultérieures, le menu et les fenêtres adoptent désormais l’apparence actuelle de macOS."
+  ],
+  "it": [
+    "Nuova finestra Impostazioni (Impostazioni… nel menu, oppure ⌘,) con le schede Generali, Barra dei menu e Info. Il menu è più corto.",
+    "Le righe di utilizzo nel menu sono più brevi e l’interruttore che le mostra ora si chiama Mostra i dettagli di utilizzo.",
+    "Ogni profilo ha ora un proprio interruttore e tutti i profili attivi compaiono nella barra. La tua scelta precedente viene mantenuta.",
+    "Ogni profilo si può rinominare, collegare a un’altra cartella di Claude Code o rimuovere.",
+    "Nella barra dei menu, le lettere e i tempi di azzeramento sono attenuati invece di usare punti e parentesi.",
+    "Nuovo interruttore Sfondo: uno sfondo morbido e arrotondato dietro l’icona e il testo.",
+    "Su macOS 26 e versioni successive, il menu e le finestre usano ora l’aspetto attuale di macOS."
+  ],
+  "ja": [
+    "新しい設定ウインドウ（メニューの「設定…」または ⌘,）に「一般」「メニューバー」「情報」のタブが並びます。メニューは短くなりました。",
+    "メニューの使用状況の行が短くなり、それを表示するスイッチの名前は「使用状況の詳細を表示」になりました。",
+    "プロファイルごとにスイッチができ、オンのプロファイルがすべてバーに表示されます。以前の選択は引き継がれます。",
+    "プロファイルは、名前の変更、別の Claude Code フォルダへのリンク、削除ができます。",
+    "メニューバーでは、点やかっこの代わりに、文字とリセットまでの時間が薄く表示されます。",
+    "新しい「背景」スイッチ: アイコンとテキストの後ろに、角の丸いやわらかな背景を付けられます。",
+    "macOS 26 以降では、メニューとウインドウが現在の macOS のデザインで表示されます。"
+  ],
+  "ko": [
+    "새 설정 창(메뉴의 '설정…' 또는 ⌘,)에 '일반', '메뉴 막대', '정보' 탭이 있습니다. 메뉴는 더 짧아졌습니다.",
+    "메뉴의 사용량 줄이 짧아졌고, 이를 표시하는 스위치 이름은 이제 '사용량 세부정보 보기'입니다.",
+    "프로필마다 스위치가 생겨, 켜 둔 프로필이 모두 막대에 표시됩니다. 이전 선택은 그대로 이어집니다.",
+    "프로필의 이름을 바꾸거나, 다른 Claude Code 폴더에 연결하거나, 제거할 수 있습니다.",
+    "메뉴 막대에서는 점과 괄호 대신 글자와 재설정까지 남은 시간이 흐리게 표시됩니다.",
+    "새 '배경' 스위치: 아이콘과 텍스트 뒤에 둥글고 부드러운 배경을 깝니다.",
+    "macOS 26 이상에서는 메뉴와 창이 현재 macOS의 디자인으로 표시됩니다."
+  ],
+  "pl": [
+    "Nowe okno Ustawienia (Ustawienia… w menu lub ⌘,) z kartami Ogólne, Pasek menu i Informacje. Menu jest krótsze.",
+    "Wiersze użycia w menu są krótsze, a przełącznik, który je pokazuje, nazywa się teraz Pokaż szczegóły użycia.",
+    "Każdy profil ma teraz własny przełącznik, a wszystkie włączone profile pojawiają się na pasku. Twój dotychczasowy wybór zostaje zachowany.",
+    "Każdy profil można przemianować, połączyć z innym folderem Claude Code albo usunąć.",
+    "Na pasku menu litery i czasy do resetu są przyciemnione zamiast kropek i nawiasów.",
+    "Nowy przełącznik Tło: delikatne, zaokrąglone tło za ikoną i tekstem.",
+    "W macOS 26 i nowszych menu i okna wyglądają teraz tak, jak obecny macOS."
+  ],
+  "pt": [
+    "Nova janela de Ajustes (Ajustes… no menu, ou ⌘,) com as abas Geral, Barra de menus e Sobre. O menu ficou mais curto.",
+    "As linhas de uso no menu ficaram mais curtas, e a chave que as mostra agora se chama Mostrar detalhes de uso.",
+    "Cada perfil agora tem sua própria chave, e todos os que estiverem ligados aparecem na barra. Sua escolha anterior é mantida.",
+    "Cada perfil pode ser renomeado, vinculado a outra pasta do Claude Code ou removido.",
+    "Na barra de menus, as letras e os tempos de reinício ficam esmaecidos em vez de usar pontos e parênteses.",
+    "Nova chave Fundo: um fundo suave e arredondado atrás do ícone e do texto.",
+    "No macOS 26 e posteriores, o menu e as janelas agora usam o visual atual do macOS."
+  ],
+  "ru": [
+    "Новое окно настроек («Настройки…» в меню или ⌘,) с вкладками «Основные», «Строка меню» и «О программе». Меню стало короче.",
+    "Строки использования в меню стали короче, а переключатель, который их показывает, теперь называется «Показывать подробности использования».",
+    "У каждого профиля теперь свой переключатель, и все включённые профили показываются в строке меню. Ваш прежний выбор сохраняется.",
+    "Каждый профиль можно переименовать, связать с другой папкой Claude Code или удалить.",
+    "В строке меню буквы и время до сброса теперь приглушены вместо точек и скобок.",
+    "Новый переключатель «Фон»: мягкий скруглённый фон за значком и текстом.",
+    "В macOS 26 и новее меню и окна теперь выглядят так, как принято в текущей macOS."
+  ],
+  "uk": [
+    "Нове вікно налаштувань («Налаштування…» в меню або ⌘,) із вкладками «Загальні», «Рядок меню» та «Про програму». Меню стало коротшим.",
+    "Рядки використання в меню стали коротшими, а перемикач, що їх показує, тепер називається «Показувати подробиці використання».",
+    "У кожного профілю тепер свій перемикач, і всі ввімкнені профілі показуються в рядку меню. Ваш попередній вибір зберігається.",
+    "Кожен профіль можна перейменувати, зв’язати з іншою текою Claude Code або вилучити.",
+    "У рядку меню літери та час до скидання тепер приглушені замість крапок і дужок.",
+    "Новий перемикач «Тло»: м’яке заокруглене тло за іконкою й текстом.",
+    "У macOS 26 і новіших меню та вікна тепер мають актуальний вигляд macOS."
+  ],
+  "zh": [
+    "新的设置窗口（菜单中的“设置…”，或 ⌘,）包含“通用”“菜单栏”和“关于”标签页。菜单也更短了。",
+    "菜单中的用量行更短了，用来显示它们的开关现在叫“显示用量详情”。",
+    "每个个人资料现在都有自己的开关，所有开启的个人资料都会显示在菜单栏。你之前的选择会保留。",
+    "每个个人资料都可以重命名、链接到另一个 Claude Code 文件夹，或移除。",
+    "菜单栏里的字母和重置时间现在用淡色显示，不再使用圆点和括号。",
+    "新增“背景”开关：在图标和文字后面加一层柔和的圆角背景。",
+    "在 macOS 26 及更高版本上，菜单和窗口现在采用当前 macOS 的外观。"
+  ]
+}

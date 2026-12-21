@@ -1,0 +1,64 @@
+{
+  "version": "0.11.0",
+  "date": "2026-11-03",
+  "de": [
+    "Sitzung und Woche werden jetzt nach ihrer Zeitmarke eingefärbt, dem Zeiger auf den Ringen des Widgets: orange auf oder nahe der Marke, rot, sobald sie überschritten ist und schnell steigt.",
+    "Dieselben Farben erscheinen in der Menüleiste, im Menü, am Symbol und in den Widgets.",
+    "Die Menüzeile „reicht bis zum Reset“ entfällt, weil sie die alte Regel erklärte."
+  ],
+  "en": [
+    "Session and Week are now colored against their time mark, the hand on the widget’s rings: orange at or near it, red once past it and rising fast.",
+    "The same colors show on the bar, in the menu, on the icon and in the widgets.",
+    "The menu’s “lasts until reset” line is gone, since it explained the old rule."
+  ],
+  "es": [
+    "Sesión y Semana ahora se colorean según su marca de tiempo, la aguja de los anillos del widget: naranja en la marca o cerca de ella, rojo cuando la superan y suben rápido.",
+    "Los mismos colores aparecen en la barra, en el menú, en el icono y en los widgets.",
+    "La línea «dura hasta el reinicio» del menú ya no está, porque explicaba la regla anterior."
+  ],
+  "fr": [
+    "Session et Semaine sont désormais colorées selon leur repère de temps, l’aiguille des anneaux du widget : orange sur le repère ou près de lui, rouge une fois qu’il est dépassé et que la hausse est rapide.",
+    "Les mêmes couleurs apparaissent dans la barre, dans le menu, sur l’icône et dans les widgets.",
+    "La ligne « tient jusqu’à la réinitialisation » du menu a disparu, car elle expliquait l’ancienne règle."
+  ],
+  "it": [
+    "Sessione e Settimana ora sono colorate in base al loro segno di tempo, la lancetta degli anelli del widget: arancione sul segno o vicino, rosso quando lo superano e salgono in fretta.",
+    "Gli stessi colori compaiono nella barra, nel menu, sull’icona e nei widget.",
+    "La riga “dura fino all’azzeramento” del menu non c’è più, perché spiegava la vecchia regola."
+  ],
+  "ja": [
+    "セッションと週間は、ウィジェットのリングにある針、つまり時間の目印を基準に色が付くようになりました。目印の付近ではオレンジ、目印を超えて急に上がると赤になります。",
+    "同じ色が、バー、メニュー、アイコン、ウィジェットに表示されます。",
+    "メニューの「リセットまで持つ」という行はなくなりました。以前のルールを説明する行だったためです。"
+  ],
+  "ko": [
+    "세션과 주간은 이제 위젯 링의 바늘, 즉 시간 표시를 기준으로 색이 정해집니다. 표시 부근에서는 주황색, 표시를 넘어 빠르게 오르면 빨간색입니다.",
+    "같은 색이 막대, 메뉴, 아이콘, 위젯에 표시됩니다.",
+    "이전 규칙을 설명하던 메뉴의 '재설정까지 충분함' 줄은 없어졌습니다."
+  ],
+  "pl": [
+    "Sesja i Tydzień są teraz kolorowane według swojego znacznika czasu, czyli wskazówki na pierścieniach widżetu: pomarańczowy przy znaczniku lub blisko niego, czerwony, gdy go przekroczą i szybko rosną.",
+    "Te same kolory widać na pasku, w menu, na ikonie i w widżetach.",
+    "Z menu zniknął wiersz „wystarczy do resetu”, bo objaśniał dawną regułę."
+  ],
+  "pt": [
+    "Sessão e Semana agora são coloridas conforme a marca de tempo, o ponteiro dos anéis do widget: laranja na marca ou perto dela, vermelho quando passam dela e sobem rápido.",
+    "As mesmas cores aparecem na barra, no menu, no ícone e nos widgets.",
+    "A linha “dura até o reinício” do menu saiu, porque explicava a regra antiga."
+  ],
+  "ru": [
+    "«Сессия» и «Неделя» теперь окрашиваются по своей отметке времени, стрелке на кольцах виджета: оранжевый на отметке или рядом с ней, красный, когда отметка пройдена и значение быстро растёт.",
+    "Те же цвета видны в строке меню, в меню, на значке и в виджетах.",
+    "Строка меню «хватит до сброса» убрана: она объясняла прежнее правило."
+  ],
+  "uk": [
+    "«Сесія» і «Тиждень» тепер забарвлюються за своєю позначкою часу, стрілкою на кільцях віджета: помаранчевий на позначці або біля неї, червоний, коли позначку пройдено і значення швидко росте.",
+    "Ті самі кольори видно в рядку меню, в меню, на іконці й у віджетах.",
+    "Рядок меню «вистачить до скидання» прибрано: він пояснював колишнє правило."
+  ],
+  "zh": [
+    "会话和本周现在按各自的时间标记来着色，也就是小组件圆环上的指针：在标记处或接近标记时为橙色，越过标记且快速上升时为红色。",
+    "菜单栏、菜单、图标和小组件里都使用同样的颜色。",
+    "菜单里“可撑到重置”那一行已移除，因为它说明的是旧规则。"
+  ]
+}

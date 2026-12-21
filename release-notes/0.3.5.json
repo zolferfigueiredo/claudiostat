@@ -1,0 +1,16 @@
+{
+  "version": "0.3.5",
+  "date": "2026-09-30",
+  "de": ["Neu unter Daten: Reset in …. Sitzung, Woche und Fable zeigen in der Menüleiste die Zeit bis zu ihrem Reset."],
+  "en": ["New Resets in … under Data: Session, Week and Fable show the time until they reset in the menu bar."],
+  "es": ["Nuevo en Datos: Se reinicia en …. Sesión, Semana y Fable muestran en la barra de menús el tiempo que falta para reiniciarse."],
+  "fr": ["Nouveau dans Données : Réinitialisation dans …. Session, Semaine et Fable affichent dans la barre des menus le temps restant avant leur réinitialisation."],
+  "it": ["Novità in Dati: Si azzera tra …. Sessione, Settimana e Fable mostrano nella barra dei menu il tempo che manca al loro azzeramento."],
+  "ja": ["「データ」に「リセットまでの時間」が加わり、セッション、週間、Fable がリセットされるまでの時間をメニューバーに表示できます。"],
+  "ko": ["'데이터'에 '재설정까지 남은 시간'이 추가되어 세션, 주간, Fable이 재설정될 때까지 남은 시간을 메뉴 막대에 표시합니다."],
+  "pl": ["Nowość w Danych: Reset za …. Sesja, Tydzień i Fable pokazują na pasku menu czas do swojego resetu."],
+  "pt": ["Novo em Dados: Reinicia em …. Sessão, Semana e Fable mostram na barra de menus o tempo até reiniciarem."],
+  "ru": ["Новое в «Данных»: «Сброс через …». Сессия, Неделя и Fable показывают в строке меню время до сброса."],
+  "uk": ["Нове в «Даних»: «Скидання через …». Сесія, Тиждень і Fable показують у рядку меню час до скидання."],
+  "zh": ["“数据”中新增“重置倒计时”：会话、本周和 Fable 会在菜单栏里显示距离重置还有多久。"]
+}

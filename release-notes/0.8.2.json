@@ -1,0 +1,16 @@
+{
+  "version": "0.8.2",
+  "date": "2026-10-23",
+  "de": ["Verbesserungen im Hintergrund; an der Funktionsweise von ClaudioStat ändert sich nichts."],
+  "en": ["Behind-the-scenes improvements; nothing changes in how ClaudioStat works."],
+  "es": ["Mejoras internas; nada cambia en cómo funciona ClaudioStat."],
+  "fr": ["Améliorations en coulisses ; rien ne change dans le fonctionnement de ClaudioStat."],
+  "it": ["Miglioramenti dietro le quinte; non cambia nulla nel modo in cui funziona ClaudioStat."],
+  "ja": ["内部の改善です。ClaudioStat の使い方は変わりません。"],
+  "ko": ["내부 개선입니다. ClaudioStat이 작동하는 방식은 달라지지 않습니다."],
+  "pl": ["Ulepszenia za kulisami; nic się nie zmienia w działaniu ClaudioStat."],
+  "pt": ["Melhorias nos bastidores; nada muda no funcionamento do ClaudioStat."],
+  "ru": ["Улучшения за кулисами; в работе ClaudioStat ничего не меняется."],
+  "uk": ["Покращення за лаштунками; у роботі ClaudioStat нічого не змінюється."],
+  "zh": ["幕后改进；ClaudioStat 的使用方式不变。"]
+}

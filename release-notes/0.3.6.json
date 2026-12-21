@@ -1,0 +1,16 @@
+{
+  "version": "0.3.6",
+  "date": "2026-09-30",
+  "de": ["ClaudioStat spricht jetzt 12 Sprachen. Es startet in der Sprache deines Macs, und unter Sprache im Menü kannst du sie ändern."],
+  "en": ["ClaudioStat now speaks 12 languages. It starts in your Mac’s language, and Language in the menu changes it."],
+  "es": ["ClaudioStat ahora habla 12 idiomas. Empieza en el idioma de tu Mac, y Idioma en el menú lo cambia."],
+  "fr": ["ClaudioStat parle désormais 12 langues. Il démarre dans la langue de votre Mac, et Langue dans le menu permet de la changer."],
+  "it": ["ClaudioStat ora parla 12 lingue. Parte nella lingua del tuo Mac e Lingua nel menu la cambia."],
+  "ja": ["ClaudioStat が 12 の言語に対応しました。Mac の言語で起動し、メニューの「言語」で変更できます。"],
+  "ko": ["이제 ClaudioStat이 12개 언어를 지원합니다. Mac의 언어로 시작하며, 메뉴의 '언어'에서 바꿀 수 있습니다."],
+  "pl": ["ClaudioStat mówi teraz w 12 językach. Uruchamia się w języku twojego Maca, a zmienisz go w menu w pozycji Język."],
+  "pt": ["O ClaudioStat agora fala 12 idiomas. Ele começa no idioma do seu Mac, e Idioma no menu o muda."],
+  "ru": ["ClaudioStat теперь говорит на 12 языках. Он запускается на языке вашего Mac, а сменить язык можно в меню, в пункте «Язык»."],
+  "uk": ["ClaudioStat тепер розмовляє 12 мовами. Він запускається мовою вашого Mac, а змінити її можна в меню, у пункті «Мова»."],
+  "zh": ["ClaudioStat 现在支持 12 种语言。它会以你 Mac 的语言启动，也可以在菜单的“语言”中更改。"]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "0.8.1",
+  "date": "2026-10-23",
+  "de": [
+    "Für Fable gibt es keine Einstellung mehr: Es erscheint in der Menüleiste, sobald du es diese Woche genutzt hast, und verschwindet bei 0%.",
+    "Das Menü zeigt die Fable-Zeile nur, wenn Claude für dein Konto ein Fable-Limit meldet."
+  ],
+  "en": [
+    "Fable has no setting any more: it shows on the bar once you’ve used it this week, and hides at 0%.",
+    "The menu shows the Fable line only when Claude reports a Fable limit for your account."
+  ],
+  "es": [
+    "Fable ya no tiene ajuste: aparece en la barra cuando lo has usado esta semana y se oculta al 0%.",
+    "El menú muestra la línea de Fable solo cuando Claude informa de un límite de Fable para tu cuenta."
+  ],
+  "fr": [
+    "Fable n’a plus de réglage : il apparaît dans la barre dès que vous l’avez utilisé cette semaine, et disparaît à 0%.",
+    "Le menu n’affiche la ligne Fable que si Claude indique une limite Fable pour votre compte."
+  ],
+  "it": [
+    "Fable non ha più un’impostazione: compare nella barra quando lo hai usato questa settimana e scompare allo 0%.",
+    "Il menu mostra la riga di Fable solo quando Claude segnala un limite Fable per il tuo account."
+  ],
+  "ja": [
+    "Fable の設定はなくなりました。今週 Fable を使うとバーに表示され、0% のときは非表示になります。",
+    "メニューの Fable の行は、お使いのアカウントに Fable の制限があると Claude が伝えたときだけ表示されます。"
+  ],
+  "ko": [
+    "Fable 설정이 없어졌습니다. 이번 주에 Fable을 쓰면 막대에 나타나고, 0%이면 숨겨집니다.",
+    "메뉴의 Fable 줄은 Claude가 내 계정에 Fable 한도가 있다고 알려 줄 때만 표시됩니다."
+  ],
+  "pl": [
+    "Fable nie ma już ustawienia: pojawia się na pasku, gdy użyjesz go w tym tygodniu, i znika przy 0%.",
+    "Menu pokazuje wiersz Fable tylko wtedy, gdy Claude zgłasza limit Fable dla twojego konta."
+  ],
+  "pt": [
+    "O Fable não tem mais ajuste: ele aparece na barra quando você o usa na semana e some em 0%.",
+    "O menu mostra a linha do Fable só quando o Claude informa um limite do Fable para a sua conta."
+  ],
+  "ru": [
+    "У Fable больше нет настройки: он появляется в строке меню, когда вы использовали его на этой неделе, и скрывается при 0%.",
+    "Строка Fable в меню видна, только если Claude сообщает о лимите Fable для вашего аккаунта."
+  ],
+  "uk": [
+    "У Fable більше немає налаштування: він з’являється в рядку меню, коли ви використали його цього тижня, і зникає за 0%.",
+    "Рядок Fable в меню видно, лише якщо Claude повідомляє про ліміт Fable для вашого облікового запису."
+  ],
+  "zh": [
+    "Fable 不再有设置项：本周用过后它会出现在菜单栏，用量为 0% 时则隐藏。",
+    "只有当 Claude 报告你的账户有 Fable 限额时，菜单才会显示 Fable 这一行。"
+  ]
+}

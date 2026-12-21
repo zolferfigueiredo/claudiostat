@@ -1,0 +1,52 @@
+{
+  "version": "0.8.0",
+  "date": "2026-10-23",
+  "de": [
+    "Neu: Kompakter Text. Der Text der Menüleiste steht auf zwei Zeilen und ist etwa halb so breit, sodass er die Notch weniger bedrängt. Standardmäßig ist er an; schalte ihn aus, um wieder eine Zeile zu haben.",
+    "Tempo übernimmt jetzt die Farbe von Woche: orange, sobald es schneller als das Budget ist, rot, wenn es deutlich darüber liegt."
+  ],
+  "en": [
+    "New Compact text: the menu bar text on two lines, about half as wide, so it crowds the notch less. It’s on by default; turn it off to bring back one line.",
+    "Pace now takes Week’s color: orange once faster than Budget, red well past it."
+  ],
+  "es": [
+    "Nuevo Texto compacto: el texto de la barra de menús en dos líneas, casi a la mitad de ancho, para que no se apriete contra el notch. Viene activado; desactívalo para volver a una sola línea.",
+    "Ritmo ahora toma el color de Semana: naranja cuando va más rápido que el presupuesto y rojo cuando lo supera con creces."
+  ],
+  "fr": [
+    "Nouveau Texte compact : le texte de la barre des menus sur deux lignes, environ deux fois moins large, pour moins encombrer l’encoche. Il est activé par défaut ; désactivez-le pour revenir à une seule ligne.",
+    "Rythme prend désormais la couleur de Semaine : orange dès qu’il dépasse le budget, rouge quand il le dépasse largement."
+  ],
+  "it": [
+    "Nuovo Testo compatto: il testo della barra dei menu su due righe, largo circa la metà, così ingombra meno il notch. È attivo di default; disattivalo per tornare a una sola riga.",
+    "Ritmo ora prende il colore di Settimana: arancione quando supera il budget, rosso quando lo supera di molto."
+  ],
+  "ja": [
+    "新しい「コンパクトなテキスト」: メニューバーのテキストが 2 行になって幅が約半分になり、ノッチ周りが窮屈になりにくくなります。初期状態ではオンで、オフにすると 1 行に戻ります。",
+    "ペースは週間の色を使うようになりました。予算を超えるとオレンジ、大きく超えると赤になります。"
+  ],
+  "ko": [
+    "새 '간결한 텍스트': 메뉴 막대 텍스트를 두 줄로 보여 주어 폭이 절반 정도로 줄고 노치 주변이 덜 붐빕니다. 기본값은 켜짐이며, 끄면 한 줄로 돌아갑니다.",
+    "속도가 이제 주간의 색을 따릅니다. 예산보다 빨라지면 주황색, 훨씬 넘어서면 빨간색이 됩니다."
+  ],
+  "pl": [
+    "Nowość, Kompaktowy tekst: tekst na pasku menu w dwóch wierszach, o połowę węższy, więc mniej ciśnie się przy wcięciu ekranu. Jest domyślnie włączony; wyłącz go, aby wrócić do jednego wiersza.",
+    "Tempo przyjmuje teraz kolor Tygodnia: pomarańczowy, gdy przekracza budżet, czerwony, gdy znacznie go przekracza."
+  ],
+  "pt": [
+    "Novo Texto compacto: o texto da barra de menus em duas linhas, com cerca de metade da largura, para apertar menos o notch. Vem ligado por padrão; desligue para voltar a uma linha só.",
+    "Ritmo agora usa a cor de Semana: laranja quando passa do orçamento, vermelho quando passa bastante."
+  ],
+  "ru": [
+    "Новый «Компактный текст»: текст в строке меню в две строки, примерно вдвое уже, так что рядом с вырезом экрана меньше тесноты. По умолчанию он включён; выключите, чтобы вернуть одну строку.",
+    "«Темп» теперь берёт цвет «Недели»: оранжевый, когда он выше бюджета, красный, когда намного выше."
+  ],
+  "uk": [
+    "Новий «Компактний текст»: текст у рядку меню у два рядки, приблизно вдвічі вужчий, тож біля вирізу екрана менше тісноти. За замовчуванням він увімкнений; вимкніть, щоб повернути один рядок.",
+    "«Темп» тепер бере колір «Тижня»: помаранчевий, коли він вищий за бюджет, червоний, коли значно вищий."
+  ],
+  "zh": [
+    "新增“紧凑文字”：菜单栏文字分成两行，宽度约减半，不再挤占刘海附近的空间。默认开启；关闭后恢复为一行。",
+    "速度现在沿用“本周”的颜色：超过预算时为橙色，远超预算时为红色。"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": "0.10.4",
+  "date": "2026-10-28",
+  "de": [
+    "Widgets zeichnen sich nach einem Update wieder neu. Vorher konnten sie ihr letztes Bild behalten.",
+    "Ein Klick auf ein Widget aktualisiert es. Mittlere Widgets zeigen neben „Vor … aktualisiert“ einen Pfeil.",
+    "Ein Limit, das Claude mit einer Warnung markiert (ab etwa 80%), zeigt diese jetzt nur noch, solange du es schneller verbrauchst, als seine Zeit vergeht."
+  ],
+  "en": [
+    "Widgets draw again after an update. Before, they could keep showing their last picture.",
+    "Click a widget to refresh it. Medium widgets show an arrow next to “Updated … ago”.",
+    "A limit Claude flags with a warning (from about 80%) now shows it only while you’re using it faster than its time goes by."
+  ],
+  "es": [
+    "Los widgets vuelven a redibujarse tras una actualización. Antes podían quedarse con su última imagen.",
+    "Haz clic en un widget para actualizarlo. Los widgets medianos muestran una flecha junto a «Actualizado hace …».",
+    "Un límite que Claude marca con una advertencia (desde cerca del 80%) ahora la muestra solo mientras lo gastas más rápido de lo que pasa su tiempo."
+  ],
+  "fr": [
+    "Les widgets se redessinent de nouveau après une mise à jour. Avant, ils pouvaient rester sur leur dernière image.",
+    "Un clic sur un widget l’actualise. Les widgets moyens affichent une flèche à côté de « Actualisé il y a … ».",
+    "Une limite que Claude signale par un avertissement (à partir d’environ 80%) ne l’affiche plus que tant que vous la consommez plus vite que son temps ne passe."
+  ],
+  "it": [
+    "I widget si ridisegnano di nuovo dopo un aggiornamento. Prima potevano restare fermi sull’ultima immagine.",
+    "Un clic su un widget lo aggiorna. I widget medi mostrano una freccia accanto a “Aggiornato … fa”.",
+    "Un limite che Claude segnala con un avviso (da circa l’80%) ora lo mostra solo finché lo consumi più in fretta di quanto passi il suo tempo."
+  ],
+  "ja": [
+    "アップデート後にウィジェットが再び更新されるようになりました。以前は最後の表示のまま止まることがありました。",
+    "ウィジェットをクリックすると更新されます。中サイズのウィジェットでは、「…前に更新」の横に矢印が表示されます。",
+    "Claude が警告を付ける制限（約 80% から）は、時間の経過より速く使っているあいだだけ警告が表示されるようになりました。"
+  ],
+  "ko": [
+    "업데이트 후에 위젯이 다시 갱신됩니다. 이전에는 마지막 화면에서 멈춰 있을 수 있었습니다.",
+    "위젯을 클릭하면 새로 고쳐집니다. 중간 크기 위젯에는 '… 전에 업데이트됨' 옆에 화살표가 표시됩니다.",
+    "Claude가 경고로 표시하는 한도(약 80%부터)는 이제 시간이 흐르는 속도보다 빠르게 쓰고 있을 때만 경고가 표시됩니다."
+  ],
+  "pl": [
+    "Widżety znów odświeżają się po uaktualnieniu. Wcześniej mogły zostawać przy ostatnim obrazie.",
+    "Kliknięcie widżetu odświeża go. Średnie widżety pokazują strzałkę obok napisu „Odświeżono … temu”.",
+    "Limit, który Claude oznacza ostrzeżeniem (od około 80%), pokazuje je teraz tylko wtedy, gdy zużywasz go szybciej, niż upływa jego czas."
+  ],
+  "pt": [
+    "Os widgets voltam a se redesenhar depois de uma atualização. Antes, eles podiam ficar parados na última imagem.",
+    "Clique em um widget para atualizá-lo. Os widgets médios mostram uma seta ao lado de “Atualizado há …”.",
+    "Um limite que o Claude marca com um aviso (a partir de cerca de 80%) agora mostra o aviso só enquanto você o usa mais rápido do que o tempo passa."
+  ],
+  "ru": [
+    "Виджеты снова перерисовываются после обновления. Раньше они могли застыть на последней картинке.",
+    "Щёлкните виджет, чтобы обновить его. У средних виджетов рядом с «Обновлено … назад» появляется стрелка.",
+    "Лимит, который Claude отмечает предупреждением (примерно с 80%), теперь показывает его, только пока вы расходуете лимит быстрее, чем идёт его время."
+  ],
+  "uk": [
+    "Віджети знову перемальовуються після оновлення. Раніше вони могли застигнути на останній картинці.",
+    "Клацніть віджет, щоб оновити його. У середніх віджетів поруч із «Оновлено … тому» з’являється стрілка.",
+    "Ліміт, який Claude позначає попередженням (приблизно від 80%), тепер показує його, лише поки ви витрачаєте ліміт швидше, ніж спливає його час."
+  ],
+  "zh": [
+    "更新后小组件会重新绘制。以前它们可能一直停在最后一次的画面上。",
+    "点按小组件即可刷新它。中号小组件会在“…前更新”旁边显示一个箭头。",
+    "Claude 标出警告的限额（约 80% 起），现在只有在你用得比时间流逝更快时才会显示警告。"
+  ]
+}

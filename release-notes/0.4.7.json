@@ -1,0 +1,64 @@
+{
+  "version": "0.4.7",
+  "date": "2026-10-03",
+  "de": [
+    "„Im Dock behalten“ fragt jetzt zuerst nach, denn macOS muss das Dock neu starten und Bildschirm und Menüleiste flackern kurz.",
+    "Profile, Anzeige, Daten, Tägliche Arbeitszeit und Mitteilungen haben im Menü jetzt Symbole.",
+    "Du kannst ClaudioStat jetzt mit Homebrew installieren."
+  ],
+  "en": [
+    "Keep in Dock now asks first, because macOS has to restart the Dock and the screen and menu bar blink for a moment.",
+    "Profiles, Display, Data, Daily working time and Notifications now have icons in the menu.",
+    "You can now install ClaudioStat with Homebrew."
+  ],
+  "es": [
+    "Mantener en el Dock ahora pregunta antes, porque macOS tiene que reiniciar el Dock y la pantalla y la barra de menús parpadean un momento.",
+    "Perfiles, Visualización, Datos, Jornada diaria y Notificaciones ahora tienen iconos en el menú.",
+    "Ahora puedes instalar ClaudioStat con Homebrew."
+  ],
+  "fr": [
+    "Garder dans le Dock demande désormais confirmation, car macOS doit redémarrer le Dock et l’écran et la barre des menus clignotent un instant.",
+    "Profils, Affichage, Données, Temps de travail quotidien et Notifications ont désormais des icônes dans le menu.",
+    "Vous pouvez désormais installer ClaudioStat avec Homebrew."
+  ],
+  "it": [
+    "Mantieni nel Dock ora chiede prima conferma, perché macOS deve riavviare il Dock e lo schermo e la barra dei menu lampeggiano per un attimo.",
+    "Profili, Visualizzazione, Dati, Orario di lavoro giornaliero e Notifiche hanno ora le icone nel menu.",
+    "Ora puoi installare ClaudioStat con Homebrew."
+  ],
+  "ja": [
+    "「Dock に残す」は、macOS が Dock を再起動して画面とメニューバーが一瞬ちらつくため、先に確認するようになりました。",
+    "メニューの「プロファイル」「表示」「データ」「1 日の稼働時間」「通知」にアイコンが付きました。",
+    "Homebrew で ClaudioStat をインストールできるようになりました。"
+  ],
+  "ko": [
+    "'Dock에 유지'는 macOS가 Dock을 재시동하면서 화면과 메뉴 막대가 잠시 깜박이므로, 이제 먼저 확인을 묻습니다.",
+    "메뉴의 '프로필', '표시', '데이터', '하루 근무 시간', '알림'에 아이콘이 생겼습니다.",
+    "이제 Homebrew로 ClaudioStat을 설치할 수 있습니다."
+  ],
+  "pl": [
+    "Opcja Zostaw w Docku pyta teraz o zgodę, bo macOS musi uruchomić Dock ponownie, a ekran i pasek menu na chwilę mrugają.",
+    "Profile, Wyświetlanie, Dane, Dzienny czas pracy i Powiadomienia mają teraz ikony w menu.",
+    "Możesz teraz zainstalować ClaudioStat przez Homebrew."
+  ],
+  "pt": [
+    "Manter no Dock agora pergunta antes, porque o macOS precisa reiniciar o Dock e a tela e a barra de menus piscam por um instante.",
+    "Perfis, Exibição, Dados, Tempo de trabalho diário e Notificações agora têm ícones no menu.",
+    "Agora você pode instalar o ClaudioStat com o Homebrew."
+  ],
+  "ru": [
+    "«Оставить в Dock» теперь сначала спрашивает, потому что macOS должна перезапустить Dock, а экран и строка меню на миг мигнут.",
+    "У пунктов «Профили», «Вид», «Данные», «Рабочее время в день» и «Уведомления» в меню появились значки.",
+    "Теперь ClaudioStat можно установить через Homebrew."
+  ],
+  "uk": [
+    "«Залишити в Dock» тепер спершу питає, бо macOS має перезапустити Dock, а екран і рядок меню на мить блимнуть.",
+    "У пунктів «Профілі», «Вигляд», «Дані», «Робочий час на день» і «Сповіщення» в меню з’явилися іконки.",
+    "Тепер ClaudioStat можна встановити через Homebrew."
+  ],
+  "zh": [
+    "“保留在 Dock 中”现在会先询问，因为 macOS 需要重新启动程序坞，屏幕和菜单栏会短暂闪烁。",
+    "菜单中的“个人资料”“显示”“数据”“每日工作时长”和“通知”现在都有了图标。",
+    "现在可以用 Homebrew 安装 ClaudioStat。"
+  ]
+}

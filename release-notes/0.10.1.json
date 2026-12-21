@@ -1,0 +1,52 @@
+{
+  "version": "0.10.1",
+  "date": "2026-10-26",
+  "de": [
+    "Weniger Speicherverbrauch: Das Einstellungsfenster wird beim Schließen freigegeben, und ClaudioStat liest viel weniger von Claudes Protokollen.",
+    "Die Menüleiste folgt Änderungen an den Einstellungen von ClaudioStat, die von außerhalb der App kommen, etwa aus einem Skript, innerhalb einer Sekunde."
+  ],
+  "en": [
+    "Lower memory use: the Settings window is let go of when you close it, and ClaudioStat reads much less of Claude’s transcripts.",
+    "The menu bar follows changes made to ClaudioStat’s settings from outside the app, such as from a script, within a second."
+  ],
+  "es": [
+    "Menos uso de memoria: la ventana de Ajustes se libera al cerrarla, y ClaudioStat lee mucho menos de las transcripciones de Claude.",
+    "La barra de menús sigue en un segundo los cambios hechos en los ajustes de ClaudioStat desde fuera de la app, por ejemplo desde un script."
+  ],
+  "fr": [
+    "Moins de mémoire utilisée : la fenêtre de Réglages est libérée à sa fermeture, et ClaudioStat lit beaucoup moins des transcriptions de Claude.",
+    "La barre des menus suit en une seconde les modifications des réglages de ClaudioStat faites hors de l’app, par exemple depuis un script."
+  ],
+  "it": [
+    "Meno memoria usata: la finestra Impostazioni viene liberata quando la chiudi e ClaudioStat legge molto meno delle trascrizioni di Claude.",
+    "La barra dei menu segue entro un secondo le modifiche alle impostazioni di ClaudioStat fatte dall’esterno dell’app, per esempio da uno script."
+  ],
+  "ja": [
+    "メモリ使用量が減りました。設定ウインドウは閉じると解放され、Claude の会話記録の読み込み量も大きく減りました。",
+    "スクリプトなど、アプリの外から ClaudioStat の設定を変えても、メニューバーが 1 秒以内に追従します。"
+  ],
+  "ko": [
+    "메모리 사용량이 줄었습니다. 설정 창은 닫으면 메모리에서 해제되고, Claude의 대화 기록을 훨씬 적게 읽습니다.",
+    "스크립트처럼 앱 밖에서 ClaudioStat의 설정을 바꿔도 메뉴 막대가 1초 안에 따라갑니다."
+  ],
+  "pl": [
+    "Mniejsze zużycie pamięci: okno Ustawienia jest zwalniane po zamknięciu, a ClaudioStat czyta znacznie mniej z zapisów rozmów Claude.",
+    "Pasek menu w ciągu sekundy podąża za zmianami ustawień ClaudioStat wprowadzonymi poza aplikacją, na przykład ze skryptu."
+  ],
+  "pt": [
+    "Menos uso de memória: a janela de Ajustes é liberada ao ser fechada, e o ClaudioStat lê bem menos das transcrições do Claude.",
+    "A barra de menus acompanha em um segundo as mudanças feitas nos ajustes do ClaudioStat fora do app, por exemplo por um script."
+  ],
+  "ru": [
+    "Меньше памяти: окно настроек освобождается при закрытии, а ClaudioStat читает гораздо меньше из записей разговоров Claude.",
+    "Строка меню за секунду отражает изменения настроек ClaudioStat, сделанные вне приложения, например из скрипта."
+  ],
+  "uk": [
+    "Менше пам’яті: вікно налаштувань звільняється під час закриття, а ClaudioStat читає значно менше із записів розмов Claude.",
+    "Рядок меню за секунду відображає зміни налаштувань ClaudioStat, зроблені поза застосунком, наприклад зі скрипту."
+  ],
+  "zh": [
+    "占用的内存更少：设置窗口关闭后会被释放，ClaudioStat 读取的 Claude 对话记录也少了很多。",
+    "在应用之外（例如通过脚本）更改 ClaudioStat 的设置时，菜单栏会在一秒内跟着更新。"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "0.6.0",
+  "date": "2026-10-16",
+  "de": [
+    "Neues Fenster „Über“: Symbol, Urheber, Version, „Nach Updates suchen…“, die Website und eine Taste „Spendier mir einen Kaffee“.",
+    "Der Eintrag für die Statusseite ist aus dem Menü verschwunden."
+  ],
+  "en": [
+    "A new About window: the icon, who made it, the version, Check for updates…, the website and a Buy me a coffee button.",
+    "The status page item is gone from the menu."
+  ],
+  "es": [
+    "Nueva ventana Acerca de: el icono, quién la hizo, la versión, Buscar actualizaciones…, el sitio web y un botón Invítame a un café.",
+    "El elemento de la página de estado ya no está en el menú."
+  ],
+  "fr": [
+    "Nouvelle fenêtre À propos : l’icône, l’auteur, la version, Rechercher les mises à jour…, le site web et un bouton Offrez-moi un café.",
+    "L’élément de la page d’état a disparu du menu."
+  ],
+  "it": [
+    "Nuova finestra Info: l’icona, chi l’ha creata, la versione, Cerca aggiornamenti…, il sito web e un pulsante Offrimi un caffè.",
+    "La voce della pagina di stato non c’è più nel menu."
+  ],
+  "ja": [
+    "新しい「情報」ウインドウ: アイコン、制作者、バージョン、「アップデートを確認…」、Web サイト、「コーヒーをおごる」ボタンが並びます。",
+    "メニューからステータスページの項目がなくなりました。"
+  ],
+  "ko": [
+    "새로운 '정보' 창: 아이콘, 만든 사람, 버전, '업데이트 확인…', 웹사이트, '커피 한 잔 사 주기' 버튼이 들어 있습니다.",
+    "메뉴에서 상태 페이지 항목이 사라졌습니다."
+  ],
+  "pl": [
+    "Nowe okno Informacje: ikona, autor, wersja, Sprawdź uaktualnienia…, strona i przycisk Postaw mi kawę.",
+    "Z menu zniknęła pozycja strony statusu."
+  ],
+  "pt": [
+    "Nova janela Sobre: o ícone, quem fez, a versão, Buscar atualizações…, o site e um botão Me pague um café.",
+    "O item da página de status saiu do menu."
+  ],
+  "ru": [
+    "Новое окно «О программе»: значок, автор, версия, «Проверить обновления…», сайт и кнопка «Угостите меня кофе».",
+    "Из меню убран пункт со страницей статуса."
+  ],
+  "uk": [
+    "Нове вікно «Про програму»: іконка, автор, версія, «Перевірити оновлення…», сайт і кнопка «Пригостіть мене кавою».",
+    "Із меню прибрано пункт зі сторінкою статусу."
+  ],
+  "zh": [
+    "全新的“关于”窗口：图标、作者、版本、“检查更新…”、网站，以及“请我喝杯咖啡”按钮。",
+    "菜单里不再有状态页面这一项。"
+  ]
+}
