@@ -25,7 +25,7 @@ fi
 
 OUT=${1:-/tmp/claudiostat-screenshots}
 EARLIER=${2:-}
-WORK=/tmp/claudiostat-run
+WORK="$PWD/.cache/run"
 export TMPDIR="$WORK/tmp" SWIFTPM_MODULECACHE_OVERRIDE="$WORK/modules" CLANG_MODULE_CACHE_PATH="$WORK/modules"
 mkdir -p "$TMPDIR" "$OUT"
 rm -f "$OUT"/*.png "$OUT/README.md" "$OUT/changes.tsv"
