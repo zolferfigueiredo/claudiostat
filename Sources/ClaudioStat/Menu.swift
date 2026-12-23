@@ -123,9 +123,9 @@ extension AppDelegate {
             }
             // Shown with the usage details off too, and named when several profiles are on.
             for path in shown where accounts[path]?.usage?.hasReset == true {
-                let line = NSMenuItem()
-                line.attributedTitle = NSAttributedString(string: "\(resetSign) \(tr("reset_available"))" + (shown.count > 1 ? " · \(profileName(path))" : ""),
-                                                          attributes: [.font: NSFont.menuFont(ofSize: 0), .foregroundColor: NSColor.labelColor])
+                let line = NSMenuItem(), text = tr("reset_available") + (shown.count > 1 ? " · \(profileName(path))" : "")
+                line.attributedTitle = joined([resetSign(), NSAttributedString(string: text)], separator: " ", font: .menuFont(ofSize: 0))
+                line.setAccessibilityLabel(text)
                 line.isEnabled = false
                 menu.addItem(line)
             }

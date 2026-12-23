@@ -267,8 +267,18 @@ nonisolated func barStats(_ usage: Usage?, rates: (session: Rate, week: Rate)?, 
     return found
 }
 
-/// Right of a profile's numbers while it has a limit reset to use.
-nonisolated let resetSign = "↻"
+/// Right of a profile's numbers while it has a limit reset to use. Yellow, as orange and red already mean a pace, and
+/// filled, as yellow lines are hard to see on a light menu bar.
+nonisolated func resetSign() -> NSAttributedString {
+    let badge = NSImage(systemSymbolName: "arrow.clockwise.circle.fill", accessibilityDescription: nil)?
+        .withSymbolConfiguration(.init(pointSize: 14.5, weight: .bold).applying(.init(paletteColors: [.black, .systemYellow])))
+    badge?.isTemplate = false
+    let sign = NSTextAttachment(), size = badge?.size ?? .zero
+    sign.image = badge
+    // Centred on the capitals.
+    sign.bounds = NSRect(x: 0, y: (NSFont.menuBarFont(ofSize: 0).capHeight - size.height) / 2, width: size.width, height: size.height)
+    return NSAttributedString(attachment: sign)
+}
 
 nonisolated func colored(_ text: String, _ color: NSColor?) -> NSAttributedString {
     NSAttributedString(string: text, attributes: color.map { [.foregroundColor: $0] } ?? [:])
@@ -305,7 +315,7 @@ nonisolated func barText(_ usage: Usage?, rates: (session: Rate, week: Rate)? = 
     }
     // A profile without any letter is left out whole.
     guard !parts.isEmpty else { return NSAttributedString() }
-    if usage?.hasReset == true { parts.append(NSAttributedString(string: resetSign)) }
+    if usage?.hasReset == true { parts.append(resetSign()) }
     if let profile { parts.insert(NSAttributedString(string: profile), at: 0) }
     return joined(parts, separator: "  ")
 }
@@ -328,7 +338,7 @@ nonisolated func compactText(_ usage: Usage?, rates: (session: Rate, week: Rate)
     }
     var groups = [grid, side.isEmpty ? [] : [side]].filter { !$0.isEmpty }
     // In the last group, so it stays closer to its own numbers than to the next profile's.
-    if usage?.hasReset == true { groups[groups.count - 1].append([NSAttributedString(string: resetSign)]) }
+    if usage?.hasReset == true { groups[groups.count - 1].append([resetSign()]) }
     return (profile.map { [[[NSAttributedString(string: $0)]]] } ?? []) + groups
 }
 
@@ -467,9 +477,16 @@ nonisolated func redrawn(_ image: NSImage?, alpha: CGFloat = 1, lift: CGFloat = 
 
 /// The text at `alpha` opacity, colored parts keeping their color.
 nonisolated func faded(_ text: NSAttributedString, _ alpha: CGFloat) -> NSAttributedString {
-    let copy = NSMutableAttributedString(attributedString: text)
-    copy.enumerateAttribute(.foregroundColor, in: NSRange(location: 0, length: copy.length)) { color, range, _ in
+    let copy = NSMutableAttributedString(attributedString: text), all = NSRange(location: 0, length: copy.length)
+    copy.enumerateAttribute(.foregroundColor, in: all) { color, range, _ in
         copy.addAttribute(.foregroundColor, value: ((color as? NSColor) ?? .labelColor).withAlphaComponent(alpha), range: range)
+    }
+    copy.enumerateAttribute(.attachment, in: all) { sign, range, _ in
+        guard let sign = sign as? NSTextAttachment else { return }
+        let dimmed = NSTextAttachment()
+        dimmed.image = redrawn(sign.image, alpha: alpha)
+        dimmed.bounds = sign.bounds
+        copy.addAttribute(.attachment, value: dimmed, range: range)
     }
     return copy
 }

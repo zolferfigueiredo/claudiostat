@@ -73,12 +73,22 @@ func dailyBudgetTable(now: String, week: Int, reset: String, hours: Double, expe
 
 @Test func signRightOfTheNumbers() throws {
     let usage = Usage(session: Limit(percent: 54), week: Limit(percent: 6), hasReset: true)
-    #expect(barText(usage, showBudget: false, profile: "work").string == "work  S 54%  W 6%  ↻")
-    #expect(compactText(usage, showBudget: false).map { $0.map { $0.map(\.string) } } == [[["S 54%", "W 6%"], ["↻"]]])
+    #expect(barText(usage, showBudget: false, profile: "work").string == "work  S 54%  W 6%  " + resetSign().string)
+    #expect(compactText(usage, showBudget: false).map { $0.map { $0.map(\.string) } } == [[["S 54%", "W 6%"], [resetSign().string]]])
     #expect(barText(Usage(hasReset: true), showBudget: false).string == "")
     #expect(keepSeverity(usage, from: Usage(session: Limit(percent: 50))).hasReset == true)
     // The history saved by an earlier version has no hasReset.
     #expect(try JSONDecoder().decode(Usage.self, from: Data(#"{"week":{"percent":6,"locked":false}}"#.utf8)).hasReset == nil)
+}
+
+@Test func signFadesWithTheNumbers() throws {
+    func opacity(_ text: NSAttributedString) throws -> CGFloat {
+        let sign = try #require(text.attribute(.attachment, at: 0, effectiveRange: nil) as? NSTextAttachment)
+        let badge = try #require(sign.image?.tiffRepresentation.flatMap(NSBitmapImageRep.init(data:)))
+        return try #require(badge.colorAt(x: badge.pixelsWide / 4, y: badge.pixelsHigh / 2)).alphaComponent
+    }
+    #expect(try opacity(resetSign()) > 0.95)
+    #expect(abs(try opacity(faded(resetSign(), 0.5)) - 0.5) < 0.05)
 }
 
 @Test func parsesEpochResetTimes() {

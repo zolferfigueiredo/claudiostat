@@ -67,7 +67,7 @@ S and W turn orange when they come within 5 points of how much of their window h
 ## Features
 
 - **Every reset, counted down.** Open the menu to see when each limit resets and how much of the week you can use per day.
-- **Ready for limit resets.** When Claude gives you a limit reset to use, a ↻ appears right of the numbers and the menu says **Reset available**. Claude Code doesn't report resets to other apps yet (checked up to 2.1.355), so until it does, look at [claude.ai's usage page](https://claude.ai/settings/usage).
+- **Ready for limit resets.** When Claude gives you a limit reset to use, a yellow ↻ appears right of the numbers and the menu says **Reset available**. Claude Code doesn't report resets to other apps yet (checked up to 2.1.355), so until it does, look at [claude.ai's usage page](https://claude.ai/settings/usage).
 - **Zero tokens.** It sends Claude Code one `get_usage` request and no prompt, so a refresh takes nothing from your limits.
 - **Never sees your login.** Signing in runs Claude Code's own `claude auth login` in your browser. ClaudioStat never sees or stores a credential.
 - **Shows when tokens are going.** The icon pulses while Claude Code is writing a reply on this Mac.
@@ -115,7 +115,7 @@ Every refresh, ClaudioStat runs your installed Claude Code once, headless, and s
     Under **Show activity**: **Icon** (on) and **Text** (off) pick what pulses while Claude Code writes a reply.
   - **About**: the version, **Check for updates…** and the website.
 - **Show usage details** (on): every limit with its reset countdown, then pace and the budget. With several profiles shown, each in its own block or submenu.
-- **Reset available**, with a ↻: only while a profile has a limit reset to use, and with its name when several are shown. It uses nothing by itself.
+- **Reset available**, with a yellow ↻: only while a profile has a limit reset to use, and with its name when several are shown. It uses nothing by itself.
 - **Refresh** (⌘R).
 - **Launch at login** (from the Applications folder) and **Keep in Dock**.
 - **Check for updates…**, and **Check automatically** daily, weekly (default) or never.
