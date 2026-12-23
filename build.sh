@@ -1,14 +1,15 @@
 #!/bin/bash
 # Runs the tests, builds ClaudioStat.app and writes dist/ClaudioStat-<version>.dmg.
 # `./build.sh app` stops at the unsigned dist/dmg/ClaudioStat.app, and `./build.sh dmg` signs that app and makes the DMG.
-# Every intermediate (SwiftPM build, caches, module cache, TMPDIR) lives in one /tmp dir deleted on exit.
+# Every intermediate (SwiftPM build, caches, module cache, TMPDIR) lives in one .cache/build.* dir, deleted on exit.
 set -euo pipefail
 cd "$(dirname "$0")"
 MODE=${1:-all}
 
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Info.plist)
 DMG="dist/ClaudioStat-$VERSION.dmg"
-WORK=$(mktemp -d /tmp/claudiostat.XXXXXX)
+mkdir -p .cache
+WORK=$(mktemp -d "$PWD/.cache/build.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 trap 'exit 130' INT TERM
 export TMPDIR="$WORK/tmp" SWIFTPM_MODULECACHE_OVERRIDE="$WORK/modules" CLANG_MODULE_CACHE_PATH="$WORK/modules"

@@ -1,9 +1,9 @@
 #!/bin/bash
-# Builds a debug ClaudioStat.app in /tmp/claudiostat-run and opens it, quitting any running copy first.
+# Builds a debug ClaudioStat.app in .cache/run and opens it, quitting any running copy first.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-WORK=/tmp/claudiostat-run
+WORK="$PWD/.cache/run"
 export TMPDIR="$WORK/tmp" SWIFTPM_MODULECACHE_OVERRIDE="$WORK/modules" CLANG_MODULE_CACHE_PATH="$WORK/modules"
 mkdir -p "$TMPDIR"
 # Swift Build writes the constants widget.sh makes the widget's App Intents file from.

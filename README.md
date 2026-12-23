@@ -144,9 +144,9 @@ A warning triangle replaces the icon when Claude itself flags a limit: locked ou
 ./build.sh
 ```
 
-It runs the tests, builds a universal app and writes `dist/ClaudioStat-<version>.dmg`. It needs Xcode 26 (Swift 6.2 or later). Every intermediate goes to a folder in `/tmp` that is deleted when the script ends.
+It runs the tests, builds a universal app and writes `dist/ClaudioStat-<version>.dmg`. It needs Xcode 26 (Swift 6.2 or later). Every intermediate goes to a folder under `.cache/` that is deleted when the script ends.
 
-To try a change, run `./run.sh`. It builds a debug copy in `/tmp/claudiostat-run`, quits any running ClaudioStat and opens the new one.
+To try a change, run `./run.sh`. It builds a debug copy in `.cache/run`, quits any running ClaudioStat and opens the new one.
 
 `./run.sh -testNotifications YES` also shows every notification, to check how they read: the update notice, offering the next version, then Week at 80% and 90% and each limit reached, 8 seconds apart. The installed app does the same with `open -a ClaudioStat --args -testNotifications YES` once quit.
 
