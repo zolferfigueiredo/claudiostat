@@ -422,6 +422,18 @@ Every look of the menu bar, dark on the left and light on the right. Made by `sc
 | Fable reached · text only · one line · two profiles | ![Fable reached · text only · one line · two profiles](fable-reached-text-only-one-line-two-profiles.png) |
 | Fable reached · icon only · app icon | ![Fable reached · icon only · app icon](fable-reached-icon-only-app-icon.png) |
 | Fable reached · icon only · star | ![Fable reached · icon only · star](fable-reached-icon-only-star.png) |
+| reset available · icon and text · app icon · compact · one profile | ![reset available · icon and text · app icon · compact · one profile](reset-available-icon-and-text-app-icon-compact-one-profile.png) |
+| reset available · icon and text · app icon · compact · two profiles | ![reset available · icon and text · app icon · compact · two profiles](reset-available-icon-and-text-app-icon-compact-two-profiles.png) |
+| reset available · icon and text · app icon · one line · one profile | ![reset available · icon and text · app icon · one line · one profile](reset-available-icon-and-text-app-icon-one-line-one-profile.png) |
+| reset available · icon and text · app icon · one line · two profiles | ![reset available · icon and text · app icon · one line · two profiles](reset-available-icon-and-text-app-icon-one-line-two-profiles.png) |
+| reset available · icon and text · star · compact · one profile | ![reset available · icon and text · star · compact · one profile](reset-available-icon-and-text-star-compact-one-profile.png) |
+| reset available · icon and text · star · compact · two profiles | ![reset available · icon and text · star · compact · two profiles](reset-available-icon-and-text-star-compact-two-profiles.png) |
+| reset available · text only · compact · one profile | ![reset available · text only · compact · one profile](reset-available-text-only-compact-one-profile.png) |
+| reset available · text only · compact · two profiles | ![reset available · text only · compact · two profiles](reset-available-text-only-compact-two-profiles.png) |
+| reset available · text only · one line · one profile | ![reset available · text only · one line · one profile](reset-available-text-only-one-line-one-profile.png) |
+| reset available · text only · one line · two profiles | ![reset available · text only · one line · two profiles](reset-available-text-only-one-line-two-profiles.png) |
+| reset available · icon only · app icon | ![reset available · icon only · app icon](reset-available-icon-only-app-icon.png) |
+| reset available · icon only · star | ![reset available · icon only · star](reset-available-icon-only-star.png) |
 | rate limited · icon and text · app icon · compact · one profile | ![rate limited · icon and text · app icon · compact · one profile](rate-limited-icon-and-text-app-icon-compact-one-profile.png) |
 | rate limited · icon and text · app icon · compact · two profiles | ![rate limited · icon and text · app icon · compact · two profiles](rate-limited-icon-and-text-app-icon-compact-two-profiles.png) |
 | rate limited · icon and text · app icon · one line · one profile | ![rate limited · icon and text · app icon · one line · one profile](rate-limited-icon-and-text-app-icon-one-line-one-profile.png) |
