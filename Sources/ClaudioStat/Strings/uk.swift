@@ -121,6 +121,7 @@ extension Strings {
         "rename_question": "Перейменувати {name}",
         "reopen": "Відкрити знову",
         "reopen_failed": "Не вдалося відкрити знову: {error} Завершіть програму й відкрийте її самі.",
+        "reset_available": "Доступне скидання",
         "reset_done.fable": "Ліміт Fable скинуто",
         "reset_done.session": "Ліміт сесії скинуто",
         "reset_done.week": "Ліміт тижня скинуто",

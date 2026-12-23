@@ -117,6 +117,7 @@ extension Strings {
         "rename_question": "Renommer {name}",
         "reopen": "Rouvrir",
         "reopen_failed": "Impossible de rouvrir : {error} Quittez l’app et ouvrez-la vous-même.",
+        "reset_available": "Réinitialisation disponible",
         "reset_done.fable": "Limite Fable réinitialisée",
         "reset_done.session": "Limite de session réinitialisée",
         "reset_done.week": "Limite hebdomadaire réinitialisée",

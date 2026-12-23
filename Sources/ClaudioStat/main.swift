@@ -313,7 +313,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let image = alert != nil ? warningIcon()
             : mode == "numbers" && !shown.isEmpty ? nil
             : defaults.string(forKey: "icon") == "app" ? appIcon : star(tint)
-        let title = shown.isEmpty ? joined([NSAttributedString(string: tr("add_a_profile"))]) : mode == "icon" ? NSAttributedString() : bar
+        let sign = counted.contains { accounts[$0]?.usage?.hasReset == true } ? joined([NSAttributedString(string: resetSign)]) : NSAttributedString()
+        let title = shown.isEmpty ? joined([NSAttributedString(string: tr("add_a_profile"))]) : mode == "icon" ? sign : bar
         // While Claude Code writes a reply: 100% to 40% opacity and back every 1.5 seconds.
         // A session quiet for 10 minutes has stopped, however its transcript ends.
         let thinking = midReply.values.contains { now.timeIntervalSince($0) < 600 }
@@ -321,7 +322,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let fadeText = thinking && mode != "icon" && defaults.bool(forKey: "loadingText")
         let alpha = 0.7 + 0.3 * cos(now.timeIntervalSinceReferenceDate * 2 * .pi / 1.5)
         let icon = fadeIcon ? redrawn(image, alpha: alpha) : image
-        let background = defaults.bool(forKey: "background"), spoken = (alert.map { "\($0) · " } ?? "") + bar.string
+        let background = defaults.bool(forKey: "background"), spoken = (alert.map { "\($0) · " } ?? "")
+            + bar.string.replacingOccurrences(of: resetSign, with: tr("reset_available"))
         if !compact.isEmpty, mode != "icon" {
             // A title has one line, so the two go beside the icon in its image, which appearsDisabled dims whole.
             let lines = twoLines(compact), both = beside(icon, fadeText ? redrawn(lines, alpha: alpha) ?? lines : lines)
@@ -343,9 +345,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             } else {
                 button.image = icon
                 button.attributedTitle = text
-                button.imagePosition = mode == "icon" && !shown.isEmpty ? .imageOnly : .imageLeading
+                button.imagePosition = mode == "icon" && !shown.isEmpty && sign.length == 0 ? .imageOnly : .imageLeading
             }
         }
+        // A title is read out as it is, and VoiceOver has no good word for the sign. Always set: nil doesn't bring back
+        // the image's own description.
+        button.setAccessibilityLabel(!spoken.isEmpty ? spoken : title.length > 0 ? title.string : "ClaudioStat")
         button.appearsDisabled = paused
         if (fadeIcon || fadeText) != (pulse != nil) {
             pulse?.invalidate()

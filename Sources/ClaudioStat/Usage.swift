@@ -12,6 +12,7 @@ nonisolated struct Usage: Equatable, Codable {
     var session: Limit?
     var week: Limit?
     var fable: Limit?
+    var hasReset: Bool?      // optional, so the readings saved before it still decode
 }
 
 nonisolated enum UsageResult: Equatable { case ok(Usage), notFound, signedOut, rateLimited, failed }
@@ -32,7 +33,7 @@ nonisolated func parseReply(_ line: String) -> UsageResult? {
 /// Reads the documented `rate_limits` fields. A missing window stays nil (shown as "-").
 /// Not the raw `limits[]` array: Claude Code drops it when it answers from its own recent snapshot,
 /// so it only supplies the optional severity.
-nonisolated func parseUsage(_ json: [String: Any]) -> Usage? {
+nonisolated func parseUsage(_ json: [String: Any], now: Date = .now) -> Usage? {
     let list = json["limits"] as? [[String: Any]]
     func limit(_ window: Any?, _ kind: String, _ isMine: ([String: Any]) -> Bool = { _ in true }) -> Limit? {
         guard let window = window as? [String: Any], let used = window["utilization"] as? NSNumber else { return nil }
@@ -45,8 +46,18 @@ nonisolated func parseUsage(_ json: [String: Any]) -> Usage? {
     let usage = Usage(session: limit(json["five_hour"], "session"), week: limit(json["seven_day"], "weekly_all"),
                       fable: limit(scoped.first { fable($0["display_name"]) }, "weekly_scoped") {
                           fable((($0["scope"] as? [String: Any])?["model"] as? [String: Any])?["display_name"])
-                      })
+                      }, hasReset: holdsReset(json["cedar_ember"], now: now))
     return usage.session == nil && usage.week == nil ? nil : usage
+}
+
+/// Whether a limit reset is there to use: the grants behind the Reset button on claude.ai's usage page, by Claude Code's
+/// own rule. Up to 2.1.355 its `get_usage` reply always has null here, so this stays false until it fills them in.
+nonisolated func holdsReset(_ offer: Any?, now: Date) -> Bool {
+    guard let offer = offer as? [String: Any], offer["eligible"] as? Bool == true else { return false }
+    return (offer["grants"] as? [[String: Any]] ?? []).contains { grant in
+        (grant["resets_left"] as? Int ?? 0) > 0 && grant["paused"] as? Bool != true
+            && parseDate(grant["ends_at"]).map { $0 > now } ?? true
+    }
 }
 
 /// resets_at can drift by fractions of a second between replies; real windows are hours apart.
@@ -62,7 +73,8 @@ nonisolated func keepSeverity(_ new: Usage, from old: Usage?) -> Usage {
         limit.severity = before?.severity
         return limit
     }
-    return Usage(session: keep(new.session, old?.session), week: keep(new.week, old?.week), fable: keep(new.fable, old?.fable))
+    return Usage(session: keep(new.session, old?.session), week: keep(new.week, old?.week), fable: keep(new.fable, old?.fable),
+                 hasReset: new.hasReset)
 }
 
 /// The first limit Claude flags: locked out, or any severity other than normal while it's used faster than its time
@@ -255,6 +267,9 @@ nonisolated func barStats(_ usage: Usage?, rates: (session: Rate, week: Rate)?, 
     return found
 }
 
+/// Right of a profile's numbers while it has a limit reset to use.
+nonisolated let resetSign = "↻"
+
 nonisolated func colored(_ text: String, _ color: NSColor?) -> NSAttributedString {
     NSAttributedString(string: text, attributes: color.map { [.foregroundColor: $0] } ?? [:])
 }
@@ -290,6 +305,7 @@ nonisolated func barText(_ usage: Usage?, rates: (session: Rate, week: Rate)? = 
     }
     // A profile without any letter is left out whole.
     guard !parts.isEmpty else { return NSAttributedString() }
+    if usage?.hasReset == true { parts.append(NSAttributedString(string: resetSign)) }
     if let profile { parts.insert(NSAttributedString(string: profile), at: 0) }
     return joined(parts, separator: "  ")
 }
@@ -310,7 +326,10 @@ nonisolated func compactText(_ usage: Usage?, rates: (session: Rate, week: Rate)
     let grid = (0..<max(top.count, bottom.count)).map { column in
         [top, bottom].map { $0.indices.contains(column) ? $0[column] : NSAttributedString() }
     }
-    return (profile.map { [[[NSAttributedString(string: $0)]]] } ?? []) + [grid, side.isEmpty ? [] : [side]].filter { !$0.isEmpty }
+    var groups = [grid, side.isEmpty ? [] : [side]].filter { !$0.isEmpty }
+    // In the last group, so it stays closer to its own numbers than to the next profile's.
+    if usage?.hasReset == true { groups[groups.count - 1].append([NSAttributedString(string: resetSign)]) }
+    return (profile.map { [[[NSAttributedString(string: $0)]]] } ?? []) + groups
 }
 
 /// compactText's groups drawn on the menu bar's two lines, as a title has only one. Text in labelColor follows a light

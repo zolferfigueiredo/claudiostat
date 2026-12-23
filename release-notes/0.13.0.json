@@ -1,0 +1,16 @@
+{
+  "version": "0.13.0",
+  "date": "2026-12-23",
+  "de": ["Bereit für Limit-Resets: Hast du einen verfügbaren Reset, zeigen es dir ein ↻ rechts neben den Zahlen und eine Zeile im Menü. Claude Code meldet Resets noch nicht, daher erscheint beides erst, sobald es das tut."],
+  "en": ["Ready for limit resets: when you have one to use, a ↻ right of the numbers and a line in the menu tell you. Claude Code doesn’t report resets yet, so both appear only once it does."],
+  "es": ["Preparado para los reinicios de límite: cuando tengas uno disponible, te lo dirán un ↻ a la derecha de los números y una línea en el menú. Claude Code todavía no informa de los reinicios, así que ambos aparecerán solo cuando lo haga."],
+  "fr": ["Prêt pour les réinitialisations de limite : quand vous en avez une à utiliser, un ↻ à droite des chiffres et une ligne dans le menu vous l’indiquent. Claude Code ne les signale pas encore : les deux n’apparaîtront que lorsqu’il le fera."],
+  "it": ["Pronto per gli azzeramenti dei limiti: quando ne hai uno da usare, te lo dicono un ↻ a destra dei numeri e una riga nel menu. Claude Code non li segnala ancora, quindi compariranno solo quando lo farà."],
+  "ja": ["制限のリセットに対応しました。使えるリセットがあると、数字の右の ↻ とメニューの行でお知らせします。Claude Code はまだリセットの情報を提供していないため、提供が始まるまで表示されません。"],
+  "ko": ["한도 재설정에 대비했습니다. 사용할 수 있는 재설정이 있으면 숫자 오른쪽의 ↻와 메뉴의 한 줄로 알려 줍니다. Claude Code가 아직 재설정을 알려 주지 않으므로, 지원이 시작된 뒤에야 표시됩니다."],
+  "pl": ["Gotowe na resety limitów: gdy masz reset do wykorzystania, pokażą to znak ↻ po prawej stronie liczb i wiersz w menu. Claude Code jeszcze nie podaje resetów, więc pojawią się dopiero, gdy zacznie."],
+  "pt": ["Pronto para os reinícios de limite: quando você tiver um para usar, um ↻ à direita dos números e uma linha no menu avisam. O Claude Code ainda não informa os reinícios, então os dois só aparecem quando ele informar."],
+  "ru": ["Готово к сбросам лимитов: когда у вас есть доступный сброс, об этом скажут значок ↻ справа от чисел и строка в меню. Claude Code пока не сообщает о сбросах, поэтому они появятся, только когда он начнёт это делать."],
+  "uk": ["Готово до скидань лімітів: коли у вас є доступне скидання, про це скажуть значок ↻ праворуч від чисел і рядок у меню. Claude Code поки не повідомляє про скидання, тож вони з’являться, лише коли він почне це робити."],
+  "zh": ["已为限额重置做好准备：当你有可用的重置时，数字右侧会出现 ↻，菜单中也会显示一行提示。Claude Code 目前还不提供重置信息，因此要等它支持后才会显示。"]
+}
