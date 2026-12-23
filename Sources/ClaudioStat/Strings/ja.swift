@@ -115,6 +115,7 @@ extension Strings {
         "rename_question": "{name} の名前を変更",
         "reopen": "開き直す",
         "reopen_failed": "開き直せませんでした: {error} アプリを終了して、自分で開いてください。",
+        "reset_available": "リセットを使えます",
         "reset_done.fable": "Fable の制限がリセットされました",
         "reset_done.session": "セッションの制限がリセットされました",
         "reset_done.week": "週間の制限がリセットされました",

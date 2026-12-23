@@ -121,6 +121,7 @@ extension Strings {
         "rename_question": "Zmień nazwę {name}",
         "reopen": "Otwórz ponownie",
         "reopen_failed": "Nie udało się otworzyć ponownie: {error} Zakończ aplikację i otwórz ją samodzielnie.",
+        "reset_available": "Dostępny reset",
         "reset_done.fable": "Limit Fable zresetowany",
         "reset_done.session": "Limit sesji zresetowany",
         "reset_done.week": "Limit tygodnia zresetowany",

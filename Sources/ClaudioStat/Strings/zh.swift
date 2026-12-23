@@ -115,6 +115,7 @@ extension Strings {
         "rename_question": "重命名 {name}",
         "reopen": "重新打开",
         "reopen_failed": "无法重新打开：{error} 请退出应用后自行打开。",
+        "reset_available": "可用重置",
         "reset_done.fable": "Fable 限额已重置",
         "reset_done.session": "会话限额已重置",
         "reset_done.week": "每周限额已重置",

@@ -115,6 +115,7 @@ extension Strings {
         "rename_question": "{name} 이름 변경",
         "reopen": "다시 열기",
         "reopen_failed": "다시 열 수 없음: {error} 앱을 종료한 후 직접 여세요.",
+        "reset_available": "재설정 사용 가능",
         "reset_done.fable": "Fable 한도 재설정됨",
         "reset_done.session": "세션 한도 재설정됨",
         "reset_done.week": "주간 한도 재설정됨",

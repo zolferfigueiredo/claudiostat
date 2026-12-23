@@ -54,6 +54,43 @@ func dailyBudgetTable(now: String, week: Int, reset: String, hours: Double, expe
     #expect(usage.fable == Limit(percent: 7, resetsAt: date("2026-10-01T11:00:00Z")))
 }
 
+// The reset grants as Claude Code reads them. Its get_usage reply has null here so far.
+@Test func findsAResetToUse() {
+    let now = date("2026-12-24T12:00:00Z")
+    func found(_ offer: Any) -> Bool? {
+        parseUsage(["five_hour": ["utilization": 42], "cedar_ember": offer], now: now)?.hasReset
+    }
+    func grant(_ left: Int = 1, paused: Bool = false, ends: Any = "2026-12-31T22:00:00Z") -> [String: Any] {
+        ["id": "a", "resets_left": left, "paused": paused, "ends_at": ends]
+    }
+    #expect(found(NSNull()) == false)
+    #expect(found(["eligible": true, "grants": [grant()]]) == true)
+    #expect(found(["eligible": true, "grants": [grant(ends: NSNull())]]) == true)
+    #expect(found(["eligible": true, "grants": [grant(0), grant(2)]]) == true)
+    #expect(found(["eligible": false, "grants": [grant()]]) == false)
+    #expect(found(["eligible": true, "grants": [grant(0), grant(paused: true), grant(ends: "2026-12-24T11:00:00Z")]]) == false)
+}
+
+@Test func signRightOfTheNumbers() throws {
+    let usage = Usage(session: Limit(percent: 54), week: Limit(percent: 6), hasReset: true)
+    #expect(barText(usage, showBudget: false, profile: "work").string == "work  S 54%  W 6%  " + resetSign().string)
+    #expect(compactText(usage, showBudget: false).map { $0.map { $0.map(\.string) } } == [[["S 54%", "W 6%"], [resetSign().string]]])
+    #expect(barText(Usage(hasReset: true), showBudget: false).string == "")
+    #expect(keepSeverity(usage, from: Usage(session: Limit(percent: 50))).hasReset == true)
+    // The history saved by an earlier version has no hasReset.
+    #expect(try JSONDecoder().decode(Usage.self, from: Data(#"{"week":{"percent":6,"locked":false}}"#.utf8)).hasReset == nil)
+}
+
+@Test func signFadesWithTheNumbers() throws {
+    func opacity(_ text: NSAttributedString) throws -> CGFloat {
+        let sign = try #require(text.attribute(.attachment, at: 0, effectiveRange: nil) as? NSTextAttachment)
+        let badge = try #require(sign.image?.tiffRepresentation.flatMap(NSBitmapImageRep.init(data:)))
+        return try #require(badge.colorAt(x: badge.pixelsWide / 4, y: badge.pixelsHigh / 2)).alphaComponent
+    }
+    #expect(try opacity(resetSign()) > 0.95)
+    #expect(abs(try opacity(faded(resetSign(), 0.5)) - 0.5) < 0.05)
+}
+
 @Test func parsesEpochResetTimes() {
     #expect(parseDate(1790852400) == date("2026-10-01T11:00:00Z"))
     #expect(parseDate(NSNull()) == nil)

@@ -114,6 +114,7 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
         ("session reached", account { $0.session?.percent = 100; $0.session?.locked = true }, [:], { _ in }),
         ("week flagged", account { $0.week?.severity = "approaching_limit" }, [:], { _ in }),
         ("Fable reached", account { $0.fable?.percent = 100; $0.fable?.locked = true }, [:], { _ in }),
+        ("reset available", account { $0.hasReset = true }, [:], { _ in }),
         ("rate limited", account(), [:], { $0.accounts[""]?.blockedUntil = now.addingTimeInterval(1200) }),
         ("paused", account(), ["onlyWhileClaude": true], { $0.claudeInstalled = true }),
         ("loading icon", account(), [:], thinking),

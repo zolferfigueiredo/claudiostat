@@ -117,6 +117,7 @@ extension Strings {
         "rename_question": "Rename {name}",
         "reopen": "Reopen",
         "reopen_failed": "Couldn’t reopen: {error} Quit and open it yourself.",
+        "reset_available": "Reset available",
         "reset_done.fable": "Fable limit reset",
         "reset_done.session": "Session limit reset",
         "reset_done.week": "Week limit reset",

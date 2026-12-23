@@ -121,6 +121,14 @@ extension AppDelegate {
                     }
                 }
             }
+            // Shown with the usage details off too, and named when several profiles are on.
+            for path in shown where accounts[path]?.usage?.hasReset == true {
+                let line = NSMenuItem(), text = tr("reset_available") + (shown.count > 1 ? " · \(profileName(path))" : "")
+                line.attributedTitle = joined([resetSign(), NSAttributedString(string: text)], separator: " ", font: .menuFont(ofSize: 0))
+                line.setAccessibilityLabel(text)
+                line.isEnabled = false
+                menu.addItem(line)
+            }
             menu.addItem(.separator())
 
             let time = { (date: Date) in date.formatted(date: .omitted, time: .shortened) }
