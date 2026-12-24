@@ -33,16 +33,20 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 vtool -set-build-version macos "$(/usr/libexec/PlistBuddy -c 'Print LSMinimumSystemVersion' Info.plist)" "$(xcrun --show-sdk-version)" \
     -replace -output "$APP/Contents/MacOS/ClaudioStat" "$BIN/ClaudioStat"
 cp Info.plist "$APP/Contents/"
-swift -module-cache-path "$WORK/modules" Icon/make-icon.swift "$WORK/AppIcon.iconset"
+# Compiled, not run with swift: in a fresh virtual Mac, swift can end without an error and without drawing anything.
+draw() { swiftc -module-cache-path "$WORK/modules" -o "$WORK/$1" "Icon/$1.swift" && "$WORK/$1" "$2"; }
+draw make-icon "$WORK/AppIcon.iconset"
 iconutil -c icns "$WORK/AppIcon.iconset" -o "$APP/Contents/Resources/AppIcon.icns"
 ./widget.sh "$APP" "$BIN" "$WORK/build"
 # The DMG window's background lives inside the app, so the DMG shows nothing but the app and Applications.
-swift -module-cache-path "$WORK/modules" Icon/make-dmg-background.swift "$WORK/bg"
+draw make-dmg-background "$WORK/bg"
 tiffutil -cathidpicheck "$WORK/bg/background.png" "$WORK/bg/background@2x.png" \
     -out "$APP/Contents/Resources/dmg-background.tiff"
 fi
 [ "$MODE" != app ] || exit 0
 [ -d "$APP" ] || { echo "$APP is missing: run ./build.sh app first." >&2; exit 1; }
+# Left by a build without Xcode (widget.sh).
+[ ! -d dist/dmg/.intents ] || ./widget.sh intents "$APP"
 
 # Notarization requires the hardened runtime and a secure timestamp. Without SIGN_ID the app is signed ad hoc.
 # The widget first, inside out; each gets the group it shares with the other.
