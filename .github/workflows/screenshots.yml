@@ -21,7 +21,8 @@ jobs:
   screenshots:
     name: Bar screenshots
     # Package.swift needs Swift 6.2, which ships with Xcode 26.
-    runs-on: macos-26
+    # In a throwaway virtual Mac on z's Mac (Deploydz), as in ci.yml: GitHub's Macs can take too long to start.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted", "macOS"]') || 'macos-26' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
