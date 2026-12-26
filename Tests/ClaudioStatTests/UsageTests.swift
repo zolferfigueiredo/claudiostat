@@ -15,7 +15,7 @@ private func local(_ text: String) -> String { text.replacingOccurrences(of: "."
     ("2026-09-29T12:00:00Z", 70, "2026-10-01T18:00:00Z", 54.0, 10),  // Tue 12:00, 30 over 3 days
     ("2026-09-30T18:00:00Z", 90, "2026-10-01T18:00:00Z", 24.0, 10),  // Wed 18:00
     ("2026-10-01T18:00:00Z", 5, "2026-10-08T18:00:00Z", 168.0, 13),  // Thu 18:00 just reset, 95 over 7 days
-    ("2026-10-01T12:00:00Z", 80, "2026-10-01T18:00:00Z", 6.0, 20),   // Thu 12:00, the last 6 hours are a day
+    ("2026-10-01T12:00:00Z", 80, "2026-10-01T18:00:00Z", 6.0, 20),  // Thu 12:00, the last 6 hours are a day
     ("2026-09-29T18:00:00Z", 65, "2026-10-01T11:00:00Z", 41.0, 17),  // 35 over 1d 17h, 17.5 rounded down
 ])
 func dailyBudgetTable(now: String, week: Int, reset: String, hours: Double, expected: Int) {
@@ -42,12 +42,12 @@ func dailyBudgetTable(now: String, week: Int, reset: String, hours: Double, expe
 // Trimmed from a real Claude Code reply to the get_usage control request.
 @Test func parsesClaudeCodeReply() throws {
     let line = """
-    {"type":"control_response","response":{"subtype":"success","request_id":"1","response":{"session":{"total_cost_usd":0},\
-    "subscription_type":"max","rate_limits_available":true,"rate_limits":{\
-    "five_hour":{"utilization":27.6,"resets_at":"2026-09-28T17:40:00.203540+00:00","locked_reason":null},\
-    "seven_day":{"utilization":58,"resets_at":"2026-10-01T11:00:00+00:00"},"seven_day_sonnet":null,\
-    "model_scoped":[{"display_name":"Fable","utilization":7,"resets_at":"2026-10-01T11:00:00+00:00"}]},"behaviors":null}}}
-    """
+        {"type":"control_response","response":{"subtype":"success","request_id":"1","response":{"session":{"total_cost_usd":0},\
+        "subscription_type":"max","rate_limits_available":true,"rate_limits":{\
+        "five_hour":{"utilization":27.6,"resets_at":"2026-09-28T17:40:00.203540+00:00","locked_reason":null},\
+        "seven_day":{"utilization":58,"resets_at":"2026-10-01T11:00:00+00:00"},"seven_day_sonnet":null,\
+        "model_scoped":[{"display_name":"Fable","utilization":7,"resets_at":"2026-10-01T11:00:00+00:00"}]},"behaviors":null}}}
+        """
     guard case .ok(let usage) = try #require(parseReply(line)) else { Issue.record("not ok"); return }
     #expect(usage.session == Limit(percent: 27, resetsAt: date("2026-09-28T17:40:00Z")))  // floored, like /usage
     #expect(usage.week == Limit(percent: 58, resetsAt: date("2026-10-01T11:00:00Z")))
@@ -111,8 +111,11 @@ func dailyBudgetTable(now: String, week: Int, reset: String, hours: Double, expe
     #expect(barText(nil, showPace: true, showBudget: true).string == "")
     #expect(barText(nil, showBudget: false, profile: "claude-work").string == "")
     // Several profiles on: each in turn, one without numbers left out whole.
-    #expect(joined([barText(usage, showBudget: false, profile: "claude"),
-                    barText(nil, showBudget: false, profile: "claude-work")]).string == "claude  S 42%")
+    #expect(
+        joined([
+            barText(usage, showBudget: false, profile: "claude"),
+            barText(nil, showBudget: false, profile: "claude-work"),
+        ]).string == "claude  S 42%")
     let rates = (Rate(unit: 3600), Rate(speed: 1, needed: 0.8, unit: 3600))
     // P comes from the saved history: never on its own, before a reading or without W.
     #expect(barText(nil, rates: rates, showPace: true, showBudget: true).string == "")
@@ -129,8 +132,9 @@ func dailyBudgetTable(now: String, week: Int, reset: String, hours: Double, expe
     #expect(span(3900, short: true) == "1h05")
     #expect(span(420, short: true) == "7m")
     let now = date("2026-09-28T12:00:00Z")
-    let usage = Usage(session: Limit(percent: 54, resetsAt: now.addingTimeInterval(4380)),
-                      week: Limit(percent: 6, resetsAt: now.addingTimeInterval(93600)), fable: Limit(percent: 0))
+    let usage = Usage(
+        session: Limit(percent: 54, resetsAt: now.addingTimeInterval(4380)),
+        week: Limit(percent: 6, resetsAt: now.addingTimeInterval(93600)), fable: Limit(percent: 0))
     #expect(barText(usage, showBudget: true, resetsFrom: now).string == "S 54% 1h13  W 6% 1d2h")
     // F once Fable is used, not at 0%.
     var used = usage
@@ -141,17 +145,20 @@ func dailyBudgetTable(now: String, week: Int, reset: String, hours: Double, expe
 @Test func compactOnTwoLines() {
     _ = english
     let now = date("2026-09-28T12:00:00Z")
-    let usage = Usage(session: Limit(percent: 5, resetsAt: now.addingTimeInterval(15660)),
-                      week: Limit(percent: 9, resetsAt: now.addingTimeInterval(561600)), fable: Limit(percent: 0))
+    let usage = Usage(
+        session: Limit(percent: 5, resetsAt: now.addingTimeInterval(15660)),
+        week: Limit(percent: 9, resetsAt: now.addingTimeInterval(561600)), fable: Limit(percent: 0))
     let rates = (Rate(unit: 3600), Rate(speed: 1, needed: 1.7, unit: 86400))
     func cells(_ groups: [[[NSAttributedString]]]) -> [[[String]]] { groups.map { $0.map { $0.map(\.string) } } }
     // The grid lines up by column, P over B.
     var used = usage
     used.fable?.percent = 7
-    #expect(cells(compactText(used, rates: rates, showPace: true, showBudget: true, resetsFrom: now))
+    #expect(
+        cells(compactText(used, rates: rates, showPace: true, showBudget: true, resetsFrom: now))
             == [[["S 5%", "W 9%"], ["4h21", "F 7%"], ["", "6d12h"]], [["P 1%", local("B 1.7%")]]])
     // B alone sits between the lines, like the profile.
-    #expect(cells(compactText(usage, rates: rates, showBudget: true, resetsFrom: now, profile: "work"))
+    #expect(
+        cells(compactText(usage, rates: rates, showBudget: true, resetsFrom: now, profile: "work"))
             == [[["work"]], [["S 5%", "W 9%"], ["4h21", "6d12h"]], [[local("B 1.7%")]]])
     #expect(cells(compactText(usage, showBudget: false)) == [[["S 5%", "W 9%"]]])
     // P past B is orange, W keeps its own color, B stays plain.
@@ -162,12 +169,13 @@ func dailyBudgetTable(now: String, week: Int, reset: String, hours: Double, expe
 
 // S (5 hours) and W (168) halfway through their windows, so their hands are at 50%. Orange from 45%, red past 50% while
 // rising faster than the hand: 20%/h for S, 0.6%/h for W. A high pace alone colors neither.
-@Test(arguments: [
-    (5.0, 0, 30.0, Pace.ok), (5, 44, 30, .ok), (5, 45, nil, .fast), (5, 50, 30, .fast),
-    (5, 51, 21, .tooFast), (5, 51, 20, .fast), (5, 51, nil, .fast),
-    (168, 0, 5, .ok), (168, 44, 5, .ok), (168, 45, nil, .fast), (168, 50, 5, .fast),
-    (168, 51, 0.6, .tooFast), (168, 51, 0.59, .fast), (168, 51, nil, .fast),
-] as [(Double, Int, Double?, Pace)])
+@Test(
+    arguments: [
+        (5.0, 0, 30.0, Pace.ok), (5, 44, 30, .ok), (5, 45, nil, .fast), (5, 50, 30, .fast),
+        (5, 51, 21, .tooFast), (5, 51, 20, .fast), (5, 51, nil, .fast),
+        (168, 0, 5, .ok), (168, 44, 5, .ok), (168, 45, nil, .fast), (168, 50, 5, .fast),
+        (168, 51, 0.6, .tooFast), (168, 51, 0.59, .fast), (168, 51, nil, .fast),
+    ] as [(Double, Int, Double?, Pace)])
 func colorByTheTimeMark(hours: Double, used: Int, speed: Double?, expected: Pace) {
     let now = date("2026-09-28T12:00:00Z"), limit = Limit(percent: used, resetsAt: now.addingTimeInterval(hours / 2 * 3600))
     #expect(markPace(limit, speed: speed, length: hours * 3600, now: now) == expected)
@@ -200,13 +208,18 @@ func colorByTheTimeMark(hours: Double, used: Int, speed: Double?, expected: Pace
 
 private let reset = date("2026-09-28T15:00:00Z")  // session window 10:00 to 15:00
 private func sample(_ time: String, s: Int, sReset: Date = reset, w: Int = 60) -> Sample {
-    Sample(at: date(time), usage: Usage(session: Limit(percent: s, resetsAt: sReset),
-                                        week: Limit(percent: w, resetsAt: date("2026-10-01T11:00:00Z"))))
+    Sample(
+        at: date(time),
+        usage: Usage(
+            session: Limit(percent: s, resetsAt: sReset),
+            week: Limit(percent: w, resetsAt: date("2026-10-01T11:00:00Z"))))
 }
 
 @Test func speedOverLastHalfHour() {
-    let samples = [sample("2026-09-28T11:20:00Z", s: 5), sample("2026-09-28T11:28:00Z", s: 10),
-                   sample("2026-09-28T11:45:00Z", s: 18), sample("2026-09-28T12:00:00Z", s: 30)]
+    let samples = [
+        sample("2026-09-28T11:20:00Z", s: 5), sample("2026-09-28T11:28:00Z", s: 10),
+        sample("2026-09-28T11:45:00Z", s: 18), sample("2026-09-28T12:00:00Z", s: 30),
+    ]
     // From the 11:28 reading (the last one before 11:30): 20 points in 32 minutes.
     #expect(speed(samples, \.session, length: 5 * 3600, window: 1800, unit: 3600) == 37.5)
 }
@@ -218,8 +231,10 @@ private func sample(_ time: String, s: Int, sReset: Date = reset, w: Int = 60) -
 }
 
 @Test func speedNeedsAnOlderReading() {
-    #expect(speed([sample("2026-09-28T11:55:00Z", s: 18), sample("2026-09-28T12:00:00Z", s: 30)],
-                  \.session, length: 5 * 3600, window: 1800, unit: 3600) == nil)
+    #expect(
+        speed(
+            [sample("2026-09-28T11:55:00Z", s: 18), sample("2026-09-28T12:00:00Z", s: 30)],
+            \.session, length: 5 * 3600, window: 1800, unit: 3600) == nil)
     #expect(speed([], \.session, length: 5 * 3600, window: 1800, unit: 3600) == nil)
 }
 
@@ -230,15 +245,19 @@ private func sample(_ time: String, s: Int, sReset: Date = reset, w: Int = 60) -
 }
 
 @Test func speedIgnoresThePreviousWindow() {
-    let samples = [sample("2026-09-28T11:00:00Z", s: 90, sReset: date("2026-09-28T10:00:00Z")),
-                   sample("2026-09-28T12:00:00Z", s: 30)]
+    let samples = [
+        sample("2026-09-28T11:00:00Z", s: 90, sReset: date("2026-09-28T10:00:00Z")),
+        sample("2026-09-28T12:00:00Z", s: 30),
+    ]
     #expect(speed(samples, \.session, length: 5 * 3600, window: 1800, unit: 3600) == nil)
 }
 
 @Test func speedFromZeroWhenTheWindowJustStarted() {
     // Session began 10 minutes ago, so its whole 12% counts against the half hour.
-    let samples = [sample("2026-09-28T09:00:00Z", s: 80, sReset: date("2026-09-28T09:30:00Z")),
-                   sample("2026-09-28T10:10:00Z", s: 12)]
+    let samples = [
+        sample("2026-09-28T09:00:00Z", s: 80, sReset: date("2026-09-28T09:30:00Z")),
+        sample("2026-09-28T10:10:00Z", s: 12),
+    ]
     #expect(speed(samples, \.session, length: 5 * 3600, window: 1800, unit: 3600) == 24)
 }
 
@@ -263,8 +282,10 @@ private func sample(_ time: String, s: Int, sReset: Date = reset, w: Int = 60) -
 }
 
 @Test func paceIsTheLastHour() {
-    let samples = [sample("2026-09-28T10:30:00Z", s: 0, w: 58), sample("2026-09-28T11:00:00Z", s: 0, w: 60),
-                   sample("2026-09-28T11:30:00Z", s: 0, w: 61), sample("2026-09-28T12:00:00Z", s: 0, w: 62)]
+    let samples = [
+        sample("2026-09-28T10:30:00Z", s: 0, w: 58), sample("2026-09-28T11:00:00Z", s: 0, w: 60),
+        sample("2026-09-28T11:30:00Z", s: 0, w: 61), sample("2026-09-28T12:00:00Z", s: 0, w: 62),
+    ]
     let usage = samples.last!.usage, now = date("2026-09-28T12:00:00Z")
     #expect(paces(usage, samples: samples, colors: "hour", now: now).week.speed == 2)  // 60 to 62 since 11:00
     #expect(paces(usage, samples: samples, colors: "day", now: now).week.speed == 48)
@@ -292,7 +313,8 @@ private func sample(_ time: String, s: Int, sReset: Date = reset, w: Int = 60) -
 // A tool result bigger than 64 KB fills the tail read first, which then decides nothing: the last megabyte does.
 @Test func thinkingPastABigToolResult() throws {
     let done = #"{"type":"assistant","message":{"content":[{"type":"text","text":"Done."}],"stop_reason":"end_turn"}}"#
-    let big = #"{"type":"user","message":{"role":"user","content":[{"type":"tool_result","content":""# + String(repeating: "x", count: 100_000)
+    let big =
+        #"{"type":"user","message":{"role":"user","content":[{"type":"tool_result","content":""# + String(repeating: "x", count: 100_000)
         + #"","tool_use_id":"t1"}]}}"#
     let file = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).jsonl")
     defer { try? FileManager.default.removeItem(at: file) }
@@ -344,8 +366,10 @@ private func sample(_ time: String, s: Int, sReset: Date = reset, w: Int = 60) -
         "five_hour": ["utilization": 97, "resets_at": "2026-09-28T23:00:00.881496+00:00", "locked_reason": NSNull()],
         "seven_day": ["utilization": 100, "resets_at": "2026-10-01T11:00:00+00:00", "locked_reason": "weekly_limit"],
         "model_scoped": [["display_name": "Fable", "utilization": 0, "resets_at": "2026-10-01T11:00:00+00:00"]],
-        "limits": [["kind": "session", "severity": "warning"], ["kind": "weekly_all", "severity": "normal"],
-                   ["kind": "weekly_scoped", "severity": "normal", "scope": ["model": ["display_name": "Fable"]]]],
+        "limits": [
+            ["kind": "session", "severity": "warning"], ["kind": "weekly_all", "severity": "normal"],
+            ["kind": "weekly_scoped", "severity": "normal", "scope": ["model": ["display_name": "Fable"]]],
+        ],
     ])
     #expect(usage?.session?.severity == "warning")
     #expect(usage?.session?.locked == false)

@@ -65,8 +65,10 @@ struct Ring: View {
     /// The gradient runs along the used arc, so a short arc still shows its start colors.
     private func fill(_ fraction: Double) -> AnyShapeStyle {
         guard meter.colors.count > 1 else { return AnyShapeStyle(meter.colors.first ?? .primary) }
-        return AnyShapeStyle(AngularGradient(colors: meter.colors, center: .center, startAngle: .zero,
-                                             endAngle: .degrees(360 * max(fraction, 0.05))))
+        return AnyShapeStyle(
+            AngularGradient(
+                colors: meter.colors, center: .center, startAngle: .zero,
+                endAngle: .degrees(360 * max(fraction, 0.05))))
     }
 }
 

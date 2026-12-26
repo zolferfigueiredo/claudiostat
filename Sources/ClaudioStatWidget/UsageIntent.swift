@@ -111,8 +111,9 @@ struct RefreshIntent: AppIntent {
     static let title: LocalizedStringResource = "Refresh"
 
     func perform() async throws -> some IntentResult {
-        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
-                                             CFNotificationName("497V6MCDS8.com.zolfer.claudiostat.refresh" as CFString), nil, nil, true)
+        CFNotificationCenterPostNotification(
+            CFNotificationCenterGetDarwinNotifyCenter(),
+            CFNotificationName("497V6MCDS8.com.zolfer.claudiostat.refresh" as CFString), nil, nil, true)
         return .result()
     }
 }

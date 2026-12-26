@@ -57,8 +57,9 @@ extension AppDelegate {
                 }
                 func limit(_ name: String, _ value: Limit?, _ rate: Rate? = nil) {
                     let used = "\(name) \(percent(value?.percent))"
-                    info(value?.resetsAt.map { tr("resets", ["limit": used, "time": span($0.timeIntervalSince(now))]) } ?? used,
-                         rate?.mark.color)
+                    info(
+                        value?.resetsAt.map { tr("resets", ["limit": used, "time": span($0.timeIntervalSince(now))]) } ?? used,
+                        rate?.mark.color)
                 }
                 let usage = accounts[path]?.usage
                 if let alert = warning(usage) { info("⚠ \(alert)") }
@@ -76,8 +77,10 @@ extension AppDelegate {
                 if let week = usage?.week, let reset = week.resetsAt, rate.week.needed != nil {
                     let left = reset.timeIntervalSince(now)
                     // Hourly, the budget divides over working hours only, so show those rather than the wall-clock countdown.
-                    let over = hourly ? tr("hours_short", ["n": Int((left * Double(defaults.integer(forKey: "workHours")) / 24 / 3600).rounded(.up))])
-                                      : span(left)
+                    let over =
+                        hourly
+                        ? tr("hours_short", ["n": Int((left * Double(defaults.integer(forKey: "workHours")) / 24 / 3600).rounded(.up))])
+                        : span(left)
                     budget += " · " + tr("left_over", ["left": max(0, 100 - week.percent), "time": over])
                 }
                 info(budget)
@@ -93,7 +96,8 @@ extension AppDelegate {
                 let options: [(title: String, picks: [String: Any], on: Bool)] = [
                     (tr("profile_per_block"), ["showDetails": true, "detailsLayout": "blocks"], details && layout == "blocks"),
                     (tr("profile_per_submenu"), ["showDetails": true, "detailsLayout": "submenus"], details && layout == "submenus"),
-                    (tr("off"), ["showDetails": false], !details)]
+                    (tr("off"), ["showDetails": false], !details),
+                ]
                 for (title, picks, on) in options {
                     let entry = NSMenuItem(title: title, action: #selector(choose), keyEquivalent: "")
                     entry.target = self
@@ -134,10 +138,7 @@ extension AppDelegate {
             let time = { (date: Date) in date.formatted(date: .omitted, time: .shortened) }
             let status: String
             var fix: Selector?  // a signed-out or missing Claude Code opens the setup
-            if paused { status = updated.map { tr("paused_updated", ["time": time($0)]) } ?? tr("paused") }
-            else if let problem { status = tr(problem); fix = #selector(reconnect) }
-            else if let failedAt { status = tr("failed", ["time": time(failedAt)]) }
-            else { status = updated.map { tr("updated", ["time": time($0)]) } ?? tr("updating") }
+            if paused { status = updated.map { tr("paused_updated", ["time": time($0)]) } ?? tr("paused") } else if let problem { status = tr(problem); fix = #selector(reconnect) } else if let failedAt { status = tr("failed", ["time": time(failedAt)]) } else { status = updated.map { tr("updated", ["time": time($0)]) } ?? tr("updating") }
             let statusLine = NSMenuItem(title: status, action: fix, keyEquivalent: "")
             statusLine.target = self
             statusLine.isEnabled = fix != nil
@@ -151,8 +152,9 @@ extension AppDelegate {
         menu.addItem(.separator())
 
         // Registering from anywhere else (a build folder in /tmp) would point the login item at a bundle that disappears.
-        action(tr("login"), #selector(toggleLogin), on: SMAppService.mainApp.status == .enabled,
-               enabled: Bundle.main.bundlePath.hasPrefix("/Applications/"))
+        action(
+            tr("login"), #selector(toggleLogin), on: SMAppService.mainApp.status == .enabled,
+            enabled: Bundle.main.bundlePath.hasPrefix("/Applications/"))
         action(tr("dock"), #selector(toggleDock), on: inDock())
         menu.addItem(.separator())
         action(tr("about"), #selector(showAbout)).image = NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)

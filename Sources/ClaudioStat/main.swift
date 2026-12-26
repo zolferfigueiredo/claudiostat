@@ -7,11 +7,11 @@ let log = Logger(subsystem: "com.zolfer.claudiostat", category: "app")
 
 /// One profile's readings.
 struct Account {
-    var usage: Usage?        // nil after a failed fetch: dashes, never stale numbers
+    var usage: Usage?  // nil after a failed fetch: dashes, never stale numbers
     var samples: [Sample] = []
     var updated: Date?
     var failedAt: Date?
-    var problem: String?     // Claude Code missing, signed out or turned away
+    var problem: String?  // Claude Code missing, signed out or turned away
     var blockedUntil: Date?  // turned away: not asked again before then, unless by Refresh
 }
 
@@ -22,15 +22,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     lazy var claudeID = defaults.string(forKey: "watchBundleID") ?? "com.anthropic.claudefordesktop"
 
     var accounts: [String: Account] = [:]  // by profile
-    var claudeRunning = false   // the Claude app
-    var codeRunning = false     // Claude Code, in a terminal or in the Claude app
+    var claudeRunning = false  // the Claude app
+    var codeRunning = false  // Claude Code, in a terminal or in the Claude app
     var busy = false
     var timer: Timer?
-    var pulse: Timer?        // redraws the icon or numbers while they fade
+    var pulse: Timer?  // redraws the icon or numbers while they fade
     var midReply: [String: Date] = [:]  // Claude Code transcripts mid-reply, by when they were last written
     var sessions: FSEventStreamRef?  // watches the shown profiles' transcripts and ~/.claude's
     var lastBar = ""
-    var checking = false     // an update check or install is running
+    var checking = false  // an update check or install is running
     var awaitingReopen = false  // the setup window asks to reopen, so the bar holds back the numbers until then
     var sharedWithWidget: [String: String] = [:]  // what the desktop widget was last given
     var changedAt = Date.now  // the last reading whose numbers moved
@@ -50,11 +50,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var problem: String? { accounts[profile]?.problem }
 
     /// Every setting with its default. The bar screenshots test checks each one is in them or marked as not on the bar.
-    static let settings: [String: Any] = ["interval": 180, "showPace": false, "showBudget": false, "showResets": false, "onlyWhileClaude": false,
-                                          "menuBar": "both", "icon": "app", "speedColors": "day", "workHours": 8, "updateEvery": 604800,
-                                          "notifyReached": true, "notifyReset": true, "notifyWeek": true,
-                                          "loadingIcon": true, "loadingText": false, "showDetails": true, "showProfile": false,
-                                          "detailsLayout": "blocks", "compactText": true, "background": false]
+    static let settings: [String: Any] = [
+        "interval": 180, "showPace": false, "showBudget": false, "showResets": false, "onlyWhileClaude": false,
+        "menuBar": "both", "icon": "app", "speedColors": "day", "workHours": 8, "updateEvery": 604800,
+        "notifyReached": true, "notifyReset": true, "notifyWeek": true,
+        "loadingIcon": true, "loadingText": false, "showDetails": true, "showProfile": false,
+        "detailsLayout": "blocks", "compactText": true, "background": false,
+    ]
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         defaults.register(defaults: Self.settings)
@@ -65,22 +67,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // longer matches; the widgets froze. macOS starts the new one at their next redraw.
         _ = try? Process.run(URL(fileURLWithPath: "/usr/bin/pkill"), arguments: ["-x", "ClaudioStatWidget"])
         // The widget's refresh button (RefreshIntent): read the numbers now; shareWithWidget then redraws the widgets.
-        CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), nil, { _, _, _, _, _ in
-            Task { @MainActor in delegate.tick() }
-        }, "497V6MCDS8.com.zolfer.claudiostat.refresh" as CFString, nil, .deliverImmediately)
+        CFNotificationCenterAddObserver(
+            CFNotificationCenterGetDarwinNotifyCenter(), nil,
+            { _, _, _, _, _ in
+                Task { @MainActor in delegate.tick() }
+            }, "497V6MCDS8.com.zolfer.claudiostat.refresh" as CFString, nil, .deliverImmediately)
         // 30 and 150 seconds and pace warnings off are no longer options.
         if [30, 150].contains(defaults.integer(forKey: "interval")) { defaults.removeObject(forKey: "interval") }
         if defaults.string(forKey: "speedColors") == "off" { defaults.removeObject(forKey: "speedColors") }
         // Before 0.4.1 ~/.claude was always a profile and "profiles" held the others. It stays once it had numbers.
         if defaults.object(forKey: "profileList") == nil {
-            defaults.set((defaults.object(forKey: "history") == nil ? [] : [""]) + (defaults.stringArray(forKey: "profiles") ?? []),
-                         forKey: "profileList")
+            defaults.set(
+                (defaults.object(forKey: "history") == nil ? [] : [""]) + (defaults.stringArray(forKey: "profiles") ?? []),
+                forKey: "profileList")
         }
         // Before 0.10.0 the bar showed every profile with Multiple users, else the checked one.
         if defaults.object(forKey: "shownProfiles") == nil {
             let checked = defaults.string(forKey: "profile")
-            defaults.set(defaults.string(forKey: "users") == "multiple" ? allProfiles : allProfiles.filter { $0 == checked },
-                         forKey: "shownProfiles")
+            defaults.set(
+                defaults.string(forKey: "users") == "multiple" ? allProfiles : allProfiles.filter { $0 == checked },
+                forKey: "shownProfiles")
             defaults.removeObject(forKey: "users")
             defaults.removeObject(forKey: "profile")
         }
@@ -122,12 +128,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// The settings that only change how the bar looks.
-    static let barLook = ["menuBar", "icon", "compactText", "background", "showPace", "showBudget", "showResets", "showProfile",
-                          "loadingIcon", "loadingText", "speedColors"]
+    static let barLook = [
+        "menuBar", "icon", "compactText", "background", "showPace", "showBudget", "showResets", "showProfile",
+        "loadingIcon", "loadingText", "speedColors",
+    ]
 
     // It can arrive off the main thread.
-    nonisolated override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?,
-                                           context: UnsafeMutableRawPointer?) {
+    nonisolated override func observeValue(
+        forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?,
+        context: UnsafeMutableRawPointer?
+    ) {
         Task { @MainActor in
             log.notice("\(keyPath ?? "", privacy: .public) changed")
             render()
@@ -206,8 +216,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
             busy = false
             shareWithWidget()
-            if let timer, timer.timeInterval != refreshEvery(TimeInterval(defaults.integer(forKey: "interval")),
-                                                              quiet: Date.now.timeIntervalSince(changedAt)) { startTimer() }
+            if let timer,
+                timer.timeInterval
+                    != refreshEvery(
+                        TimeInterval(defaults.integer(forKey: "interval")),
+                        quiet: Date.now.timeIntervalSince(changedAt))
+            {
+                startTimer()
+            }
             // Checked or added meanwhile: those still need asking.
             if shown != asked { tick() }
         }
@@ -264,8 +280,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func pacing(_ now: Date, _ profile: String? = nil) -> (session: Rate, week: Rate) {
         let account = accounts[profile ?? self.profile]
-        return paces(account?.usage, samples: account?.samples ?? [], colors: defaults.string(forKey: "speedColors") ?? "day",
-                     workHours: Double(defaults.integer(forKey: "workHours")), now: now)
+        return paces(
+            account?.usage, samples: account?.samples ?? [], colors: defaults.string(forKey: "speedColors") ?? "day",
+            workHours: Double(defaults.integer(forKey: "workHours")), now: now)
     }
 
     @objc func render() { render(at: .now) }
@@ -284,14 +301,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             accounts[profile]?.blockedUntil == nil ? text : faded(text, 0.5)
         }
         // Several profiles on: each one's numbers in turn.
-        let bar = joined(zip(counted, rates).map { profile, rate in
-            last(profile, barText(accounts[profile]?.usage, rates: rate, showPace: speed, showBudget: budget,
-                                  resetsFrom: resets, profile: names ? profileName(profile) : nil))
-        })
-        let compact = !defaults.bool(forKey: "compactText") ? [] : zip(counted, rates).flatMap { profile, rate in
-            compactText(accounts[profile]?.usage, rates: rate, showPace: speed, showBudget: budget,
-                        resetsFrom: resets, profile: names ? profileName(profile) : nil).map { $0.map { $0.map { last(profile, $0) } } }
-        }
+        let bar = joined(
+            zip(counted, rates).map { profile, rate in
+                last(
+                    profile,
+                    barText(
+                        accounts[profile]?.usage, rates: rate, showPace: speed, showBudget: budget,
+                        resetsFrom: resets, profile: names ? profileName(profile) : nil))
+            })
+        let compact =
+            !defaults.bool(forKey: "compactText")
+            ? []
+            : zip(counted, rates).flatMap { profile, rate in
+                compactText(
+                    accounts[profile]?.usage, rates: rate, showPace: speed, showBudget: budget,
+                    resetsFrom: resets, profile: names ? profileName(profile) : nil
+                ).map { $0.map { $0.map { last(profile, $0) } } }
+            }
         guard let button = item.button else { return }
         // Nothing to show yet: the icon alone, whatever Display says.
         let mode = bar.length == 0 && !shown.isEmpty ? "icon" : defaults.string(forKey: "menuBar")
@@ -310,9 +336,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let appIcon = NSApp.applicationIconImage.copy() as? NSImage
         appIcon?.size = NSSize(width: 18, height: 18)
         // With no profile the bar keeps its icon and asks for one, whatever Display says.
-        let image = alert != nil ? warningIcon()
-            : mode == "numbers" && !shown.isEmpty ? nil
-            : defaults.string(forKey: "icon") == "app" ? appIcon : star(tint)
+        let image =
+            alert != nil
+            ? warningIcon()
+            : mode == "numbers" && !shown.isEmpty
+                ? nil
+                : defaults.string(forKey: "icon") == "app" ? appIcon : star(tint)
         let sign = counted.contains { accounts[$0]?.usage?.hasReset == true } ? joined([resetSign()]) : NSAttributedString()
         let title = shown.isEmpty ? joined([NSAttributedString(string: tr("add_a_profile"))]) : mode == "icon" ? sign : bar
         // While Claude Code writes a reply: 100% to 40% opacity and back every 1.5 seconds.
@@ -322,8 +351,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let fadeText = thinking && mode != "icon" && defaults.bool(forKey: "loadingText")
         let alpha = 0.7 + 0.3 * cos(now.timeIntervalSinceReferenceDate * 2 * .pi / 1.5)
         let icon = fadeIcon ? redrawn(image, alpha: alpha) : image
-        let background = defaults.bool(forKey: "background"), spoken = (alert.map { "\($0) · " } ?? "")
-            + bar.string.replacingOccurrences(of: resetSign().string, with: tr("reset_available"))
+        let background = defaults.bool(forKey: "background"),
+            spoken =
+                (alert.map { "\($0) · " } ?? "")
+                + bar.string.replacingOccurrences(of: resetSign().string, with: tr("reset_available"))
         if !compact.isEmpty, mode != "icon" {
             // A title has one line, so the two go beside the icon in its image, which appearsDisabled dims whole.
             let lines = twoLines(compact), both = beside(icon, fadeText ? redrawn(lines, alpha: alpha) ?? lines : lines)
@@ -357,7 +388,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             pulse = fadeIcon || fadeText ? Timer(timeInterval: 0.05, target: self, selector: #selector(render as () -> Void), userInfo: nil, repeats: true) : nil
             if let pulse { RunLoop.main.add(pulse, forMode: .common) }
         }
-        let line = (alert.map { "⚠ \($0) · " } ?? "") + bar.string + " · pace S \(pace.session) W \(pace.week)"
+        let line =
+            (alert.map { "⚠ \($0) · " } ?? "") + bar.string + " · pace S \(pace.session) W \(pace.week)"
             + (thinking ? " · thinking" : "") + (paused ? " (paused)" : "")
         if line != lastBar { log.notice("bar: \(line, privacy: .public)") }
         lastBar = line

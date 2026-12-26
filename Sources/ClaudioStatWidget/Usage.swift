@@ -160,9 +160,10 @@ func rates(_ reply: Reply, _ settings: Settings, now: Int) -> Rates {
     let b = reply.snap.w.flatMap {
         budget(week: $0.pct, reset: $0.reset, unit: perHour ? 3600 : 86400, workHours: settings.workHours, now: now)
     }
-    return Rates(s: markPace(reply.snap.s, speed: reply.speed?.s, window: 5 * 3600, now: now),
-                 w: markPace(reply.snap.w, speed: reply.speed?.w, window: 7 * 86400, now: now),
-                 pace: overBudget(p, b), p: p, b: b)
+    return Rates(
+        s: markPace(reply.snap.s, speed: reply.speed?.s, window: 5 * 3600, now: now),
+        w: markPace(reply.snap.w, speed: reply.speed?.w, window: 7 * 86400, now: now),
+        pace: overBudget(p, b), p: p, b: b)
 }
 
 /// The app's warning(): locked out first, then a severity other than normal while the limit is past its hand.
@@ -171,7 +172,8 @@ func warning(_ snap: Snap, now: Int) -> String? {
         guard let limit else { continue }
         if limit.locked == true { return tr("reached.\(id)") }
         if let severity = limit.severity, severity != "normal",
-           Double(usedNow(limit, now: now)) > (elapsed(limit, window: window, now: now) ?? 0) * 100 {
+            Double(usedNow(limit, now: now)) > (elapsed(limit, window: window, now: now) ?? 0) * 100
+        {
             return tr("flagged_as", ["limit": tr("limit.\(id)"), "severity": severity.replacingOccurrences(of: "_", with: " ")])
         }
     }

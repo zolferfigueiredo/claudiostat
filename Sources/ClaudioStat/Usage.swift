@@ -5,14 +5,14 @@ nonisolated struct Limit: Equatable, Codable {
     var percent: Int
     var resetsAt: Date?
     var locked = false
-    var severity: String?    // nil when Claude Code left out its limits list: unknown, not normal
+    var severity: String?  // nil when Claude Code left out its limits list: unknown, not normal
 }
 
 nonisolated struct Usage: Equatable, Codable {
     var session: Limit?
     var week: Limit?
     var fable: Limit?
-    var hasReset: Bool?      // optional, so the readings saved before it still decode
+    var hasReset: Bool?  // optional, so the readings saved before it still decode
 }
 
 nonisolated enum UsageResult: Equatable { case ok(Usage), notFound, signedOut, rateLimited, failed }
@@ -20,8 +20,9 @@ nonisolated enum UsageResult: Equatable { case ok(Usage), notFound, signedOut, r
 /// Reads Claude Code's reply to a `get_usage` control request. Returns nil for any other stream line.
 nonisolated func parseReply(_ line: String) -> UsageResult? {
     guard let json = try? JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any],
-          json["type"] as? String == "control_response",
-          let reply = json["response"] as? [String: Any] else { return nil }
+        json["type"] as? String == "control_response",
+        let reply = json["response"] as? [String: Any]
+    else { return nil }
     guard reply["subtype"] as? String == "success", let body = reply["response"] as? [String: Any] else { return .failed }
     if body["rate_limits_available"] as? Bool == false { return .signedOut }
     // Claude's usage endpoint turned this login away (HTTP 429) and Claude Code had no recent answer to fall back on.
@@ -38,15 +39,17 @@ nonisolated func parseUsage(_ json: [String: Any], now: Date = .now) -> Usage? {
     func limit(_ window: Any?, _ kind: String, _ isMine: ([String: Any]) -> Bool = { _ in true }) -> Limit? {
         guard let window = window as? [String: Any], let used = window["utilization"] as? NSNumber else { return nil }
         let severity = list.map { $0.first { $0["kind"] as? String == kind && isMine($0) }?["severity"] as? String ?? "normal" }
-        return Limit(percent: Int(used.doubleValue), resetsAt: parseDate(window["resets_at"]),
-                     locked: !((window["locked_reason"] ?? NSNull()) is NSNull), severity: severity)
+        return Limit(
+            percent: Int(used.doubleValue), resetsAt: parseDate(window["resets_at"]),
+            locked: !((window["locked_reason"] ?? NSNull()) is NSNull), severity: severity)
     }
     func fable(_ name: Any?) -> Bool { (name as? String)?.lowercased().contains("fable") == true }
     let scoped = json["model_scoped"] as? [[String: Any]] ?? []
-    let usage = Usage(session: limit(json["five_hour"], "session"), week: limit(json["seven_day"], "weekly_all"),
-                      fable: limit(scoped.first { fable($0["display_name"]) }, "weekly_scoped") {
-                          fable((($0["scope"] as? [String: Any])?["model"] as? [String: Any])?["display_name"])
-                      }, hasReset: holdsReset(json["cedar_ember"], now: now))
+    let usage = Usage(
+        session: limit(json["five_hour"], "session"), week: limit(json["seven_day"], "weekly_all"),
+        fable: limit(scoped.first { fable($0["display_name"]) }, "weekly_scoped") {
+            fable((($0["scope"] as? [String: Any])?["model"] as? [String: Any])?["display_name"])
+        }, hasReset: holdsReset(json["cedar_ember"], now: now))
     return usage.session == nil && usage.week == nil ? nil : usage
 }
 
@@ -73,8 +76,9 @@ nonisolated func keepSeverity(_ new: Usage, from old: Usage?) -> Usage {
         limit.severity = before?.severity
         return limit
     }
-    return Usage(session: keep(new.session, old?.session), week: keep(new.week, old?.week), fable: keep(new.fable, old?.fable),
-                 hasReset: new.hasReset)
+    return Usage(
+        session: keep(new.session, old?.session), week: keep(new.week, old?.week), fable: keep(new.fable, old?.fable),
+        hasReset: new.hasReset)
 }
 
 /// The first limit Claude flags: locked out, or any severity other than normal while it's used faster than its time
@@ -103,8 +107,10 @@ nonisolated struct Sample: Codable, Equatable {
 /// How fast a limit rose since the last reading at least `window` old, in percent per `unit`.
 /// A limit window lasts `length`. Until there is such a reading, the oldest one at least 10 minutes old in the same
 /// limit window stands in, so a new profile gets a first guess that firms up as the readings cover the window.
-nonisolated func speed(_ samples: [Sample], _ limit: KeyPath<Usage, Limit?>,
-                       length: TimeInterval, window: TimeInterval, unit: TimeInterval) -> Double? {
+nonisolated func speed(
+    _ samples: [Sample], _ limit: KeyPath<Usage, Limit?>,
+    length: TimeInterval, window: TimeInterval, unit: TimeInterval
+) -> Double? {
     guard let latest = samples.last, let now = latest.usage[keyPath: limit], let reset = now.resetsAt else { return nil }
     let start = latest.at.addingTimeInterval(-window)
     var base = 0, elapsed = window  // the limit started over inside the window, from 0
@@ -151,15 +157,19 @@ nonisolated func markPace(_ limit: Limit?, speed: Double?, length: TimeInterval,
 /// W's rise per day, or per hour when `colors` is "hour", against the budget: these are P and B.
 /// Only `workHours` of each day are spent using Claude: P per day is the hourly rise times that,
 /// and the budget per hour splits what's left over the working hours until the reset.
-nonisolated func paces(_ usage: Usage?, samples: [Sample], colors: String, workHours: Double = 24,
-                       now: Date) -> (session: Rate, week: Rate) {
+nonisolated func paces(
+    _ usage: Usage?, samples: [Sample], colors: String, workHours: Double = 24,
+    now: Date
+) -> (session: Rate, week: Rate) {
     let hour: TimeInterval = 3600, unit = colors == "hour" ? hour : 24 * hour
     let session = speed(samples, \.session, length: 5 * hour, window: hour / 2, unit: hour)
     let hourly = speed(samples, \.week, length: 7 * 24 * hour, window: hour, unit: hour)
     let week = speed(samples, \.week, length: 7 * 24 * hour, window: hour, unit: colors == "hour" ? hour : workHours * hour)
     let allowed = usage?.week.flatMap { budget(week: $0.percent, resetsAt: $0.resetsAt, unit: unit, workHours: workHours, now: now) }
-    return (Rate(speed: session, unit: hour, mark: markPace(usage?.session, speed: session, length: 5 * hour, now: now)),
-            Rate(speed: week, needed: allowed, unit: unit, mark: markPace(usage?.week, speed: hourly, length: 7 * 24 * hour, now: now)))
+    return (
+        Rate(speed: session, unit: hour, mark: markPace(usage?.session, speed: session, length: 5 * hour, now: now)),
+        Rate(speed: week, needed: allowed, unit: unit, mark: markPace(usage?.week, speed: hourly, length: 7 * 24 * hour, now: now))
+    )
 }
 
 /// What a notification is about. Each kind has its own setting, all on by default.
@@ -177,7 +187,7 @@ nonisolated enum NoticeKind {
 
 nonisolated struct Notice: Equatable {
     var kind: NoticeKind
-    var id: String       // one per limit and kind, so a newer notice replaces an older one
+    var id: String  // one per limit and kind, so a newer notice replaces an older one
     var title: String
     var body: String
     var at: Date? = nil  // delivered then instead of now
@@ -187,23 +197,32 @@ nonisolated struct Notice: Equatable {
 /// the notice that it's usable again for its reset time, or the week crossing 80% or 90% in one window.
 nonisolated func notices(from old: Usage?, to new: Usage, now: Date) -> [Notice] {
     var found: [Notice] = []
-    for (id, before, after) in [("session", old?.session, new.session), ("week", old?.week, new.week),
-                                ("fable", old?.fable, new.fable)] {
+    for (id, before, after) in [
+        ("session", old?.session, new.session), ("week", old?.week, new.week),
+        ("fable", old?.fable, new.fable),
+    ] {
         guard let after, after.locked, before?.locked != true else { continue }
-        found.append(Notice(kind: .reached, id: "reached-\(id)", title: tr("reached.\(id)"),
-                            body: after.resetsAt.map { tr("notice_resets", ["time": span($0.timeIntervalSince(now))]) } ?? ""))
+        found.append(
+            Notice(
+                kind: .reached, id: "reached-\(id)", title: tr("reached.\(id)"),
+                body: after.resetsAt.map { tr("notice_resets", ["time": span($0.timeIntervalSince(now))]) } ?? ""))
         if let reset = after.resetsAt, reset > now {
-            found.append(Notice(kind: .reset, id: "reset-\(id)", title: tr("reset_done.\(id)"),
-                                body: tr("use_again", ["name": id == "fable" ? "Fable" : "Claude"]), at: reset))
+            found.append(
+                Notice(
+                    kind: .reset, id: "reset-\(id)", title: tr("reset_done.\(id)"),
+                    body: tr("use_again", ["name": id == "fable" ? "Fable" : "Claude"]), at: reset))
         }
     }
     // Only the highest mark crossed, and not when the week just ran out: that has its own notice.
     if let before = old?.week, let after = new.week, !after.locked, sameWindow(before, after),
-       let mark = [90, 80].first(where: { before.percent < $0 && after.percent >= $0 }) {
+        let mark = [90, 80].first(where: { before.percent < $0 && after.percent >= $0 })
+    {
         let left = max(0, 100 - after.percent)
-        found.append(Notice(kind: .week, id: "week", title: tr("week_at", ["n": mark]),
-                            body: after.resetsAt.map { tr("left_resets", ["n": left, "time": span($0.timeIntervalSince(now))]) }
-                                ?? tr("left", ["n": left])))
+        found.append(
+            Notice(
+                kind: .week, id: "week", title: tr("week_at", ["n": mark]),
+                body: after.resetsAt.map { tr("left_resets", ["n": left, "time": span($0.timeIntervalSince(now))]) }
+                    ?? tr("left", ["n": left])))
     }
     return found
 }
@@ -306,8 +325,10 @@ nonisolated func lettered(_ stat: Stat) -> NSMutableAttributedString {
 
 /// With `resetsFrom`, S, W and F add the time to their reset: "S 54% 1h13". The letters and times are dimmed, so the
 /// values stand apart without dots or brackets. A `profile` name goes first.
-nonisolated func barText(_ usage: Usage?, rates: (session: Rate, week: Rate)? = nil, showPace: Bool = false,
-                         showBudget: Bool, resetsFrom now: Date? = nil, profile: String? = nil) -> NSAttributedString {
+nonisolated func barText(
+    _ usage: Usage?, rates: (session: Rate, week: Rate)? = nil, showPace: Bool = false,
+    showBudget: Bool, resetsFrom now: Date? = nil, profile: String? = nil
+) -> NSAttributedString {
     var parts: [NSAttributedString] = barStats(usage, rates: rates, showPace: showPace, showBudget: showBudget).map { stat in
         let part = lettered(stat)
         if let now, let reset = stat.resetsAt { part.append(colored(" " + span(reset.timeIntervalSince(now), short: true), .barDim)) }
@@ -322,8 +343,10 @@ nonisolated func barText(_ usage: Usage?, rates: (session: Rate, week: Rate)? = 
 
 /// barText on two lines, for a narrower bar: S and its reset over W, F and W's reset, then P over B.
 /// Groups of columns. A column is a top and a bottom cell, or one cell between the lines: P or B alone, and the profile.
-nonisolated func compactText(_ usage: Usage?, rates: (session: Rate, week: Rate)? = nil, showPace: Bool = false,
-                             showBudget: Bool, resetsFrom now: Date? = nil, profile: String? = nil) -> [[[NSAttributedString]]] {
+nonisolated func compactText(
+    _ usage: Usage?, rates: (session: Rate, week: Rate)? = nil, showPace: Bool = false,
+    showBudget: Bool, resetsFrom now: Date? = nil, profile: String? = nil
+) -> [[[NSAttributedString]]] {
     let stats = barStats(usage, rates: rates, showPace: showPace, showBudget: showBudget)
     guard !stats.isEmpty else { return [] }
     func cells(_ letters: [String], resetOf reset: String) -> [NSAttributedString] {
@@ -409,8 +432,10 @@ nonisolated func beside(_ left: NSImage?, _ right: NSImage, gap: CGFloat = 4) ->
 /// The parts with " · " (or `separator`) between them, in the menu bar's font unless given another, and in labelColor where
 /// a part has no color of its own: text without one is dimmed like a template on the menu bars of the displays not in use,
 /// see `redrawn`.
-nonisolated func joined(_ parts: [NSAttributedString], separator: String = " · ",
-                        font: NSFont = .monospacedDigitSystemFont(ofSize: 0, weight: .regular)) -> NSAttributedString {
+nonisolated func joined(
+    _ parts: [NSAttributedString], separator: String = " · ",
+    font: NSFont = .monospacedDigitSystemFont(ofSize: 0, weight: .regular)
+) -> NSAttributedString {
     let line = NSMutableAttributedString()
     for part in parts where part.length > 0 {
         if line.length > 0 { line.append(NSAttributedString(string: separator)) }

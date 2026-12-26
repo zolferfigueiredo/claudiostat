@@ -65,8 +65,9 @@ extension AppDelegate {
 
 /// A setting for a control, stored like a pick in the menu.
 func setting<Value>(_ key: String) -> Binding<Value> {
-    Binding(get: { delegate.defaults.object(forKey: key) as? Value ?? AppDelegate.settings[key] as! Value },
-            set: { delegate.pick([key: $0]) })
+    Binding(
+        get: { delegate.defaults.object(forKey: key) as? Value ?? AppDelegate.settings[key] as! Value },
+        set: { delegate.pick([key: $0]) })
 }
 
 /// AppKit's switch at System Settings' size. SwiftUI's, beside other views in a row, ignores VoiceOver's press.
@@ -127,14 +128,23 @@ struct GeneralSettings: View {
                 Section {
                     let all = delegate.allProfiles, on = delegate.shown
                     // A row is drawn again only when its item changes, so the item holds the names it shows.
-                    let rows = all.map { (path: $0, name: profileName($0),
-                                          email: delegate.defaults.dictionary(forKey: "names")?[$0] as? String ?? folderName($0)) }
+                    let rows = all.map {
+                        (
+                            path: $0, name: profileName($0),
+                            email: delegate.defaults.dictionary(forKey: "names")?[$0] as? String ?? folderName($0)
+                        )
+                    }
                     ForEach(rows, id: \.path) { path, name, email in
                         HStack {
                             // The bar always shows one, so the last one on stays on.
-                            Switch(label: name, isOn: Binding(get: { on.contains(path) }, set: { isOn in
-                                delegate.pick(["shownProfiles": all.filter { $0 == path ? isOn : on.contains($0) }])
-                            }))
+                            Switch(
+                                label: name,
+                                isOn: Binding(
+                                    get: { on.contains(path) },
+                                    set: { isOn in
+                                        delegate.pick(["shownProfiles": all.filter { $0 == path ? isOn : on.contains($0) }])
+                                    })
+                            )
                             .disabled(on == [path])
                             VStack(alignment: .leading) {
                                 Text(name == email ? email : "\(name) (\(email))")
@@ -191,8 +201,16 @@ struct MenuBarSettings: View {
                     }
                     // Each choice with the icon it puts in the menu bar.
                     Picker(tr("icon"), selection: setting("icon") as Binding<String>) {
-                        Label { Text(tr("app_icon")) } icon: { Image(nsImage: appIcon) }.tag("app")
-                        Label { Text(tr("star_icon")) } icon: { Image(nsImage: star(nil)) }.tag("star")
+                        Label {
+                            Text(tr("app_icon"))
+                        } icon: {
+                            Image(nsImage: appIcon)
+                        }.tag("app")
+                        Label {
+                            Text(tr("star_icon"))
+                        } icon: {
+                            Image(nsImage: star(nil))
+                        }.tag("star")
                     }
                     .disabled(mode == "numbers")
                     // The text on two lines.

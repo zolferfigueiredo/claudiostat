@@ -70,9 +70,7 @@ extension AppDelegate {
     // A folder already there (~/.claude, a profile's, one linked) keeps its login, so it is only signed in again when it
     // has none, or Claude turns it away. A new folder always signs in, so it holds the account picked in the browser.
     func start() {
-        if claudePath() == nil { step = .notFound }
-        else if path.isEmpty || FileManager.default.fileExists(atPath: path) { check() }
-        else { step = .signIn }
+        if claudePath() == nil { step = .notFound } else if path.isEmpty || FileManager.default.fileExists(atPath: path) { check() } else { step = .signIn }
     }
 
     func check() {

@@ -55,8 +55,10 @@ public nonisolated enum Language: String, CaseIterable, Sendable {
 /// Every string the app shows, by language and then by key. A key ending in .one, .few, .many or
 /// .other is a plural form. Each language's table is in Strings/.
 public nonisolated enum Strings {
-    public static let all: [Language: [String: String]] = [.de: de, .en: en, .es: es, .fr: fr, .it: it, .pl: pl,
-                                                    .pt: pt, .ru: ru, .uk: uk, .zh: zh, .ja: ja, .ko: ko]
+    public static let all: [Language: [String: String]] = [
+        .de: de, .en: en, .es: es, .fr: fr, .it: it, .pl: pl,
+        .pt: pt, .ru: ru, .uk: uk, .zh: zh, .ja: ja, .ko: ko,
+    ]
 }
 
 /// The string for `key` in the current language, English if that language lacks it, with each {name} filled in.
@@ -71,13 +73,14 @@ public nonisolated func tr(_ key: String, _ values: [String: Any] = [:], in lang
 public nonisolated func plural(_ key: String, _ n: Int, in language: Language = .current) -> String {
     let one = n % 10 == 1 && n % 100 != 11
     let few = (2...4).contains(n % 10) && !(12...14).contains(n % 100)
-    let form = switch language {
-    case .zh, .ja, .ko: "other"
-    case .fr: n < 2 ? "one" : "other"
-    case .pl: n == 1 ? "one" : few ? "few" : "many"
-    case .ru, .uk: one ? "one" : few ? "few" : "many"
-    default: n == 1 ? "one" : "other"
-    }
+    let form =
+        switch language {
+        case .zh, .ja, .ko: "other"
+        case .fr: n < 2 ? "one" : "other"
+        case .pl: n == 1 ? "one" : few ? "few" : "many"
+        case .ru, .uk: one ? "one" : few ? "few" : "many"
+        default: n == 1 ? "one" : "other"
+        }
     let table = Strings.all[language] ?? Strings.en
     return tr(table["\(key).\(form)"] == nil ? "\(key).other" : "\(key).\(form)", ["n": n], in: language)
 }
@@ -86,6 +89,7 @@ public nonisolated func plural(_ key: String, _ n: Int, in language: Language = 
 public nonisolated func span(_ seconds: TimeInterval, short: Bool = false) -> String {
     let minutes = max(0, Int(seconds / 60)), days = minutes / 1440, hours = minutes / 60 % 24
     let form = days > 0 ? "dh" : hours > 0 ? "hm" : "m"
-    return tr("span.\(form)\(short ? "_short" : "")",
-              ["d": days, "h": hours, "m": minutes % 60, "mm": String(format: "%02d", minutes % 60)])
+    return tr(
+        "span.\(form)\(short ? "_short" : "")",
+        ["d": days, "h": hours, "m": minutes % 60, "mm": String(format: "%02d", minutes % 60)])
 }
