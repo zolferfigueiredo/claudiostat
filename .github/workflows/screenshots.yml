@@ -4,10 +4,10 @@ name: Screenshots
 # main/ is main's gallery, pr-<number>/ a PR's, with the looks it changes before and after in a PR comment.
 on:
   pull_request:
-    paths: [Sources/**, Icon/**, Tests/ClaudioStatTests/BarScreenshots.swift, screenshots.sh, .github/workflows/screenshots.yml]
+    paths: [Sources/**, Icon/**, Tests/ClaudioStatTests/BarScreenshots.swift, scripts/screenshots.sh, .github/workflows/screenshots.yml]
   push:
     branches: [main]
-    paths: [Sources/**, Icon/**, Tests/ClaudioStatTests/BarScreenshots.swift, screenshots.sh, .github/workflows/screenshots.yml]
+    paths: [Sources/**, Icon/**, Tests/ClaudioStatTests/BarScreenshots.swift, scripts/screenshots.sh, .github/workflows/screenshots.yml]
 
 permissions:
   contents: write       # the screenshots branch
@@ -39,7 +39,7 @@ jobs:
             printf '# ClaudioStat bar screenshots\n\n[Every look of main](main/README.md). Each PR has its own folder, pr-<number>.\n' > gallery/README.md
           fi
       - name: Draw every look
-        run: ./screenshots.sh "$RUNNER_TEMP/looks" gallery/main
+        run: ./scripts/screenshots.sh "$RUNNER_TEMP/looks" gallery/main
       - name: Publish main's gallery
         if: github.event_name == 'push'
         run: |
@@ -62,7 +62,7 @@ jobs:
             if [ "$status" != new ]; then cp "gallery/main/$file" "$dir/before/"; fi
             if [ "$status" = removed ]; then rm -f "$dir/$file"; fi
           done < "$looks/changes.tsv"
-          { echo "# Looks changed by #$PR"; echo; ./screenshots.sh table "$looks"; } > "$dir/changes.md"
+          { echo "# Looks changed by #$PR"; echo; ./scripts/screenshots.sh table "$looks"; } > "$dir/changes.md"
           git -C gallery add -A
           git -C gallery diff --cached --quiet || git -C gallery commit -qm "PR $PR"
       - name: Push the gallery
@@ -99,7 +99,7 @@ jobs:
               echo "$changed of $total looks changed."
               echo
               # Into a file first: head closing a pipe early would fail the step.
-              ./screenshots.sh table "$looks" "$url" > "$RUNNER_TEMP/table.md"
+              ./scripts/screenshots.sh table "$looks" "$url" > "$RUNNER_TEMP/table.md"
               head -n 102 "$RUNNER_TEMP/table.md"
               if [ "$changed" -gt 100 ]; then echo; echo "And $((changed - 100)) more in [the changes]($page/changes.md)."; fi
             fi

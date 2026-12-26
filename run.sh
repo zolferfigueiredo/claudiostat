@@ -23,7 +23,7 @@ vtool -set-build-version macos "$(/usr/libexec/PlistBuddy -c 'Print LSMinimumSys
 cp Info.plist "$APP/Contents/"
 swift -module-cache-path "$WORK/modules" Icon/make-icon.swift "$WORK/AppIcon.iconset"
 iconutil -c icns "$WORK/AppIcon.iconset" -o "$APP/Contents/Resources/AppIcon.icns"
-./widget.sh "$APP" "$BIN" "$WORK/build"
+./scripts/widget.sh "$APP" "$BIN" "$WORK/build"
 WIDGET="$APP/Contents/PlugIns/ClaudioStatWidget.appex"
 # The widget reads its numbers from a group only a team's signature opens, so the Developer ID signs when it's here.
 SIGN_ID=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"$/\1/p' | sed -n 1p)

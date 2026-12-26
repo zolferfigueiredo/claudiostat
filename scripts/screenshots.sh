@@ -1,11 +1,11 @@
 #!/bin/bash
 # Draws every look of the menu bar (Tests/ClaudioStatTests/BarScreenshots.swift) into a folder, with a README.md gallery.
-#   ./screenshots.sh [folder] [earlier]   folder defaults to /tmp/claudiostat-screenshots. With an earlier gallery it also
+#   ./scripts/screenshots.sh [folder] [earlier]   folder defaults to /tmp/claudiostat-screenshots. With an earlier gallery it also
 #                                         writes changes.tsv: changed, new or removed, the file and the look, in gallery order.
-#   ./screenshots.sh table folder [url]   prints its changes.tsv as a before and after table, the pictures under url
+#   ./scripts/screenshots.sh table folder [url]   prints its changes.tsv as a before and after table, the pictures under url
 #                                         (url/before/ for the earlier ones).
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 # The gallery's looks in order, "file<TAB>name", from its rows "| name | ![name](file) |".
 looks() {
