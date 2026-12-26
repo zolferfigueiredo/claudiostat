@@ -1,10 +1,10 @@
 #!/bin/bash
 # Puts the desktop widget (Sources/ClaudioStatWidget) into an app that build.sh or run.sh made, as Xcode would: the
 # binary, its Info.plist with the app's versions, the app's strings, and the App Intents file. They sign it afterwards.
-#   ./widget.sh <app> <swift build's bin folder> <swift build's scratch folder>
-#   ./widget.sh intents <app>   the App Intents file alone, where the first one had no Xcode to make it with
+#   ./scripts/widget.sh <app> <swift build's bin folder> <swift build's scratch folder>
+#   ./scripts/widget.sh intents <app>   the App Intents file alone, where the first one had no Xcode to make it with
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 # Edit Widget's choices: without this file macOS has none to give the widget, and the widget gets no numbers.
 # It is made from constants the compiler wrote, which the build left in .intents beside the app.

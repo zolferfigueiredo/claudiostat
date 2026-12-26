@@ -2,6 +2,12 @@
 # Builds a debug ClaudioStat.app in .cache/run and opens it, quitting any running copy first.
 set -euo pipefail
 cd "$(dirname "$0")"
+# core.hooksPath is local config and does not survive a clone, so point it at the versioned
+# hooks (.githooks/pre-commit blocks commits to main) the first time anyone runs this.
+if [[ -d .git && -d .githooks && "$(git config --get core.hooksPath || true)" != ".githooks" ]]; then
+    git config core.hooksPath .githooks
+    echo "Enabled the repository git hooks."
+fi
 
 WORK="$PWD/.cache/run"
 export TMPDIR="$WORK/tmp" SWIFTPM_MODULECACHE_OVERRIDE="$WORK/modules" CLANG_MODULE_CACHE_PATH="$WORK/modules"
@@ -23,7 +29,7 @@ vtool -set-build-version macos "$(/usr/libexec/PlistBuddy -c 'Print LSMinimumSys
 cp Info.plist "$APP/Contents/"
 swift -module-cache-path "$WORK/modules" Icon/make-icon.swift "$WORK/AppIcon.iconset"
 iconutil -c icns "$WORK/AppIcon.iconset" -o "$APP/Contents/Resources/AppIcon.icns"
-./widget.sh "$APP" "$BIN" "$WORK/build"
+./scripts/widget.sh "$APP" "$BIN" "$WORK/build"
 WIDGET="$APP/Contents/PlugIns/ClaudioStatWidget.appex"
 # The widget reads its numbers from a group only a team's signature opens, so the Developer ID signs when it's here.
 SIGN_ID=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"$/\1/p' | sed -n 1p)
