@@ -8,8 +8,9 @@ func claudePath() -> String? {
     let versions = list(desktop).sorted { $0.compare($1, options: .numeric) == .orderedDescending }
         // Newer versions add a folder inside: 2.1.304/6bbba6adc37f/claude.app.
         .flatMap { version in [version] + list("\(desktop)/\(version)").map { "\(version)/\($0)" } }
-    return (["\(home)/.local/bin/claude", "/opt/homebrew/bin/claude", "/usr/local/bin/claude"]
-            + versions.map { "\(desktop)/\($0)/claude.app/Contents/MacOS/claude" })
+    return
+        (["\(home)/.local/bin/claude", "/opt/homebrew/bin/claude", "/usr/local/bin/claude"]
+        + versions.map { "\(desktop)/\($0)/claude.app/Contents/MacOS/claude" })
         .first(where: FileManager.default.isExecutableFile(atPath:))
 }
 
@@ -41,9 +42,11 @@ func claude(_ arguments: [String], configDir: String?) -> Process? {
     process.arguments = arguments
     // Not CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: it also blocks the usage fetch itself.
     // Its own folder first: installed with npm, claude is a node script and node sits next to it.
-    var environment = ["HOME": FileManager.default.homeDirectoryForCurrentUser.path, "USER": NSUserName(), "LANG": "en_US.UTF-8",
-                       "PATH": (path as NSString).deletingLastPathComponent + ":/usr/bin:/bin:/usr/sbin:/sbin",
-                       "DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1", "DISABLE_AUTOUPDATER": "1"]
+    var environment = [
+        "HOME": FileManager.default.homeDirectoryForCurrentUser.path, "USER": NSUserName(), "LANG": "en_US.UTF-8",
+        "PATH": (path as NSString).deletingLastPathComponent + ":/usr/bin:/bin:/usr/sbin:/sbin",
+        "DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1", "DISABLE_AUTOUPDATER": "1",
+    ]
     // Claude Code keys its login by this variable, so ~/.claude goes without it: set, it would look for another login.
     environment["CLAUDE_CONFIG_DIR"] = configDir
     process.environment = environment
@@ -59,9 +62,14 @@ func claude(_ arguments: [String], configDir: String?) -> Process? {
 /// `configDir` is a profile's Claude Code folder, nil for ~/.claude.
 func fetchUsage(configDir: String?) async -> UsageResult {
     // Empty setting sources: no hooks, plugins or MCP servers run. Nothing is saved as a session.
-    guard let process = claude(["-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
-                                "--no-session-persistence", "--strict-mcp-config", "--setting-sources", ""],
-                               configDir: configDir) else { return .notFound }
+    guard
+        let process = claude(
+            [
+                "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+                "--no-session-persistence", "--strict-mcp-config", "--setting-sources", "",
+            ],
+            configDir: configDir)
+    else { return .notFound }
     let input = Pipe(), output = Pipe()
     process.standardInput = input
     process.standardOutput = output
@@ -138,7 +146,8 @@ nonisolated func profileName(_ path: String) -> String {
 nonisolated func thinking(_ transcript: String) -> Bool? {
     for line in transcript.split(separator: "\n").reversed() {
         guard let entry = try? JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any],
-              let message = entry["message"] as? [String: Any] else { continue }
+            let message = entry["message"] as? [String: Any]
+        else { continue }
         let last = (message["content"] as? [[String: Any]])?.last
         switch entry["type"] as? String {
         case "user":
@@ -182,8 +191,9 @@ extension AppDelegate {
         midReply = [:]
         let home = FileManager.default.homeDirectoryForCurrentUser.appending(path: ".claude").path
         let projects = Array(Set(([""] + shown).map { ($0.isEmpty ? home : $0) + "/projects" }))
-        var context = FSEventStreamContext(version: 0, info: Unmanaged.passUnretained(self).toOpaque(),
-                                           retain: nil, release: nil, copyDescription: nil)
+        var context = FSEventStreamContext(
+            version: 0, info: Unmanaged.passUnretained(self).toOpaque(),
+            retain: nil, release: nil, copyDescription: nil)
         let changed: FSEventStreamCallback = { _, info, _, paths, _, _ in
             let delegate = Unmanaged<AppDelegate>.fromOpaque(info!).takeUnretainedValue()
             let files = Unmanaged<NSArray>.fromOpaque(paths).takeUnretainedValue() as? [String] ?? []
@@ -191,9 +201,12 @@ extension AppDelegate {
             MainActor.assumeIsolated { delegate.sessionsChanged(files) }
         }
         let flags = kFSEventStreamCreateFlagFileEvents | kFSEventStreamCreateFlagUseCFTypes | kFSEventStreamCreateFlagNoDefer
-        guard !projects.isEmpty, let stream = FSEventStreamCreate(nil, changed, &context, projects as CFArray,
-                                               FSEventStreamEventId(kFSEventStreamEventIdSinceNow), 0.3,
-                                               FSEventStreamCreateFlags(flags)) else { return }
+        guard !projects.isEmpty,
+            let stream = FSEventStreamCreate(
+                nil, changed, &context, projects as CFArray,
+                FSEventStreamEventId(kFSEventStreamEventIdSinceNow), 0.3,
+                FSEventStreamCreateFlags(flags))
+        else { return }
         FSEventStreamSetDispatchQueue(stream, .main)
         FSEventStreamStart(stream)
         sessions = stream

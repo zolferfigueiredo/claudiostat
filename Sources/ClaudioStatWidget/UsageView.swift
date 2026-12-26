@@ -31,8 +31,9 @@ struct Provider: AppIntentTimelineProvider {
         Settings.current.speak()
         // The gallery shows sample numbers with every limit used, so each kind looks like what it shows (real numbers
         // at 0% Fable would make the kinds with Fable look like the ones without).
-        return Entry(date: .now, reply: context.isPreview ? .sample : cachedReply(configuration.stored), settings: settings,
-              config: configuration, kind: kind)
+        return Entry(
+            date: .now, reply: context.isPreview ? .sample : cachedReply(configuration.stored), settings: settings,
+            config: configuration, kind: kind)
     }
 
     func timeline(for configuration: UsageConfig, in context: Context) async -> Timeline<Entry> {
@@ -42,8 +43,9 @@ struct Provider: AppIntentTimelineProvider {
         // Entries 5 min apart keep the hands, countdowns, the stale look and pace colors moving without spending the
         // reload budget.
         let entries = (0...12).map {
-            Entry(date: .now.addingTimeInterval(Double($0) * 300), reply: reply, settings: settings, config: configuration,
-                  kind: kind)
+            Entry(
+                date: .now.addingTimeInterval(Double($0) * 300), reply: reply, settings: settings, config: configuration,
+                kind: kind)
         }
         return Timeline(entries: entries, policy: .after(.now.addingTimeInterval(15 * 60)))
     }
@@ -53,10 +55,12 @@ extension Reply {
     /// For the widget gallery and placeholders: a session going fast, a quiet week.
     static var sample: Reply {
         let now = Int(Date().timeIntervalSince1970)
-        return Reply(snap: Snap(src: "app", s: Limit(pct: 64, reset: now + 7800, locked: nil, severity: nil),
-                                w: Limit(pct: 41, reset: now + 367_200, locked: nil, severity: nil),
-                                f: Limit(pct: 12, reset: now + 367_200, locked: nil, severity: nil)),
-                     checkedAt: now, speed: Speeds(s: 20, w: 0.3), loginNeeded: nil)
+        return Reply(
+            snap: Snap(
+                src: "app", s: Limit(pct: 64, reset: now + 7800, locked: nil, severity: nil),
+                w: Limit(pct: 41, reset: now + 367_200, locked: nil, severity: nil),
+                f: Limit(pct: 12, reset: now + 367_200, locked: nil, severity: nil)),
+            checkedAt: now, speed: Speeds(s: 20, w: 0.3), loginNeeded: nil)
     }
 }
 
@@ -129,8 +133,9 @@ struct Backdrop: View {
     var body: some View {
         ZStack {
             scheme == .dark ? Brand.night : Brand.cream
-            RadialGradient(colors: [(scheme == .dark ? Brand.rose : Brand.orange).opacity(scheme == .dark ? 0.4 : 0.22), .clear],
-                           center: .top, startRadius: 0, endRadius: 190)
+            RadialGradient(
+                colors: [(scheme == .dark ? Brand.rose : Brand.orange).opacity(scheme == .dark ? 0.4 : 0.22), .clear],
+                center: .top, startRadius: 0, endRadius: 190)
         }
     }
 }
@@ -240,30 +245,36 @@ struct UsageView: View {
             Text(item.name).font(.subheadline.weight(.semibold))
             if let symbol = item.symbol { Image(systemName: symbol).font(.caption2.weight(.bold)).foregroundStyle(item.tint) }
         }
-        return listRow(item.colors.count > 1 ? item.colors[1] : item.colors[0], name,
-                       detail: item.limit.reset.flatMap { $0 > now ? span($0 - now) : nil },
-                       value: percentText(item.limit, now: now), tint: item.tint, tight: tight)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(spoken(item))
+        return listRow(
+            item.colors.count > 1 ? item.colors[1] : item.colors[0], name,
+            detail: item.limit.reset.flatMap { $0 > now ? span($0 - now) : nil },
+            value: percentText(item.limit, now: now), tint: item.tint, tight: tight
+        )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken(item))
     }
 
     /// Pace as one more limit in the list: P's number, B where a limit shows its reset.
     private func paceRow(_ r: Rates, tight: Bool) -> some View {
         let settings = entry.settings
         let unit = rateUnit(settings)
-        return listRow(r.pace.color ?? Brand.peach, Text(tr("pace")).font(.subheadline.weight(.semibold)),
-                       // Four lines leave room for B's letter only, as in the bar widgets.
-                       detail: tight ? "B \(rateText(r.b))" : "\(tr("budget")) \(rateText(r.b))\(unit)",
-                       value: rateText(r.p) + unit,
-                       tint: r.pace.color ?? .primary, tight: tight)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(spokenRates(r, settings))
+        return listRow(
+            r.pace.color ?? Brand.peach, Text(tr("pace")).font(.subheadline.weight(.semibold)),
+            // Four lines leave room for B's letter only, as in the bar widgets.
+            detail: tight ? "B \(rateText(r.b))" : "\(tr("budget")) \(rateText(r.b))\(unit)",
+            value: rateText(r.p) + unit,
+            tint: r.pace.color ?? .primary, tight: tight
+        )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spokenRates(r, settings))
     }
 
     /// One line of the list beside the rings: a dot in its color, its name and detail, its number. With four lines,
     /// the detail sits beside the name so they fit.
-    private func listRow(_ color: Color, _ name: some View, detail: String?, value: String, tint: Color,
-                         tight: Bool) -> some View {
+    private func listRow(
+        _ color: Color, _ name: some View, detail: String?, value: String, tint: Color,
+        tight: Bool
+    ) -> some View {
         // The gray detail goes, not gets cut, when the line has no room for it; the name and number never shrink.
         ViewThatFits(in: .horizontal) {
             listLine(color, name, detail: detail, value: value, tint: tint, tight: tight)
@@ -271,8 +282,10 @@ struct UsageView: View {
         }
     }
 
-    private func listLine(_ color: Color, _ name: some View, detail: String?, value: String, tint: Color,
-                          tight: Bool) -> some View {
+    private func listLine(
+        _ color: Color, _ name: some View, detail: String?, value: String, tint: Color,
+        tight: Bool
+    ) -> some View {
         HStack(spacing: 8) {
             Circle().fill(color).frame(width: 8, height: 8)
             if tight {
@@ -317,20 +330,24 @@ struct UsageView: View {
 
     private func limitBar(_ item: Shown) -> some View {
         let reset = item.limit.reset.flatMap { $0 > now ? span($0 - now) : nil }
-        return barRow(label(item, size: 11), detail: reset, value: percentText(item.limit, now: now),
-                      tint: item.tint, meter: item.meter(now: now))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(spoken(item))
+        return barRow(
+            label(item, size: 11), detail: reset, value: percentText(item.limit, now: now),
+            tint: item.tint, meter: item.meter(now: now)
+        )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken(item))
     }
 
     /// Pace as one more limit: P fills the bar, B is the mark, B's number where a limit shows its reset.
     private func paceBar(_ r: Rates) -> some View {
         let settings = entry.settings
         let unit = rateUnit(settings)
-        return barRow(caps(tr("pace"), size: 11), detail: "B \(rateText(r.b))\(unit)", value: rateText(r.p) + unit,
-                      tint: r.pace.color ?? .primary, meter: paceMeter(r, settings))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(spokenRates(r, settings))
+        return barRow(
+            caps(tr("pace"), size: 11), detail: "B \(rateText(r.b))\(unit)", value: rateText(r.p) + unit,
+            tint: r.pace.color ?? .primary, meter: paceMeter(r, settings)
+        )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spokenRates(r, settings))
     }
 
     /// One bar row: name, detail and number over the bar.
@@ -348,7 +365,9 @@ struct UsageView: View {
                     if let detail { Text(detail).font(.caption2).foregroundStyle(.secondary) }
                     number
                 }
-                HStack(alignment: .firstTextBaseline) { name; Spacer(minLength: 4); number }
+                HStack(alignment: .firstTextBaseline) {
+                    name; Spacer(minLength: 4); number
+                }
             }
             .lineLimit(1)
             Bar(meter: meter, height: 6)
@@ -398,9 +417,11 @@ struct UsageView: View {
 
     private var empty: some View {
         VStack(spacing: 6) {
-            Rings(meters: [Meter(fraction: 0, hand: nil, colors: Brand.colors("s")),
-                           Meter(fraction: 0, hand: nil, colors: Brand.colors("w"))])
-                .frame(maxWidth: 64, maxHeight: 64)
+            Rings(meters: [
+                Meter(fraction: 0, hand: nil, colors: Brand.colors("s")),
+                Meter(fraction: 0, hand: nil, colors: Brand.colors("w")),
+            ])
+            .frame(maxWidth: 64, maxHeight: 64)
             Text(tr(storedAccounts().isEmpty ? "add_a_profile" : "updating")).font(.caption).multilineTextAlignment(.center)
         }
     }

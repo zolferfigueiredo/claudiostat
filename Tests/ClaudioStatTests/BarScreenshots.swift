@@ -5,10 +5,14 @@ import Testing
 
 // Settings the bar screenshots vary, and the ones that don't change the bar. A new setting has to go in one of them,
 // and when it changes the bar, into the looks below too.
-private let onTheBar: Set<String> = ["menuBar", "icon", "compactText", "showPace", "showBudget", "speedColors", "showResets",
-                                     "showProfile", "loadingIcon", "loadingText", "onlyWhileClaude", "background"]
-private let offTheBar: Set<String> = ["interval", "updateEvery", "notifyReached", "notifyReset", "notifyWeek", "showDetails",
-                                      "detailsLayout", "workHours"]
+private let onTheBar: Set<String> = [
+    "menuBar", "icon", "compactText", "showPace", "showBudget", "speedColors", "showResets",
+    "showProfile", "loadingIcon", "loadingText", "onlyWhileClaude", "background",
+]
+private let offTheBar: Set<String> = [
+    "interval", "updateEvery", "notifyReached", "notifyReset", "notifyWeek", "showDetails",
+    "detailsLayout", "workHours",
+]
 
 @MainActor @Test func everySettingIsInTheScreenshots() {
     let placed = onTheBar.union(offTheBar), settings = Set(AppDelegate.settings.keys)
@@ -29,19 +33,26 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
 /// One profile's readings: S resets in 1h13, W and F in 3d18h, so the hands on S's and W's rings are at 76% and 46%.
 /// S rose `sessionRise` in the last half hour, W `weekRise` in the last hour, and P is 8 times that a day against B 21.
 /// The defaults are calm.
-@MainActor private func account(session: Int = 32, week: Int = 13, fable: Int = 7, sessionRise: Int = 2, weekRise: Int = 1,
-                                _ edit: (inout Usage) -> Void = { _ in }) -> Account {
+@MainActor private func account(
+    session: Int = 32, week: Int = 13, fable: Int = 7, sessionRise: Int = 2, weekRise: Int = 1,
+    _ edit: (inout Usage) -> Void = { _ in }
+) -> Account {
     func usage(_ session: Int, _ week: Int) -> Usage {
-        Usage(session: Limit(percent: session, resetsAt: now.addingTimeInterval(4380)),
-              week: Limit(percent: week, resetsAt: now.addingTimeInterval(324000)),
-              fable: Limit(percent: fable, resetsAt: now.addingTimeInterval(324000)))
+        Usage(
+            session: Limit(percent: session, resetsAt: now.addingTimeInterval(4380)),
+            week: Limit(percent: week, resetsAt: now.addingTimeInterval(324000)),
+            fable: Limit(percent: fable, resetsAt: now.addingTimeInterval(324000)))
     }
     var latest = usage(session, week)
     edit(&latest)
-    return Account(usage: latest, samples: [Sample(at: now.addingTimeInterval(-3600), usage: usage(session - 2 * sessionRise, week - weekRise)),
-                                            Sample(at: now.addingTimeInterval(-1800), usage: usage(session - sessionRise, week - weekRise)),
-                                            Sample(at: now, usage: latest)],
-                   updated: now)
+    return Account(
+        usage: latest,
+        samples: [
+            Sample(at: now.addingTimeInterval(-3600), usage: usage(session - 2 * sessionRise, week - weekRise)),
+            Sample(at: now.addingTimeInterval(-1800), usage: usage(session - sessionRise, week - weekRise)),
+            Sample(at: now, usage: latest),
+        ],
+        updated: now)
 }
 
 @MainActor private struct Look {
@@ -59,10 +70,12 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
     let letters: [(name: String, settings: [String: Any], fable: Int)] = [
         ("S W", [:], 0), ("S W F", [:], 7), ("S W F P B", ["showPace": true, "showBudget": true], 7),
         ("S W F P B per hour", ["showPace": true, "showBudget": true, "speedColors": "hour"], 7),
-        ("S W B", ["showBudget": true], 0), ("S W P", ["showPace": true], 0)]
+        ("S W B", ["showBudget": true], 0), ("S W P", ["showPace": true], 0),
+    ]
     let profiles: [(name: String, settings: [String: Any], two: Bool)] = [
         ("one profile", [:], false), ("one profile named", ["showProfile": true], false),
-        ("two profiles", ["shownProfiles": ["", work]], true), ("two profiles named", ["shownProfiles": ["", work], "showProfile": true], true)]
+        ("two profiles", ["shownProfiles": ["", work]], true), ("two profiles named", ["shownProfiles": ["", work], "showProfile": true], true),
+    ]
     func name(_ parts: String?...) -> String { parts.compactMap { $0 }.joined(separator: " · ") }
     var found: [Look] = []
 
@@ -74,9 +87,13 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
                         for profile in profiles {
                             let settings = ["menuBar": menuBar, "icon": icon, "compactText": compact, "showResets": resets]
                                 .merging(letter.settings) { $1 }.merging(profile.settings) { $1 }
-                            found.append(Look(section: "Layouts", name: name(display, iconName, compact ? "compact" : "one line", letter.name,
-                                                                             resets ? "resets" : nil, profile.name),
-                                              settings: settings, two: profile.two, personal: account(fable: letter.fable)))
+                            found.append(
+                                Look(
+                                    section: "Layouts",
+                                    name: name(
+                                        display, iconName, compact ? "compact" : "one line", letter.name,
+                                        resets ? "resets" : nil, profile.name),
+                                    settings: settings, two: profile.two, personal: account(fable: letter.fable)))
                         }
                     }
                 }
@@ -92,14 +109,18 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
     for (display, menuBar) in displays {
         for (iconName, icon) in menuBar == "numbers" ? [(nil, "app")] : icons.map({ (Optional($0.0), $0.1) }) {
             for compact in [true, false] {
-                found.append(Look(section: "Background", name: name("background", display, iconName, compact ? "compact" : "one line"),
-                                  settings: all.merging(["menuBar": menuBar, "icon": icon, "compactText": compact]) { $1 }))
+                found.append(
+                    Look(
+                        section: "Background", name: name("background", display, iconName, compact ? "compact" : "one line"),
+                        settings: all.merging(["menuBar": menuBar, "icon": icon, "compactText": compact]) { $1 }))
             }
         }
     }
     for (iconName, icon) in icons {
-        found.append(Look(section: "Background", name: name("background", "icon only", iconName),
-                          settings: all.merging(["menuBar": "icon", "icon": icon]) { $1 }))
+        found.append(
+            Look(
+                section: "Background", name: name("background", "icon only", iconName),
+                settings: all.merging(["menuBar": "icon", "icon": icon]) { $1 }))
     }
 
     let thinking = { (app: AppDelegate) in app.midReply = ["transcript": now] }
@@ -111,9 +132,19 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
         ("W red", account(week: 50), [:], { _ in }),
         ("P orange", account(weekRise: 3), [:], { _ in }),
         ("P red", account(weekRise: 4), [:], { _ in }),
-        ("session reached", account { $0.session?.percent = 100; $0.session?.locked = true }, [:], { _ in }),
+        (
+            "session reached",
+            account {
+                $0.session?.percent = 100; $0.session?.locked = true
+            }, [:], { _ in }
+        ),
         ("week flagged", account { $0.week?.severity = "approaching_limit" }, [:], { _ in }),
-        ("Fable reached", account { $0.fable?.percent = 100; $0.fable?.locked = true }, [:], { _ in }),
+        (
+            "Fable reached",
+            account {
+                $0.fable?.percent = 100; $0.fable?.locked = true
+            }, [:], { _ in }
+        ),
         ("reset available", account { $0.hasReset = true }, [:], { _ in }),
         ("rate limited", account(), [:], { $0.accounts[""]?.blockedUntil = now.addingTimeInterval(1200) }),
         ("paused", account(), ["onlyWhileClaude": true], { $0.claudeInstalled = true }),
@@ -130,8 +161,11 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
             for (iconName, icon) in menuBar == "numbers" ? [(nil, "app")] : icons.map({ (Optional($0.0), $0.1) }) {
                 for compact in [true, false] where icon == "app" || compact {
                     for (profile, two) in [("one profile", false), ("two profiles", true)] {
-                        variants.append((name(display, iconName, compact ? "compact" : "one line", profile),
-                                         ["menuBar": menuBar, "icon": icon, "compactText": compact, "shownProfiles": two ? ["", work] : [""]], two))
+                        variants.append(
+                            (
+                                name(display, iconName, compact ? "compact" : "one line", profile),
+                                ["menuBar": menuBar, "icon": icon, "compactText": compact, "shownProfiles": two ? ["", work] : [""]], two
+                            ))
                     }
                 }
             }
@@ -140,16 +174,22 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
         for variant in variants {
             let settings = ["showPace": true, "showBudget": true, "showResets": true].merging(variant.settings) { $1 }
                 .merging(state.settings) { $1 }
-            found.append(Look(section: "States", name: name(state.name, variant.name), settings: settings, two: variant.two,
-                              personal: state.personal, state: state.state))
+            found.append(
+                Look(
+                    section: "States", name: name(state.name, variant.name), settings: settings, two: variant.two,
+                    personal: state.personal, state: state.state))
         }
     }
 
     for language in Language.allCases {
         for compact in [true, false] {
-            found.append(Look(section: "Languages", name: name(language.rawValue, language.name, compact ? "compact" : "one line"),
-                              settings: ["language": language.rawValue, "compactText": compact, "showPace": true, "showBudget": true,
-                                         "showResets": true]))
+            found.append(
+                Look(
+                    section: "Languages", name: name(language.rawValue, language.name, compact ? "compact" : "one line"),
+                    settings: [
+                        "language": language.rawValue, "compactText": compact, "showPace": true, "showBudget": true,
+                        "showResets": true,
+                    ]))
         }
     }
     return found
@@ -168,9 +208,10 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
     button.setFrameSize(size)
     let pad: CGFloat = 8, panel = NSSize(width: size.width + 2 * pad, height: size.height + 2 * pad)
     func bitmap(_ size: NSSize) -> NSBitmapImageRep {
-        let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
-                                   bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
-                                   colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+        let rep = NSBitmapImageRep(
+            bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
+            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+            colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
         rep.size = size
         // A new bitmap's memory isn't cleared.
         NSGraphicsContext.saveGraphicsState()
@@ -190,8 +231,9 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
         let origin = NSPoint(x: CGFloat(index) * panel.width, y: 0)
         NSColor(white: white, alpha: 1).setFill()
         NSRect(origin: origin, size: panel).fill()
-        shot.draw(in: NSRect(origin: NSPoint(x: origin.x + pad, y: pad), size: size), from: .zero, operation: .sourceOver,
-                  fraction: 1, respectFlipped: false, hints: nil)
+        shot.draw(
+            in: NSRect(origin: NSPoint(x: origin.x + pad, y: pad), size: size), from: .zero, operation: .sourceOver,
+            fraction: 1, respectFlipped: false, hints: nil)
         NSGraphicsContext.restoreGraphicsState()
     }
     return sheet.representation(using: .png, properties: [:])!

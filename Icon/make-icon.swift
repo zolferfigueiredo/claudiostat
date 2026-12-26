@@ -25,24 +25,29 @@ func bevel(_ path: NSBezierPath, light: NSColor, dark: NSColor, blur: CGFloat, o
 }
 
 func draw(pixels: Int) -> Data {
-    let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels, bitsPerSample: 8,
-                               samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
-                               bytesPerRow: 0, bitsPerPixel: 0)!
+    let rep = NSBitmapImageRep(
+        bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels, bitsPerSample: 8,
+        samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
+        bytesPerRow: 0, bitsPerPixel: 0)!
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
     let s = CGFloat(pixels) / 1024
 
     // macOS icon grid: an 824-unit rounded square centred in 1024, lighter at the top left.
-    let background = NSBezierPath(roundedRect: NSRect(x: 100 * s, y: 100 * s, width: 824 * s, height: 824 * s),
-                                  xRadius: 185 * s, yRadius: 185 * s)
-    NSGradient(colors: [NSColor(srgbRed: 255 / 255, green: 178 / 255, blue: 102 / 255, alpha: 1),
-                        NSColor(srgbRed: 238 / 255, green: 112 / 255, blue: 72 / 255, alpha: 1),
-                        NSColor(srgbRed: 205 / 255, green: 62 / 255, blue: 72 / 255, alpha: 1)])!
-        .draw(in: background, angle: -60)
+    let background = NSBezierPath(
+        roundedRect: NSRect(x: 100 * s, y: 100 * s, width: 824 * s, height: 824 * s),
+        xRadius: 185 * s, yRadius: 185 * s)
+    NSGradient(colors: [
+        NSColor(srgbRed: 255 / 255, green: 178 / 255, blue: 102 / 255, alpha: 1),
+        NSColor(srgbRed: 238 / 255, green: 112 / 255, blue: 72 / 255, alpha: 1),
+        NSColor(srgbRed: 205 / 255, green: 62 / 255, blue: 72 / 255, alpha: 1),
+    ])!
+    .draw(in: background, angle: -60)
     // Soft glow behind the star.
     NSGradient(starting: NSColor(white: 1, alpha: 0.15), ending: NSColor(white: 1, alpha: 0))!
         .draw(in: background, relativeCenterPosition: .zero)
-    bevel(background, light: NSColor(white: 1, alpha: 0.45),
-          dark: NSColor(srgbRed: 120 / 255, green: 20 / 255, blue: 40 / 255, alpha: 0.35), blur: 40 * s, offset: 14 * s)
+    bevel(
+        background, light: NSColor(white: 1, alpha: 0.45),
+        dark: NSColor(srgbRed: 120 / 255, green: 20 / 255, blue: 40 / 255, alpha: 0.35), blur: 40 * s, offset: 14 * s)
 
     // Each ray is the hull of a hub circle and a small tip circle, so it tapers to a near point.
     // All pieces wind the same way so the non-zero union of the combined path is the whole star.
@@ -80,11 +85,13 @@ func draw(pixels: Int) -> Data {
     star.fill()
     NSGraphicsContext.restoreGraphicsState()
 
-    NSGradient(starting: NSColor(srgbRed: 255 / 255, green: 244 / 255, blue: 230 / 255, alpha: 1),
-               ending: NSColor(srgbRed: 255 / 255, green: 192 / 255, blue: 148 / 255, alpha: 1))!
+    NSGradient(
+        starting: NSColor(srgbRed: 255 / 255, green: 244 / 255, blue: 230 / 255, alpha: 1),
+        ending: NSColor(srgbRed: 255 / 255, green: 192 / 255, blue: 148 / 255, alpha: 1))!
         .draw(in: star, angle: -70)
-    bevel(star, light: NSColor(white: 1, alpha: 1),
-          dark: NSColor(srgbRed: 214 / 255, green: 110 / 255, blue: 80 / 255, alpha: 0.6), blur: 12 * s, offset: 7 * s)
+    bevel(
+        star, light: NSColor(white: 1, alpha: 1),
+        dark: NSColor(srgbRed: 214 / 255, green: 110 / 255, blue: 80 / 255, alpha: 0.6), blur: 12 * s, offset: 7 * s)
 
     NSGraphicsContext.current = nil
     return rep.representation(using: .png, properties: [:])!

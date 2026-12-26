@@ -42,16 +42,21 @@ nonisolated struct WidgetSettings: Encodable {
 func widgetReply(_ account: Account) -> WidgetReply? {
     guard let usage = account.usage, let updated = account.updated else { return nil }
     func used(_ limit: Limit?) -> WidgetReply.Used? {
-        limit.map { WidgetReply.Used(pct: $0.percent, reset: $0.resetsAt.map { Int($0.timeIntervalSince1970) }, locked: $0.locked,
-                                     severity: $0.severity) }
+        limit.map {
+            WidgetReply.Used(
+                pct: $0.percent, reset: $0.resetsAt.map { Int($0.timeIntervalSince1970) }, locked: $0.locked,
+                severity: $0.severity)
+        }
     }
     // As pacing() measures them; the widget turns W's into P per day or per hour.
     let hour: TimeInterval = 3600
-    return WidgetReply(snap: WidgetReply.Snap(s: used(usage.session), w: used(usage.week), f: used(usage.fable)),
-                       checkedAt: Int(updated.timeIntervalSince1970),
-                       speed: WidgetReply.Speeds(s: speed(account.samples, \.session, length: 5 * hour, window: hour / 2, unit: hour),
-                                                 w: speed(account.samples, \.week, length: 7 * 24 * hour, window: hour, unit: hour)),
-                       loginNeeded: account.problem == "signed_out" ? true : nil)
+    return WidgetReply(
+        snap: WidgetReply.Snap(s: used(usage.session), w: used(usage.week), f: used(usage.fable)),
+        checkedAt: Int(updated.timeIntervalSince1970),
+        speed: WidgetReply.Speeds(
+            s: speed(account.samples, \.session, length: 5 * hour, window: hour / 2, unit: hour),
+            w: speed(account.samples, \.week, length: 7 * 24 * hour, window: hour, unit: hour)),
+        loginNeeded: account.problem == "signed_out" ? true : nil)
 }
 
 extension AppDelegate {
@@ -66,10 +71,12 @@ extension AppDelegate {
         var values: [String: String?] = [
             "current": id(profile),
             "accounts": json(allProfiles.map { ["id": id($0), "token": "", "email": profileName($0)] }),
-            "settings": json(WidgetSettings(colors: defaults.string(forKey: "speedColors") ?? "day",
-                                            workHours: Double(defaults.integer(forKey: "workHours")),
-                                            showPace: defaults.bool(forKey: "showPace"), showBudget: defaults.bool(forKey: "showBudget"),
-                                            language: Language.current.rawValue)),
+            "settings": json(
+                WidgetSettings(
+                    colors: defaults.string(forKey: "speedColors") ?? "day",
+                    workHours: Double(defaults.integer(forKey: "workHours")),
+                    showPace: defaults.bool(forKey: "showPace"), showBudget: defaults.bool(forKey: "showBudget"),
+                    language: Language.current.rawValue)),
         ]
         // A profile without numbers keeps its last ones there.
         for path in allProfiles {
