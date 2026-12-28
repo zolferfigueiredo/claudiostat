@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 2 # the version check compares with the base, HEAD^1; 0 would bring the screenshots branch too
+          fetch-depth: 2 # the version check compares with the base, HEAD^1
       # The bytes of both, so this file holds neither.
       - name: No em or en dashes
         run: |
