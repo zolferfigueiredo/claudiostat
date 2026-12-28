@@ -2,8 +2,6 @@
 # Draws every look of the menu bar (Tests/ClaudioStatTests/BarScreenshots.swift) into a folder, with a README.md gallery.
 #   ./scripts/screenshots.sh [folder] [earlier]   folder defaults to /tmp/claudiostat-screenshots. With an earlier gallery it also
 #                                         writes changes.tsv: changed, new or removed, the file and the look, in gallery order.
-#   ./scripts/screenshots.sh table folder [url]   prints its changes.tsv as a before and after table, the pictures under url
-#                                         (url/before/ for the earlier ones).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,15 +11,6 @@ looks() {
          file = substr($0, RSTART + 2, RLENGTH - 3); split($0, cells, " \\| "); sub(/^\| /, "", cells[1]); print file "\t" cells[1]
        }' "$1"
 }
-
-if [ "${1:-}" = table ]; then
-  awk -F '\t' -v url="${3:-}" '
-    BEGIN { print "| Look | Before | After |"; print "|---|---|---|" }
-    { before = $1 == "new" ? "" : "![](" url "before/" $2 ")"; after = $1 == "removed" ? "" : "![](" url $2 ")"
-      note = $1 == "changed" ? "" : " (" $1 ")"
-      printf "| %s%s | %s | %s |\n", $3, note, before, after }' "$2/changes.tsv"
-  exit
-fi
 
 OUT=${1:-/tmp/claudiostat-screenshots}
 EARLIER=${2:-}
