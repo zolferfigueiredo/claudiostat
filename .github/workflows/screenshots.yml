@@ -27,11 +27,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: The gallery so far
+        env:
+          PR: ${{ github.event.number }}
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git fetch -q origin screenshots; then
-            git worktree add -q --detach gallery FETCH_HEAD
+          # Only the folders this run reads: the branch keeps every PR's pictures.
+          if git fetch -q --depth=1 --filter=blob:none origin screenshots; then
+            git worktree add -q --detach --no-checkout gallery FETCH_HEAD
+            git -C gallery sparse-checkout set main ${PR:+"pr-$PR"}
+            git -C gallery checkout -q
           else
             git worktree add -q --detach gallery
             git -C gallery checkout -q --orphan screenshots
