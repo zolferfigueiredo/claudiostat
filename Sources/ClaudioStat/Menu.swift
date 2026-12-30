@@ -49,25 +49,31 @@ extension AppDelegate {
         } else {
             // One profile's lines, into this menu or an account's submenu.
             func readings(_ path: String, into target: NSMenu) {
-                func info(_ text: String, _ color: NSColor? = nil) {
+                func info(_ text: String, _ color: NSColor? = nil, under: String? = nil) {
                     let line = NSMenuItem()
-                    line.attributedTitle = NSAttributedString(string: text, attributes: [.font: NSFont.menuFont(ofSize: 0), .foregroundColor: color ?? NSColor.labelColor])
+                    let title = NSMutableAttributedString(string: text, attributes: [.font: NSFont.menuFont(ofSize: 0), .foregroundColor: color ?? NSColor.labelColor])
+                    if let under {
+                        title.append(
+                            NSAttributedString(
+                                string: "\n" + under, attributes: [.font: NSFont.menuFont(ofSize: NSFont.smallSystemFontSize), .foregroundColor: NSColor.secondaryLabelColor]))
+                    }
+                    line.attributedTitle = title
                     line.isEnabled = false
                     target.addItem(line)
                 }
-                func limit(_ name: String, _ value: Limit?, _ rate: Rate? = nil) {
+                func limit(_ name: String, _ value: Limit?, _ rate: Rate? = nil, _ estimate: Estimate? = nil) {
                     let used = "\(name) \(percent(value?.percent))"
                     info(
                         value?.resetsAt.map { tr("resets", ["limit": used, "time": span($0.timeIntervalSince(now))]) } ?? used,
-                        rate?.mark.color)
+                        rate?.mark.color, under: paused || value == nil ? nil : estimate?.line)
                 }
-                let usage = accounts[path]?.usage
+                let usage = accounts[path]?.usage, samples = accounts[path]?.samples ?? []
                 if let alert = warning(usage) { info("⚠ \(alert)") }
                 let rate = pacing(now, path)
                 // Other languages' words needn't start with the bar's letter (W is "Semana"), so each line starts with it.
                 let letter = { (letter: String, key: String) in Language.current == .en ? tr(key) : "\(letter) · \(tr(key))" }
-                limit(letter("S", "session"), usage?.session, rate.session)
-                limit(letter("W", "week"), usage?.week, rate.week)
+                limit(letter("S", "session"), usage?.session, rate.session, sessionEstimate(samples, now: now))
+                limit(letter("W", "week"), usage?.week, rate.week, weekEstimate(samples, store.hours(path, now: now), now: now))
                 if let fable = usage?.fable { limit(letter("F", "fable"), fable) }
                 let hourly = rate.week.unit == 3600
                 // The value, then its unit: "Pace 3% · an hour".
@@ -133,6 +139,7 @@ extension AppDelegate {
                 line.isEnabled = false
                 menu.addItem(line)
             }
+            action(tr("history_open"), #selector(showHistory)).image = NSImage(systemSymbolName: "chart.bar", accessibilityDescription: nil)
             menu.addItem(.separator())
 
             let time = { (date: Date) in date.formatted(date: .omitted, time: .shortened) }

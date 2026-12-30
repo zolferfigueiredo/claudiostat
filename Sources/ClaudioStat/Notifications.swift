@@ -4,7 +4,7 @@ import UserNotifications
 /// Posts the notices whose setting is on, asking for permission the first time. Reset notices wait for
 /// their reset time, so they arrive even while ClaudioStat is paused.
 func post(_ notices: [Notice], settings: UserDefaults) {
-    let wanted = notices.filter { settings.bool(forKey: $0.kind.setting) }
+    let wanted = notices.filter { $0.kind.isOn(settings) }
     guard !wanted.isEmpty else { return }
     Task {
         let center = UNUserNotificationCenter.current()

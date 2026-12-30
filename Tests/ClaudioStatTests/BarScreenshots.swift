@@ -11,7 +11,7 @@ private let onTheBar: Set<String> = [
 ]
 private let offTheBar: Set<String> = [
     "interval", "updateEvery", "notifyReached", "notifyReset", "notifyWeek", "showDetails",
-    "detailsLayout", "workHours",
+    "detailsLayout", "workHours", "smartAlerts",
 ]
 
 @MainActor @Test func everySettingIsInTheScreenshots() {

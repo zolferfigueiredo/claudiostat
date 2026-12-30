@@ -28,22 +28,23 @@ extension AppDelegate {
         setupWindow = window
     }
 
-    func connected(_ path: String, _ result: UsageResult) {
+    func connected(_ path: String, _ result: UsageResult) async {
         if !allProfiles.contains(path) { defaults.set(allProfiles + [path], forKey: "profileList") }
         let on = defaults.stringArray(forKey: "shownProfiles") ?? []
         if !on.contains(path) { defaults.set(on + [path], forKey: "shownProfiles") }
         log.notice("connected \(folderName(path), privacy: .public)")
         // Not profilesChanged(): it would ask Claude Code again right away.
-        apply(result, to: path)
+        accounts[path, default: Account()].asksAccount = true
+        await take(result, to: path)
         watchSessions()
         render()
     }
 
-    @discardableResult
-    func refreshName(_ path: String) async -> String? {
-        guard let email = await accountEmail(configDir: path.isEmpty ? nil : path) else { return nil }
-        signedIn(path, email)
-        return email
+    /// Without an answer it goes on as the same account, and the next reading asks again if there is an email to compare.
+    func refreshName(_ path: String) async {
+        let email = await askEmail(path.isEmpty ? nil : path)
+        accounts[path]?.asksAccount = email == nil && defaults.dictionary(forKey: "names")?[path] != nil
+        if let email { signedIn(path, email) }
     }
 
     func signedIn(_ path: String, _ email: String) {
@@ -85,11 +86,11 @@ extension AppDelegate {
             switch result {
             case .ok(let usage):
                 app.awaitingReopen = window?.isVisible == true
-                app.connected(path, result)
+                await app.connected(path, result)
+                email = app.defaults.dictionary(forKey: "names")?[path] as? String
                 step = .done(barText(usage, showBudget: false).string)
                 // Back over the browser after signing in.
                 if window?.isVisible == true { window?.orderFrontRegardless() }
-                email = await app.refreshName(path)
                 app.render()
             case .notFound: step = .notFound
             // A new sign-in gets a login Claude doesn't turn away: same folder, same profile.

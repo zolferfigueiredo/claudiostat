@@ -2,15 +2,18 @@ import AppKit
 import ClaudioStatStrings
 import SwiftUI
 
+// Not in main.swift: what stands there exists only once main has run, which tests never do.
+let delegate = AppDelegate()
+
 /// Built when Settings or About opens, and let go when it closes, so its views don't stay in memory.
 var settingsWindow: NSWindow?
 
 func makeSettingsWindow() -> NSWindow {
     let tabs = NSTabViewController()
     tabs.tabStyle = .toolbar
-    // The window takes each tab's height as it shows.
-    func add(_ key: String, _ symbol: String, _ view: some View) {
-        let page = NSHostingController(rootView: view.frame(width: 480))
+    // The window takes each tab's size as it shows.
+    func add(_ key: String, _ symbol: String, width: CGFloat = 480, _ view: some View) {
+        let page = NSHostingController(rootView: view.frame(width: width))
         page.sizingOptions = .preferredContentSize
         page.title = tr(key)
         let item = NSTabViewItem(viewController: page)
@@ -20,6 +23,8 @@ func makeSettingsWindow() -> NSWindow {
     }
     add("general", "gearshape", GeneralSettings())
     add("menu_bar", "menubar.rectangle", MenuBarSettings())
+    // The view of the Usage history window, at its width.
+    add("history_tab", "chart.bar", width: HistoryView.width, HistoryView())
     // Unchanged otherwise, so only a new language draws it again.
     add("about_tab", "info.circle", Redrawn { AboutView().id(Language.current) })
     let window = NSWindow(contentViewController: tabs)
@@ -32,9 +37,13 @@ func makeSettingsWindow() -> NSWindow {
 }
 
 extension AppDelegate: NSWindowDelegate {
-    // showTab builds it again on the next open.
+    // showTab and showHistory build theirs again on the next open.
     func windowWillClose(_ notification: Notification) {
-        if notification.object as? NSWindow === settingsWindow { settingsWindow = nil }
+        guard let window = notification.object as? NSWindow else { return }
+        if window === settingsWindow { settingsWindow = nil }
+        if window === historyWindow { historyWindow = nil }
+        // AppKit keeps the last key window after it closed, and with it the views.
+        DispatchQueue.main.async { window.contentViewController = nil }
     }
 }
 
@@ -46,14 +55,18 @@ extension AppDelegate {
     func showTab(_ tab: String) {
         NSApp.activate()
         if settingsWindow == nil { settingsWindow = makeSettingsWindow() }
-        if let tabs = settingsWindow?.contentViewController as? NSTabViewController {
-            tabs.selectedTabViewItemIndex = tabs.tabView.indexOfTabViewItem(withIdentifier: tab)
-        }
+        settingsWindow.map { select(tab, in: $0) }
         settingsWindow?.makeKeyAndOrderFront(nil)
     }
 
-    /// The tabs were named in the old language. The window takes its title from a tab as it opens.
+    func select(_ tab: String, in window: NSWindow) {
+        guard let tabs = window.contentViewController as? NSTabViewController else { return }
+        tabs.selectedTabViewItemIndex = tabs.tabView.indexOfTabViewItem(withIdentifier: tab)
+    }
+
+    /// The tabs and the history window were named in the old language. The window takes its title from a tab as it opens.
     func renameTabs() {
+        historyWindow?.title = tr("history")
         guard let tabs = settingsWindow?.contentViewController as? NSTabViewController else { return }
         for item in tabs.tabViewItems {
             item.label = tr(item.identifier as? String ?? "")
@@ -173,6 +186,13 @@ struct GeneralSettings: View {
                     Toggle(tr("notify_reached"), isOn: setting(NoticeKind.reached.setting))
                     Toggle(tr("notify_reset"), isOn: setting(NoticeKind.reset.setting))
                     Toggle(tr("notify_marks"), isOn: setting(NoticeKind.week.setting))
+                    Picker(selection: setting(NoticeKind.smart.setting) as Binding<String>) {
+                        Text(tr("off")).tag("off")
+                        ForEach(Sensitivity.allCases, id: \.self) { Text(tr("smart_\($0.rawValue)")).tag($0.rawValue) }
+                    } label: {
+                        Text(tr("smart_alerts"))
+                        Text(tr("smart_info"))
+                    }
                 }
             }
             .formStyle(.grouped)

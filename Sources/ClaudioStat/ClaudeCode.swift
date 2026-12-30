@@ -102,10 +102,25 @@ func fetchUsage(configDir: String?) async -> UsageResult {
 
 func accountEmail(configDir: String?) async -> String? {
     guard let process = claude(["auth", "status", "--json"], configDir: configDir) else { return nil }
+    return await accountEmail(from: process)
+}
+
+/// Nil when it doesn't say within `limit`.
+func accountEmail(from process: Process, within limit: Duration = .seconds(30)) async -> String? {
     let output = Pipe()
     process.standardOutput = output
+    do { try process.run() } catch { return nil }
+    let timeout = Task {
+        try await Task.sleep(for: limit)
+        process.terminate()
+        try await Task.sleep(for: .seconds(2))
+        if process.isRunning { kill(process.processIdentifier, SIGKILL) }
+    }
+    defer {
+        timeout.cancel()
+        if process.isRunning { process.terminate() }
+    }
     do {
-        try process.run()
         // Line by line, not as JSON: Claude Code draws this for a terminal, so a long value can wrap.
         for try await line in output.fileHandleForReading.bytes.lines {
             if let match = line.firstMatch(of: /"email": "([^"]+)"/) { return String(match.output.1) }

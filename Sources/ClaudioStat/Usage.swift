@@ -174,14 +174,19 @@ nonisolated func paces(
 
 /// What a notification is about. Each kind has its own setting, all on by default.
 nonisolated enum NoticeKind {
-    case reached, reset, week
+    case reached, reset, week, smart
 
     var setting: String {
         switch self {
         case .reached: "notifyReached"
         case .reset: "notifyReset"
         case .week: "notifyWeek"
+        case .smart: "smartAlerts"
         }
+    }
+
+    func isOn(_ settings: UserDefaults) -> Bool {
+        self == .smart ? settings.string(forKey: setting) != "off" : settings.bool(forKey: setting)
     }
 }
 

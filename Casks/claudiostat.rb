@@ -17,6 +17,7 @@ cask "claudiostat" do
   uninstall quit: "com.zolfer.claudiostat"
 
   zap trash: [
+    "~/Library/Application Support/com.zolfer.claudiostat",
     "~/Library/Caches/com.zolfer.claudiostat",
     "~/Library/HTTPStorages/com.zolfer.claudiostat",
     "~/Library/Preferences/com.zolfer.claudiostat.plist",

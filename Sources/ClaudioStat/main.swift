@@ -13,6 +13,23 @@ struct Account {
     var failedAt: Date?
     var problem: String?  // Claude Code missing, signed out or turned away
     var blockedUntil: Date?  // turned away: not asked again before then, unless by Refresh
+    var isRead = false  // since launch: the first reading never makes a smart alert
+    var asksAccount = false  // the next reading asks for the account, whatever its resets
+
+    /// A day of readings, in the order they were read. With a clock that is surely wrong only the last one's numbers change:
+    /// false then.
+    mutating func add(_ new: Sample) -> Bool {
+        let latest = samples.count - 1
+        if latest >= 0, new.hasWrongClock(after: samples[latest].at) {
+            samples[latest].usage = new.usage
+            return false
+        }
+        samples.removeAll { $0.at > new.at.addingTimeInterval(gapLength) }
+        samples.append(new)
+        // speed() needs the newest reading from before its window, so keep one older than a day.
+        while samples.count > 1, samples[1].at <= new.at.addingTimeInterval(-86400) { samples.removeFirst() }
+        return true
+    }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -37,6 +54,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var awaitingReopen = false  // the setup window asks to reopen, so the bar holds back the numbers until then
     var sharedWithWidget: [String: String] = [:]  // what the desktop widget was last given
     var changedAt = Date.now  // the last reading whose numbers moved
+    var deliver: ([Notice], UserDefaults) -> Void = { post($0, settings: $1) }  // the tests take the notices themselves
+    var askEmail: (_ configDir: String?) async -> String? = accountEmail  // and give the account
 
     // Without the Claude app or Claude Code there is nothing to wait for.
     var paused: Bool { defaults.bool(forKey: "onlyWhileClaude") && claudeInstalled && !claudeRunning && !codeRunning }
@@ -56,7 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     static let settings: [String: Any] = [
         "interval": 180, "showPace": false, "showBudget": false, "showResets": false, "onlyWhileClaude": false,
         "menuBar": "both", "icon": "app", "speedColors": "day", "workHours": 8, "updateEvery": 604800,
-        "notifyReached": true, "notifyReset": true, "notifyWeek": true,
+        "notifyReached": true, "notifyReset": true, "notifyWeek": true, "smartAlerts": "low",
         "loadingIcon": true, "loadingText": false, "showDetails": true, "showProfile": false,
         "detailsLayout": "blocks", "compactText": true, "background": false,
     ]
@@ -168,6 +187,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc func everyMinute() {
         lookForClaudeCode()
         render()
+        NotificationCenter.default.post(name: .usageChanged, object: nil)
     }
 
     // One history per profile, so pace and notices never compare two accounts. ~/.claude keeps the key it always had.
@@ -184,6 +204,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         defaults.removeObject(forKey: historyKey(profile))
         accounts[profile]?.samples = []
         store.clear(profile)
+        var sent = defaults.dictionary(forKey: "smartSent") ?? [:]
+        sent[profile] = nil
+        defaults.set(sent, forKey: "smartSent")
     }
 
     /// After a profile was switched on or off, added or removed.
@@ -222,7 +245,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 let result = await fetchUsage(configDir: profile.isEmpty ? nil : profile)
                 // Removed or no longer shown while it asked.
                 guard shown.contains(profile) else { continue }
-                apply(result, to: profile)
+                await take(result, to: profile)
                 render()
             }
             busy = false
@@ -246,6 +269,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tick()
     }
 
+    /// `/login` in a terminal changes a profile's account without a word, but no two accounts reset at the same times. So
+    /// Claude Code is asked for the account when a reset isn't the expected one. The reading counts without an answer too.
+    func take(_ result: UsageResult, to profile: String, now: Date = .now) async {
+        if case .ok(let usage) = result, let account = accounts[profile],
+            account.asksAccount || mayBeAnotherAccount(usage, after: account.samples.last?.usage, now: now)
+        {
+            await refreshName(profile)
+        }
+        guard allProfiles.contains(profile) else { return }
+        apply(result, to: profile, now: now)
+    }
+
     func apply(_ result: UsageResult, to profile: String, now: Date = .now) {
         var account = accounts[profile] ?? Account()
         let last = account.usage
@@ -259,14 +294,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if [fresh.session?.percent, fresh.week?.percent, fresh.fable?.percent] != [old?.session?.percent, old?.week?.percent, old?.fable?.percent] {
                 changedAt = now
             }
-            post(labeled(notices(from: account.samples.last?.usage, to: fresh, now: now), profile), settings: defaults)
             account.usage = fresh; account.updated = now; account.failedAt = nil
-            let sample = Sample(at: now, usage: fresh)
-            store.add(sample, after: account.samples.last, to: profile)
-            account.samples.append(sample)
-            // speed() needs the newest reading from before its window, so keep one older than a day.
-            while account.samples.count > 1, account.samples[1].at <= now.addingTimeInterval(-86400) { account.samples.removeFirst() }
+            var found = notices(from: old, to: fresh, now: now)
+            let sample = Sample(at: now, usage: fresh), isTimed = account.add(sample)
+            store.add(sample, to: profile)
             defaults.set(try? JSONEncoder().encode(account.samples), forKey: historyKey(profile))
+            // Without its limits list the answer is Claude Code's recent snapshot, up to an hour old.
+            let isLive = [reply.session, reply.week].contains { $0?.severity != nil }
+            if account.isRead, isLive, isTimed, let alert = smartAlert(account.samples, profile, alerted: found.contains { $0.kind.isOn(defaults) }, now: now) {
+                found.append(alert)
+            }
+            account.isRead = true
+            deliver(labeled(found, profile), defaults)
         case .notFound: account.problem = "not_found"
         case .signedOut: account.problem = "signed_out"
         case .rateLimited:
@@ -277,6 +316,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         if let problem = account.problem { log.notice("\(folderName(profile), privacy: .public): \(problem, privacy: .public)") }
         accounts[profile] = account
+        NotificationCenter.default.post(name: .usageChanged, object: nil)
     }
 
     /// With several profiles each notice says whose it is, and has its own id so one can't replace another's.
@@ -415,7 +455,6 @@ for other in NSRunningApplication.runningApplications(withBundleIdentifier: Bund
 }
 
 let app = NSApplication.shared
-let delegate = AppDelegate()
 app.delegate = delegate
 // No menu bar of its own shows, but its keys still work: Cmd-W and Cmd-Q close the window in front. Quitting would
 // take the bar away.
