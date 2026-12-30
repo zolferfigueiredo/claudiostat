@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import SwiftUI
 import Testing
 @testable import ClaudioStat
 
@@ -31,6 +32,55 @@ func newerVersion(remote: String, local: String, expected: Bool) {
     #expect(newestVersion(inReleases: Data(#"[{"tag_name": "v0.12.0-widgets-beta.3"}, {"tag_name": "v0.12.0"}]"#.utf8)) == "0.12.0")
     #expect(newestVersion(inReleases: Data(#"{"message": "API rate limit exceeded"}"#.utf8)) == nil)
     #expect(isBeta("0.12.0-widgets-beta.1") && !isBeta("0.12.0"))
+}
+
+/// One person's Mac: the settings that stay between versions.
+@MainActor private struct Person {
+    let defaults = UserDefaults(suiteName: FileManager.default.temporaryDirectory.appending(path: "claudiostat-\(UUID().uuidString)").path)!
+
+    func launch(_ version: String) { rememberBeta(version, defaults) }
+    var hasSwitch: Bool {
+        func height(_ defaults: UserDefaults) -> CGFloat { NSHostingView(rootView: AboutView().defaultAppStorage(defaults)).fittingSize.height }
+        return height(defaults) > height(Person().defaults)
+    }
+    /// What the update check offers to `version`. GitHub never calls a pre-release its latest.
+    func offered(to version: String, released: String, betas: [String]) async -> String? {
+        let found = await latestRelease(checksBetas: checksBetas(defaults)) { url in
+            url.host() == "api.github.com"
+                ? try? JSONSerialization.data(withJSONObject: ([released] + betas).map { ["tag_name": "v\($0)"] })
+                : url.path().hasSuffix("latest/download/latest.json") ? Data(#"{"version": "\#(released)"}"#.utf8) : nil
+        }
+        return found.flatMap { isNewer($0.version, than: version) ? $0.version : nil }
+    }
+}
+
+@MainActor @Test func onceABetaRanTheSwitchStays() async {
+    _ = NSApplication.shared
+    let person = Person(), next = ["0.14.0-beta.2", "0.15.0-beta.1"]
+    person.launch("0.14.0-beta.1")
+    #expect(checksBetas(person.defaults) && person.hasSwitch)
+    #expect(await person.offered(to: "0.14.0-beta.1", released: "0.13.0", betas: [next[0]]) == next[0])
+    #expect(await person.offered(to: "0.14.0-beta.1", released: "0.14.0", betas: [next[0]]) == "0.14.0", "its final version")
+    person.launch("0.14.0")
+    #expect(checksBetas(person.defaults) && person.hasSwitch, "on in the final version too")
+    #expect(await person.offered(to: "0.14.0", released: "0.14.0", betas: next) == next[1])
+
+    person.defaults.set(false, forKey: "checkBetas")
+    for version in ["0.14.0", "0.15.0-beta.1", "0.15.0"] {
+        person.launch(version)
+        #expect(!checksBetas(person.defaults) && person.hasSwitch, "off stays off, and in sight")
+    }
+    #expect(await person.offered(to: "0.14.0", released: "0.14.0", betas: next) == nil)
+    #expect(await person.offered(to: "0.14.0-beta.1", released: "0.14.0", betas: next) == "0.14.0")
+}
+
+@MainActor @Test func whoNeverRanABetaIsNeverOfferedOne() async {
+    _ = NSApplication.shared
+    let person = Person()
+    for version in ["0.13.0", "0.14.0"] { person.launch(version) }
+    #expect(person.defaults.object(forKey: "checkBetas") == nil && !checksBetas(person.defaults) && !person.hasSwitch)
+    #expect(await person.offered(to: "0.13.0", released: "0.13.0", betas: ["0.14.0-beta.1"]) == nil)
+    #expect(await person.offered(to: "0.13.0", released: "0.14.0", betas: ["0.15.0-beta.1"]) == "0.14.0")
 }
 
 @Test func releaseNotesOfTheVersionsAfterThisOne() {

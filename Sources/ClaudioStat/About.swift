@@ -4,7 +4,7 @@ import SwiftUI
 
 struct AboutView: View {
     var version = appVersion
-    @AppStorage("checkBetas") private var checkBetas = true
+    @AppStorage("checkBetas") private var checkBetas: Bool?  // nil until a beta ran
 
     var body: some View {
         VStack(spacing: 4) {
@@ -20,8 +20,8 @@ struct AboutView: View {
             .font(.subheadline)
             .padding(.vertical, 6)
             Text(tr("version", ["version": version]))
-            if isBeta(version) {
-                Toggle(tr("check_betas"), isOn: $checkBetas)
+            if let checksBetas = checkBetas {
+                Toggle(tr("check_betas"), isOn: Binding(get: { checksBetas }, set: { checkBetas = $0 }))
                     .toggleStyle(.switch)
                     .controlSize(.mini)
                     .padding(.top, 10)

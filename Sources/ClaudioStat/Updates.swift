@@ -17,15 +17,18 @@ func dmgURL(_ version: String) -> URL {
 /// A version with a "-" is a beta of the version before it: 0.12.0-widgets-beta.1, then 0.12.0-widgets-beta.2, then 0.12.0.
 nonisolated func isBeta(_ version: String) -> Bool { version.contains("-") }
 
-/// A beta looks for newer betas too, unless About's "Check for beta releases" is off. A release never does.
-var checksBetas: Bool {
-    isBeta(appVersion) && (UserDefaults.standard.object(forKey: "checkBetas") as? Bool ?? true)
+/// The first beta stores About's "Check for beta releases", on. Nothing ever removes it: the switch then stays in final
+/// versions too, and only the person turns it off. Without it there is no switch, and no beta is ever offered.
+func rememberBeta(_ version: String, _ defaults: UserDefaults) {
+    if isBeta(version) && defaults.object(forKey: "checkBetas") == nil { defaults.set(true, forKey: "checkBetas") }
 }
 
+func checksBetas(_ defaults: UserDefaults) -> Bool { defaults.bool(forKey: "checkBetas") }
+
 /// The version in the newest release's latest.json, and that file for its notes, or nil when it can't be reached. Drafts
-/// and pre-releases never count as latest, so a beta that looks for betas reads the list of releases instead, to find the
+/// and pre-releases never count as latest, so an app that looks for betas reads the list of releases instead, to find the
 /// next beta as well as the release, then that release's own latest.json, whose notes include the betas'.
-func latestRelease() async -> (version: String, json: Data?)? {
+func latestRelease(checksBetas: Bool = checksBetas(.standard), fetch: (URL) async -> Data? = fetch) async -> (version: String, json: Data?)? {
     if checksBetas && testSite == nil {
         guard let list = await fetch(URL(string: "https://api.github.com/repos/zolferfigueiredo/claudiostat/releases")!),
             let version = newestVersion(inReleases: list)
