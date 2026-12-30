@@ -1,0 +1,64 @@
+{
+  "version": "0.14.0-beta.1",
+  "date": "2026-12-30",
+  "de": [
+    "Nutzungsverlauf: was du pro Stunde, Tag und Woche verbraucht hast, mit Durchschnitt, Spitze, Trend und dem Vergleich mit der Zeit davor. Im Menü und als Tab „Verlauf“ in den Einstellungen. Bleibt 12 Monate, nur auf deinem Mac.",
+    "Schätzungen: Unter Sitzung und Woche sagt das Menü, wie viel beim Reset verbraucht ist oder wann ein Limit aufgebraucht ist, wenn du so weitermachst.",
+    "Intelligente Warnungen: Bescheid, wenn ein Limit zu früh aufgebraucht wäre, du viel mehr als sonst verbrauchst, dein Verbrauch schneller wird oder ein Reset nah ist. In den Einstellungen Aus, Niedrig, Mittel oder Hoch."
+  ],
+  "en": [
+    "Usage history: what you used by hour, day and week, with the average, the peak, the trend and the time before. In the menu, and as the History tab in Settings. Kept for 12 months, only on your Mac.",
+    "Estimates: under Session and Week, the menu says how much will be used at the reset, or when a limit runs out, if you keep your rate.",
+    "Smart alerts: a notice when a limit would run out too early, when you use far more than usual, when your use speeds up, or when a reset is near. Off, Low, Medium or High in Settings."
+  ],
+  "es": [
+    "Historial de uso: lo que usaste por hora, día y semana, con la media, el pico, la tendencia y el periodo anterior. En el menú y en la pestaña Historial de Ajustes. Se guarda 12 meses, solo en tu Mac.",
+    "Estimaciones: debajo de Sesión y Semana, el menú dice cuánto se habrá usado en el reinicio, o cuándo se agota un límite, si mantienes el ritmo.",
+    "Alertas inteligentes: un aviso si un límite se agotaría demasiado pronto, si usas mucho más de lo habitual, si tu uso se acelera o si un reinicio está cerca. Desactivado, Baja, Media o Alta en Ajustes."
+  ],
+  "fr": [
+    "Historique d’utilisation : ce que vous avez utilisé par heure, jour et semaine, avec la moyenne, le pic, la tendance et la période précédente. Dans le menu et dans l’onglet Historique des réglages. Conservé 12 mois, uniquement sur votre Mac.",
+    "Estimations : sous Session et Semaine, le menu indique combien sera utilisé à la réinitialisation, ou quand une limite sera épuisée, si vous gardez votre rythme.",
+    "Alertes intelligentes : un avis si une limite serait épuisée trop tôt, si vous utilisez bien plus que d’habitude, si votre utilisation accélère ou si une réinitialisation est proche. Désactivé, Faible, Moyenne ou Élevée dans les réglages."
+  ],
+  "it": [
+    "Cronologia di utilizzo: quanto hai usato per ora, giorno e settimana, con la media, il picco, la tendenza e il periodo precedente. Nel menu e nella scheda Cronologia delle Impostazioni. Conservata per 12 mesi, solo sul tuo Mac.",
+    "Stime: sotto Sessione e Settimana, il menu dice quanto sarà usato all’azzeramento, o quando finisce un limite, se mantieni il ritmo.",
+    "Avvisi intelligenti: un avviso se un limite finirebbe troppo presto, se usi molto più del solito, se il tuo uso accelera o se un azzeramento è vicino. Disattivato, Bassa, Media o Alta nelle Impostazioni."
+  ],
+  "ja": [
+    "使用履歴: 時間、日、週ごとの使用量を、平均、ピーク、傾向、その前の期間との比較とともに表示します。メニューと、設定の「履歴」タブから開けます。12 か月間、この Mac だけに保存されます。",
+    "推定: メニューのセッションと週間の下に、このペースが続いた場合のリセット時の使用量、または使い切る時期を表示します。",
+    "スマート通知: 制限を早く使い切りそうなとき、普段よりかなり多く使っているとき、ペースが上がったとき、リセットが近いときに知らせます。設定でオフ、低、中、高を選べます。"
+  ],
+  "ko": [
+    "사용 기록: 시간, 일, 주별 사용량을 평균, 최고, 추세, 이전 기간과의 비교와 함께 보여 줍니다. 메뉴와 설정의 기록 탭에서 열 수 있습니다. 12개월 동안 이 Mac에만 보관됩니다.",
+    "추정: 메뉴의 세션과 주간 아래에 이 속도를 유지할 경우 재설정 시 사용량이나 한도가 소진되는 때를 알려 줍니다.",
+    "스마트 알림: 한도가 너무 일찍 소진될 것 같을 때, 평소보다 훨씬 많이 쓸 때, 사용이 빨라질 때, 재설정이 가까울 때 알려 줍니다. 설정에서 끔, 낮음, 보통, 높음을 고를 수 있습니다."
+  ],
+  "pl": [
+    "Historia użycia: ile zużyto w każdej godzinie, dniu i tygodniu, ze średnią, szczytem, trendem i poprzednim okresem. W menu i na karcie Historia w Ustawieniach. Przechowywana przez 12 miesięcy, tylko na tym Macu.",
+    "Szacunki: pod Sesją i Tygodniem menu mówi, ile będzie zużyte przy resecie albo kiedy limit się wyczerpie, jeśli utrzymasz tempo.",
+    "Inteligentne alerty: powiadomienie, gdy limit wyczerpałby się za wcześnie, gdy zużywasz dużo więcej niż zwykle, gdy użycie przyspiesza albo gdy reset jest blisko. Wyłączone, Niska, Średnia lub Wysoka w Ustawieniach."
+  ],
+  "pt": [
+    "Histórico de uso: o que você usou por hora, dia e semana, com a média, o pico, a tendência e o período anterior. No menu e na aba Histórico dos Ajustes. Guardado por 12 meses, só no seu Mac.",
+    "Estimativas: abaixo de Sessão e Semana, o menu diz quanto terá sido usado no reinício, ou quando um limite acaba, se você mantiver o ritmo.",
+    "Alertas inteligentes: um aviso quando um limite acabaria cedo demais, quando você usa muito mais que o habitual, quando seu uso acelera ou quando um reinício está próximo. Desligado, Baixa, Média ou Alta nos Ajustes."
+  ],
+  "ru": [
+    "История использования: расход по часам, дням и неделям со средним, пиком, тенденцией и сравнением с предыдущим периодом. В меню и на вкладке «История» в настройках. Хранится 12 месяцев, только на вашем Mac.",
+    "Прогнозы: под сессией и неделей меню говорит, сколько будет израсходовано к сбросу или когда лимит закончится, если темп не изменится.",
+    "Умные предупреждения: уведомление, когда лимит закончился бы слишком рано, расход намного выше обычного, расход ускоряется или сброс уже близко. В настройках: Выкл., Низкая, Средняя или Высокая."
+  ],
+  "uk": [
+    "Історія використання: витрати за годинами, днями й тижнями із середнім, піком, тенденцією та порівнянням із попереднім періодом. У меню та на вкладці «Історія» в налаштуваннях. Зберігається 12 місяців, лише на вашому Mac.",
+    "Прогнози: під сесією і тижнем меню каже, скільки буде використано на скидання або коли ліміт вичерпається, якщо темп не зміниться.",
+    "Розумні сповіщення: повідомлення, коли ліміт вичерпався б зарано, використання значно вище за звичне, використання прискорюється або скидання вже близько. У налаштуваннях: Вимк., Низька, Середня або Висока."
+  ],
+  "zh": [
+    "使用历史：按小时、天和周查看用量，并显示平均值、峰值、趋势以及与之前时段的对比。可从菜单打开，也可在设置的“历史”标签页中查看。保存 12 个月，仅保存在你的 Mac 上。",
+    "估算：在菜单的会话和本周下方，显示按当前速度到重置时会用掉多少，或限额何时用完。",
+    "智能提醒：当限额会过早用完、用量远高于平时、用量加快或即将重置时通知你。可在设置中选择关闭、低、中或高。"
+  ]
+}

@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/claudiostat-menu.png" width="572" alt="The ClaudioStat menu: each limit with its reset, pace and budget, the settings, and the Language list open">
+  <img src="docs/screenshots/claudiostat-menu.png" width="488" alt="The ClaudioStat menu: each limit with its reset, an estimate under Session and Week, pace, budget and Usage history">
 </p>
 <p align="center"><a href="#screenshots"><b>More screenshots</b></a></p>
 
@@ -42,6 +42,8 @@ Or install it with [Homebrew](https://brew.sh/):
 brew tap zolferfigueiredo/claudiostat https://github.com/zolferfigueiredo/claudiostat
 brew install --cask claudiostat
 ```
+
+The usage history, the estimates and the smart alerts are still in a beta of 0.14.0, on the [releases page](https://github.com/zolferfigueiredo/claudiostat/releases). The download above and Homebrew install 0.13.0, without them.
 
 You need:
 
@@ -68,10 +70,12 @@ S and W turn orange when they come within 5 points of how much of their window h
 
 - **Every reset, counted down.** Open the menu to see when each limit resets and how much of the week you can use per day.
 - **Ready for limit resets.** When Claude gives you a limit reset to use, a yellow ↻ appears right of the numbers and the menu says **Reset available**. Claude Code doesn't report resets to other apps yet (checked up to 2.1.355), so until it does, look at [claude.ai's usage page](https://claude.ai/settings/usage).
+- **Tells you where it's heading.** Under Session and Week, the menu says how much will be used at the reset, or when a limit runs out. Always as a range, and always marked as an estimate.
+- **Remembers 12 months.** **Usage history…** shows what you used by hour, day and week, with the average, the peak, the trend and the time before. It stays on your Mac.
 - **Zero tokens.** It sends Claude Code one `get_usage` request and no prompt, so a refresh takes nothing from your limits.
 - **Never sees your login.** Signing in runs Claude Code's own `claude auth login` in your browser. ClaudioStat never sees or stores a credential.
 - **Shows when tokens are going.** The icon pulses while Claude Code is writing a reply on this Mac.
-- **Tells you in time.** Notifications when a limit is reached, when it resets, and when the week hits 80% and 90%.
+- **Tells you in time.** Notifications when a limit is reached, when it resets, and when the week hits 80% and 90%. **Smart alerts** speak up when a limit is about to run out too early, when you use far more than usual, when your use speeds up, and when a full limit is almost back.
 - **Sleeps when Claude does.** While neither the Claude app nor Claude Code in a terminal is running, it stops asking, and the last numbers dim so you can tell they're old.
 - **Speaks 12 languages.** Deutsch, English, Español, Français, Italiano, Polski, Português, Русский, Українська, 中文, 日本語 and 한국어. It starts in your Mac's language, and **Language** in Settings changes it.
 - **Native and tiny.** A small Swift app with no Dock icon. It can launch at login and installs updates in one click.
@@ -91,6 +95,7 @@ Every refresh, ClaudioStat runs your installed Claude Code once, headless, and s
 
 - It looks for `claude` in `~/.local/bin`, `/opt/homebrew/bin` and `/usr/local/bin`, then for the copy the Claude desktop app keeps in `~/Library/Application Support/Claude/claude-code`.
 - Claude Code uses its own login. **Sign In** runs `claude auth login`, which finishes in your browser, and removing a profile runs `claude auth logout`. ClaudioStat never sees or stores a credential. It keeps only each profile's email, from `claude auth status`, to name it.
+- The usage history is kept in `~/Library/Application Support/com.zolfer.claudiostat/usage-history.json`: percentages by the hour, for 12 months, and nothing about what you asked. It never leaves your Mac.
 - Hooks, plugins and MCP servers are off for that run, and no session is saved.
 - To know when Claude Code is writing a reply, it watches the session files in `~/.claude/projects` and in each shown profile's folder, and reads the end of the one that changed. It keeps and sends nothing.
 - **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, a notification says so once; clicking it offers Update Now. Before you choose, the question lists what's new in each version since yours, in the app's language.
@@ -99,23 +104,25 @@ Every refresh, ClaudioStat runs your installed Claude Code once, headless, and s
 <details>
 <summary><b>Every setting</b></summary>
 
-- **Settings…** (⌘,) opens a window with three tabs:
+- **Settings…** (⌘,) opens a window with four tabs:
   - **General**, in three parts:
     - **App**: **Language** picks one of the 12. **Pause when Claude is closed** (off): while neither the Claude desktop app nor Claude Code in a terminal is running, nothing refreshes and the last numbers dim. It looks for a running `claude` every minute and when you open the menu. Hidden when neither is installed. **Refresh rate** 1, 3 (default), 5 or 10 minutes.
     - **Profiles**: one per Claude account, each in its own Claude Code folder and named by its email. Each row has a switch on the left: the ones switched on fill the bar, one after another, and the last one on stays on. Under its name, the Claude Code folder it is linked to. On the right, a pencil renames it, a folder links it to another folder and a trash can removes it. **Add profile…** sits on the Profiles title. With none, the menu bar says **Add a profile** and the menu offers **Add profile…**.
       - **Add profile…** signs in to another account through your browser and switches it on, into a new folder: `~/.claude-2`, `~/.claude-3` and so on. With no profile left, it signs `~/.claude` in instead.
-      - The folder links the profile to another Claude Code folder you use, like `~/.claude-work`. Its name and switch stay, and the folder keeps its login: it signs in only when the folder has none. Its readings start over, as that folder may hold another account.
+      - The folder links the profile to another Claude Code folder you use, like `~/.claude-work`. Its name and switch stay, and the folder keeps its login: it signs in only when the folder has none. Its readings and its history start over, as that folder may hold another account.
       - The pencil gives it a name of your own, shown instead of its email: the row says "Personal (you@example.com)". Left empty, the email comes back.
-      - The trash can removes it after asking, `~/.claude` included, and signs it out of Claude Code with `claude auth logout`. For `~/.claude` that is the login Claude Code uses in Terminal too. The folder stays.
+      - The trash can removes it after asking, `~/.claude` included, with its history, and signs it out of Claude Code with `claude auth logout`. For `~/.claude` that is the login Claude Code uses in Terminal too. The folder stays.
       - When the first profile switched on is signed out, the menu says **Sign in to Claude Code…**, which signs it in again.
       - When Claude turns the profile's usage checks away for a while, the last numbers stay, faded, and ClaudioStat waits 25 minutes before it asks again. The menu says **Claude paused usage checks. Sign in again…**, which signs the same profile in again for a new login that works right away.
-    - **Notifications**: a limit reached, its reset, and the week at 80% and 90%. All on.
+    - **Notifications**: a limit reached, its reset, and the week at 80% and 90%. All on. **Smart alerts**: Off, Low (default), Medium or High, which says how readily they speak up.
   - **Menu Bar**: **Display**: icon and text, icon only or text only, with the app icon or a plain star. A letter without a value yet is left out, and with none the bar shows just the icon. **Compact text** (on) puts the text on two lines. **Background** (off) puts a soft rounded background behind the icon and text.
     Under **Data**: whether the menu bar starts with the profile's name (off), **Resets in …** (off), whether it shows P and B (off), whether P and B count per day or per hour (**Pace and budget**), and **Daily working time**: the hours a day you use Claude, 24 down to 4 (8 by default), so P and B leave out the rest of the day.
     Under **Show activity**: **Icon** (on) and **Text** (off) pick what pulses while Claude Code writes a reply.
-  - **About**: the version, **Check for updates…** and the website.
-- **Show usage details** (on): every limit with its reset countdown, then pace and the budget. With several profiles shown, each in its own block or submenu.
+  - **History**: the same view as **Usage history…** in the menu.
+  - **About**: the version, **Check for updates…** and the website. Once you have run a beta, also **Check for beta releases**, on from then: it stays there in the final versions, and off stays off. Without it you are never offered a beta.
+- **Show usage details** (on): every limit with its reset countdown and, under Session and Week, an estimate once there is enough to go by. Then pace and the budget. With several profiles shown, each in its own block or submenu.
 - **Reset available**, with a yellow ↻: only while a profile has a limit reset to use, and with its name when several are shown. It uses nothing by itself.
+- **Usage history…** opens the estimates and what was used by hour, day or week. The arrows page back through 12 months. With several profiles, a menu at the top picks one.
 - **Refresh** (⌘R).
 - **Launch at login** (from the Applications folder) and **Keep in Dock**.
 - **Check for updates…**, and **Check automatically** daily, weekly (default) or never.
@@ -140,6 +147,32 @@ A warning triangle replaces the icon when Claude itself flags a limit: locked ou
 
 </details>
 
+<details>
+<summary><b>How the history, the estimates and the smart alerts are worked out</b></summary>
+
+**The history** adds up how much S and W rise between readings, hour by hour. By hour it shows the session limit, by day and week the weekly limit, and a week runs from reset to reset. While the Mac sleeps, or ClaudioStat is closed or paused, there are no readings: that time is shaded, and what was used meanwhile is counted when readings come back, in a faded bar. What was used before a reset in that time is never seen, so it isn't counted. Within a session or week, only what goes beyond its highest reading counts. The average counts every bar since the first reading. The trend sets the last 3 hours, 7 days or 4 weeks against as many before, without the one still running, and calls less than 10% steady.
+
+Another account in the same profile starts it over. ClaudioStat asks Claude Code for the account's email when it opens, after the setup, and when a limit resets at another time than expected, as after `/login` in a terminal. Without an answer it goes on as the same account and asks again at the next reading. The same email in two organizations looks like one account.
+
+If the file can't be read or written, ClaudioStat keeps working and the window says so. A damaged file is set aside, not deleted.
+
+**The estimates** say what happens if you keep your rate. Both are ranges, as Claude Code only gives whole percents.
+
+- **Session**: from the last 30 and the last 60 minutes. It needs 30 minutes of the session without a gap and a rise of 3%.
+- **Week**: from the last 24 hours and the last 7 days. It needs a full day of readings, and another one after a gap of more than a day.
+
+**Smart alerts** come at most once per limit window for each reason, one at a time, and not within 60 minutes of the last alert (45 on Medium, 30 on High), except the two that say a limit runs out: those don't wait. There are none while a limit is reached, on the first reading after ClaudioStat opens or after a gap, and none when one of the other notifications goes out for the same reading.
+
+| | Low | Medium | High |
+|---|---|---|---|
+| The session runs out this long before its reset | 60 minutes, from 70% used | 30 minutes, from 50% | 15 minutes, from 30% |
+| The week runs out this long before its reset | 24 hours, from 50% used | 12 hours, from 30% | 6 hours, from 20% |
+| The last 30 minutes against the 30 before | 3 times, and 15% more | 2 times, and 10% more | 1.5 times, and 8% more |
+| The last hour against your usual hour, after 20 hours of use | 3 times, and 30% | 2 times, and 20% | 1.5 times, and 15% |
+| The reset is near, 30 minutes or a day for the week | from 80% used | from 60% | from 40% |
+
+</details>
+
 ## Build from source
 
 ```sh
@@ -157,6 +190,8 @@ CI builds and tests every pull request on macOS, counting any compiler warning a
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
 `./scripts/release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of every version (betas only in a beta), which the app shows before it updates. `./scripts/release.sh --url` also makes the permanent url.zolfer.com download link.
+
+A version with a `-`, like `0.14.0-beta.1`, is a beta: pushed to the branch `beta`, it becomes a pre-release, and the cask stays on the last final version.
 
 Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. A throwaway virtual Mac on z's Mac runs `./scripts/release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./scripts/release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
 
