@@ -16,8 +16,11 @@ struct Account {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
-    let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-    let defaults = UserDefaults.standard
+    lazy var item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+    var defaults = UserDefaults.standard
+    /// The bundle id keeps tests, which have another one, away from the app's own file.
+    lazy var store = UsageStore(
+        file: .applicationSupportDirectory.appending(path: "\(Bundle.main.bundleIdentifier ?? "ClaudioStat")/usage-history.json"))
     // Launch argument `-watchBundleID com.apple.TextEdit` tests pause/resume without quitting Claude.
     lazy var claudeID = defaults.string(forKey: "watchBundleID") ?? "com.anthropic.claudefordesktop"
 
@@ -172,7 +175,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func historyKey(_ profile: String) -> String { profile.isEmpty ? "history" : "history-\(profile)" }
 
     func load(_ profile: String) {
-        accounts[profile] = Account(samples: (try? JSONDecoder().decode([Sample].self, from: defaults.data(forKey: historyKey(profile)) ?? Data())) ?? [])
+        let samples = (try? JSONDecoder().decode([Sample].self, from: defaults.data(forKey: historyKey(profile)) ?? Data())) ?? []
+        accounts[profile] = Account(samples: samples)
+        store.catchUp(profile, with: samples)
+    }
+
+    /// Everything read for a profile that is gone or belongs to another account now.
+    func forgetReadings(_ profile: String) {
+        defaults.removeObject(forKey: historyKey(profile))
+        accounts[profile]?.samples = []
+        store.clear(profile)
     }
 
     /// After a profile was switched on or off, added or removed.
@@ -235,7 +247,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tick()
     }
 
-    func apply(_ result: UsageResult, to profile: String) {
+    func apply(_ result: UsageResult, to profile: String, now: Date = .now) {
         var account = accounts[profile] ?? Account()
         let last = account.usage
         account.usage = nil
@@ -246,21 +258,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let fresh = keepSeverity(reply, from: account.samples.last?.usage)
             let old = account.samples.last?.usage
             if [fresh.session?.percent, fresh.week?.percent, fresh.fable?.percent] != [old?.session?.percent, old?.week?.percent, old?.fable?.percent] {
-                changedAt = .now
+                changedAt = now
             }
-            post(labeled(notices(from: account.samples.last?.usage, to: fresh, now: .now), profile), settings: defaults)
-            account.usage = fresh; account.updated = .now; account.failedAt = nil
-            account.samples.append(Sample(at: .now, usage: fresh))
+            post(labeled(notices(from: account.samples.last?.usage, to: fresh, now: now), profile), settings: defaults)
+            account.usage = fresh; account.updated = now; account.failedAt = nil
+            let sample = Sample(at: now, usage: fresh)
+            store.add(sample, after: account.samples.last, to: profile)
+            account.samples.append(sample)
             // speed() needs the newest reading from before its window, so keep one older than a day.
-            while account.samples.count > 1, account.samples[1].at <= Date.now.addingTimeInterval(-86400) { account.samples.removeFirst() }
+            while account.samples.count > 1, account.samples[1].at <= now.addingTimeInterval(-86400) { account.samples.removeFirst() }
             defaults.set(try? JSONEncoder().encode(account.samples), forKey: historyKey(profile))
         case .notFound: account.problem = "not_found"
         case .signedOut: account.problem = "signed_out"
         case .rateLimited:
             // Claude turns this login away for about 20 minutes: wait that out with the last numbers, faded.
             // Signing in again gets a new login, which it doesn't turn away.
-            account.usage = last; account.problem = "rate_limited"; account.blockedUntil = .now.addingTimeInterval(25 * 60)
-        case .failed: account.failedAt = .now
+            account.usage = last; account.problem = "rate_limited"; account.blockedUntil = now.addingTimeInterval(25 * 60)
+        case .failed: account.failedAt = now
         }
         if let problem = account.problem { log.notice("\(folderName(profile), privacy: .public): \(problem, privacy: .public)") }
         accounts[profile] = account

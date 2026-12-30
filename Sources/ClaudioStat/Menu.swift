@@ -235,7 +235,7 @@ extension AppDelegate {
         var names = defaults.dictionary(forKey: "names") ?? [:]
         names[path] = nil
         defaults.set(names, forKey: "names")
-        defaults.removeObject(forKey: historyKey(path))
+        forgetReadings(path)
         accounts[path] = nil
         load(folder)
         log.notice("linked \(folderName(path), privacy: .public) to \(folderName(folder), privacy: .public)")
@@ -254,7 +254,7 @@ extension AppDelegate {
             }
         }
         defaults.set(allProfiles.filter { $0 != path }, forKey: "profileList")
-        defaults.removeObject(forKey: historyKey(path))
+        forgetReadings(path)
         for key in ["names", "customNames"] {
             var names = defaults.dictionary(forKey: key) ?? [:]
             names[path] = nil

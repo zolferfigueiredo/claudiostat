@@ -42,10 +42,15 @@ extension AppDelegate {
     @discardableResult
     func refreshName(_ path: String) async -> String? {
         guard let email = await accountEmail(configDir: path.isEmpty ? nil : path) else { return nil }
+        signedIn(path, email)
+        return email
+    }
+
+    func signedIn(_ path: String, _ email: String) {
         var names = defaults.dictionary(forKey: "names") ?? [:]
+        if let before = names[path] as? String, before != email { forgetReadings(path) }
         names[path] = email
         defaults.set(names, forKey: "names")
-        return email
     }
 }
 
