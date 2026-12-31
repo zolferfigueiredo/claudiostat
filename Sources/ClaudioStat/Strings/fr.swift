@@ -227,6 +227,8 @@ extension Strings {
         "updating": "Actualisation…",
         "updating_to": "Mise à jour de ClaudioStat vers {version}",
         "usage": "Utilisation",
+        "usage_data": "Envoyer des données d’utilisation",
+        "usage_data_note": "Compte les copies utilisées, avec un identifiant aléatoire, la version de l’app, votre version de macOS et le type de puce. Jamais votre utilisation de Claude.",
         "use_again": "Vous pouvez de nouveau utiliser {name}.",
         "version": "Version {version}",
         "view": "Présentation",

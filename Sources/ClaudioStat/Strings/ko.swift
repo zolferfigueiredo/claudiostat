@@ -225,6 +225,8 @@ extension Strings {
         "updating": "새로 고치는 중…",
         "updating_to": "ClaudioStat을(를) {version}(으)로 업데이트 중",
         "usage": "사용량",
+        "usage_data": "사용 데이터 보내기",
+        "usage_data_note": "무작위 ID, 앱 버전, macOS 버전, 칩 종류로 사용 중인 앱의 수를 셉니다. Claude 사용량은 보내지 않습니다.",
         "use_again": "{name}을(를) 다시 사용할 수 있습니다.",
         "version": "버전 {version}",
         "view": "보기",
