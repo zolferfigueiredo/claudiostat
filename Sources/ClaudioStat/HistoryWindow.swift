@@ -20,9 +20,8 @@ func makeHistoryWindow() -> NSWindow {
 
 extension AppDelegate {
     @objc func showHistory() {
-        NSApp.activate()
         if historyWindow == nil { historyWindow = makeHistoryWindow() }
-        historyWindow?.makeKeyAndOrderFront(nil)
+        historyWindow?.openInFront()
     }
 }
 
