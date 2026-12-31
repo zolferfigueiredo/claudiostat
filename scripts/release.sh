@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 MODE=all
-case "${1:-}" in build | sign) MODE=$1; shift ;; esac
+case "${1:-}" in build | sign) MODE=$1 ;; esac
 
 export SIGN_ID="Developer ID Application: Zolfer Figueiredo (497V6MCDS8)"
 NAME=ClaudioStat
@@ -41,10 +41,6 @@ xcrun notarytool submit "$DMG" --keychain-profile beehan --wait
 xcrun stapler staple "$DMG"
 spctl --assess --type open --context context:primary-signature -vv "$DMG"
 echo "Release ready: $(pwd)/$DMG"
-[ "${1:-}" != --url ] || {
-  loc=$(curl -fsS -o /dev/null -w '%{redirect_url}' --data-urlencode "url=https://claudiostat.zolfer.com/$NAME-$VERSION.dmg" https://url.zolfer.com/dmg)
-  echo "Download link: https://url.zolfer.com/${loc##*c=}"
-}
 # The apps learn the newest version from releases/latest/download/latest.json, the same file the website reads, and show
 # the notes of each version after theirs: every version in release-notes/, newest first, as sort -V orders a beta's "-"
 # written "~". A release leaves the betas' notes out, a beta keeps them. Older apps read only "version".

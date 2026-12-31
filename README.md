@@ -189,7 +189,7 @@ CI builds and tests every pull request that changes more than texts and helper s
 
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
-`./scripts/release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of every version (betas only in a beta), which the app shows before it updates. `./scripts/release.sh --url` also makes the permanent url.zolfer.com download link.
+`./scripts/release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of every version (betas only in a beta), which the app shows before it updates.
 
 A version with a `-`, like `0.14.0-beta.1`, is a beta: pushed to the branch `beta`, it becomes a pre-release, and the cask stays on the last final version.
 
