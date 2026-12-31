@@ -135,6 +135,10 @@ struct GeneralSettings: View {
                     Picker(tr("every"), selection: setting("interval") as Binding<Int>) {
                         ForEach([60, 180, 300, 600], id: \.self) { Text(plural("minutes", $0 / 60)).tag($0) }
                     }
+                    Toggle(isOn: Binding(get: { sendsUsageData() }, set: { setUsageData($0) })) {
+                        Text(tr("usage_data"))
+                        Text(tr("usage_data_note"))
+                    }
                 }
                 // Each profile is a Claude Code folder with its own login. The ones switched on fill the bar, one after another.
                 Section {

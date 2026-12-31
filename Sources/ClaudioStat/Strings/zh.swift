@@ -225,6 +225,8 @@ extension Strings {
         "updating": "正在刷新…",
         "updating_to": "正在将 ClaudioStat 更新到 {version}",
         "usage": "用量",
+        "usage_data": "发送使用数据",
+        "usage_data_note": "通过随机 ID、应用版本、macOS 版本和芯片类型统计正在使用的副本数。绝不发送你的 Claude 用量。",
         "use_again": "可以再次使用 {name} 了。",
         "version": "版本 {version}",
         "view": "视图",

@@ -231,6 +231,8 @@ extension Strings {
         "updating": "Обновление…",
         "updating_to": "Обновление ClaudioStat до {version}",
         "usage": "Расход",
+        "usage_data": "Отправлять данные об использовании",
+        "usage_data_note": "Считает используемые копии по случайному ID, версии приложения, версии macOS и типу чипа. Данные об использовании Claude не отправляются.",
         "use_again": "{name} снова можно использовать.",
         "version": "Версия {version}",
         "view": "Внешний вид",

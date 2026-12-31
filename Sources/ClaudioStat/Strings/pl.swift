@@ -231,6 +231,8 @@ extension Strings {
         "updating": "Odświeżanie…",
         "updating_to": "Uaktualnianie ClaudioStat do {version}",
         "usage": "Zużycie",
+        "usage_data": "Wysyłaj dane o użyciu",
+        "usage_data_note": "Liczy używane kopie na podstawie losowego identyfikatora, wersji aplikacji, wersji macOS i typu układu. Nigdy Twojego użycia Claude.",
         "use_again": "Możesz znowu korzystać z {name}.",
         "version": "Wersja {version}",
         "view": "Widok",

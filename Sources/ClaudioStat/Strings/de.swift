@@ -227,6 +227,8 @@ extension Strings {
         "updating": "Aktualisiere…",
         "updating_to": "ClaudioStat wird auf {version} aktualisiert",
         "usage": "Verbrauch",
+        "usage_data": "Nutzungsdaten senden",
+        "usage_data_note": "Zählt die genutzten Kopien, mit einer zufälligen ID, der App-Version, deiner macOS-Version und dem Chiptyp. Nie deine Claude-Nutzung.",
         "use_again": "Du kannst {name} wieder verwenden.",
         "version": "Version {version}",
         "view": "Ansicht",
