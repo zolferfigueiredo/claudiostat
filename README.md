@@ -185,7 +185,7 @@ To try a change, run `./run.sh`. It builds a debug copy in `.cache/run`, quits a
 
 `./run.sh -testNotifications YES` also shows every notification, to check how they read: the update notice, offering the next version, then Week at 80% and 90% and each limit reached, 8 seconds apart. The installed app does the same with `open -a ClaudioStat --args -testNotifications YES` once quit.
 
-CI builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without raising its version in `Info.plist`, and fails one whose version has no release notes.
+CI builds and tests every pull request that changes more than texts and helper scripts on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without raising its version in `Info.plist`, and fails one whose version has no release notes.
 
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
@@ -193,7 +193,7 @@ Each version's notes are `release-notes/<version>.json`: its `version`, its `dat
 
 A version with a `-`, like `0.14.0-beta.1`, is a beta: pushed to the branch `beta`, it becomes a pre-release, and the cask stays on the last final version.
 
-Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. `dev` works the same way for betas, which become pre-releases: both change only through a pull request. A throwaway virtual Mac on z's Mac runs `./scripts/release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./scripts/release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
+Raising the version is the release: a push to `main` that changes `Info.plist` is released by `.github/workflows/release.yml`, and no other merge starts it. `dev` works the same way for betas, which become pre-releases: both change only through a pull request. A throwaway virtual Mac on z's Mac runs `./scripts/release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./scripts/release.sh sign`, so the key never leaves its keychain. No pull request starts it. The runner, set up once on that Mac:
 
 1. On GitHub, open Settings > Actions > Runners > New self-hosted runner (macOS, ARM64), and download it into `~/www/actions-runner/claudiostat` as that page shows.
 2. From a terminal where `gh` and Homebrew are on the PATH (the runner keeps that PATH), run `./config.sh --url https://github.com/zolferfigueiredo/claudiostat --token <the token on that page> --labels release --name claudiostat-mac --unattended`, then `./svc.sh install`. Then run `plutil -remove SessionCreate ~/Library/LaunchAgents/actions.runner.zolferfigueiredo-claudiostat.claudiostat-mac.plist` and `./svc.sh stop && ./svc.sh start`: with its own session, the runner can't use the login keychain, and `codesign` fails with errSecInternalComponent. The runner then starts at login, and `~/www/actions-runner/run.sh` starts every runner in that folder.
