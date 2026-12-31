@@ -53,10 +53,9 @@ extension AppDelegate {
     @objc func showAbout() { showTab("about_tab") }
 
     func showTab(_ tab: String) {
-        NSApp.activate()
         if settingsWindow == nil { settingsWindow = makeSettingsWindow() }
         settingsWindow.map { select(tab, in: $0) }
-        settingsWindow?.makeKeyAndOrderFront(nil)
+        settingsWindow?.openInFront()
     }
 
     func select(_ tab: String, in window: NSWindow) {
@@ -262,5 +261,15 @@ struct MenuBarSettings: View {
             }
             .formStyle(.grouped)
         }
+    }
+}
+
+extension NSWindow {
+    /// macOS can refuse to activate a menu bar app while another app is in use, and then leaves its window behind that
+    /// app's. Ordered front regardless, it is seen anyway.
+    func openInFront() {
+        NSApp.activate()
+        makeKeyAndOrderFront(nil)
+        orderFrontRegardless()
     }
 }

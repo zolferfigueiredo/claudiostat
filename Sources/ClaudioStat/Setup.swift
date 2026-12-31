@@ -7,10 +7,9 @@ var setupWindow: NSWindow?
 extension AppDelegate {
     /// Gets one profile's folder answering: Claude Code installed, signed in to a plan. It joins the list once it does.
     func showSetup(_ path: String) {
-        NSApp.activate()
         // Opening it again mid sign-in must not cancel that sign-in.
         if let window = setupWindow, window.isVisible, (window.delegate as? Setup)?.path == path {
-            return window.makeKeyAndOrderFront(nil)
+            return window.openInFront()
         }
         setupWindow?.close()
         let setup = Setup(path: path, app: self)
@@ -24,7 +23,7 @@ extension AppDelegate {
         // The hosting controller only sizes the window once shown, too late for center().
         window.setContentSize(window.contentView!.fittingSize)
         window.center()
-        window.makeKeyAndOrderFront(nil)
+        window.openInFront()
         setupWindow = window
     }
 
