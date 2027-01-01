@@ -98,7 +98,7 @@ Every refresh, ClaudioStat runs your installed Claude Code once, headless, and s
 - The usage history is kept in `~/Library/Application Support/com.zolfer.claudiostat/usage-history.json`: percentages by the hour, for 12 months, and nothing about what you asked. It never leaves your Mac.
 - Hooks, plugins and MCP servers are off for that run, and no session is saved.
 - To know when Claude Code is writing a reply, it watches the session files in `~/.claude/projects` and in each shown profile's folder, and reads the end of the one that changed. It keeps and sends nothing.
-- **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, a notification says so once; clicking it offers Update Now. Before you choose, the question lists what's new in each version since yours, in the app's language.
+- **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, its question opens by itself, once per version. Before you choose, it lists what's new in each version since yours, in the app's language.
 - It counts the copies in use: a random ID made for this copy, that it was installed, updated or used that week, ClaudioStat's version, the macOS version and the chip type go to `stats.zolfer.com`: when it's first opened, when it's updated and otherwise once a week. No name, account or profile is sent, nor anything about how you use Claude, your IP address isn't stored with it, and the data is deleted after 2 years. **Send usage data** in General turns it off, which also deletes the ID.
 - Only one copy runs at a time: opening another one, say from the DMG, quits the copy already running.
 
@@ -126,7 +126,7 @@ Every refresh, ClaudioStat runs your installed Claude Code once, headless, and s
 - **Usage history…** opens the estimates and what was used by hour, day or week. The arrows page back through 12 months. With several profiles, a menu at the top picks one.
 - **Refresh** (⌘R).
 - **Launch at login** (from the Applications folder) and **Keep in Dock**.
-- **Check for updates…**, and **Check automatically** daily, weekly (default) or never.
+- **Check for updates…**, and **Check automatically** daily, weekly or never: daily by default in a beta, weekly in a final version. A beta also has hourly, which stays once you pick it.
 
 </details>
 
@@ -184,7 +184,7 @@ It runs the tests, builds a universal app and writes `dist/ClaudioStat-<version>
 
 To try a change, run `./run.sh`. It builds a debug copy in `.cache/run`, quits any running ClaudioStat and opens the new one.
 
-`./run.sh -testNotifications YES` also shows every notification, to check how they read: the update notice, offering the next version, then Week at 80% and 90% and each limit reached, 8 seconds apart. The installed app does the same with `open -a ClaudioStat --args -testNotifications YES` once quit.
+`./run.sh -testNotifications YES` also shows every notification, to check how they read: Week at 80% and 90% and each limit reached, 8 seconds apart. The installed app does the same with `open -a ClaudioStat --args -testNotifications YES` once quit.
 
 CI builds and tests every pull request that changes more than texts and helper scripts on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without raising its version in `Info.plist`, and fails one whose version has no release notes.
 
