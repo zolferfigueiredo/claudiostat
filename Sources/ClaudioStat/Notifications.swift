@@ -20,11 +20,10 @@ func post(_ notices: [Notice], settings: UserDefaults) {
     }
 }
 
-/// Launch argument `-testNotifications YES`: the update notice at once, then each warning 8 seconds apart,
+/// Launch argument `-testNotifications YES`: each warning 8 seconds apart,
 /// to check how they read. The warnings come from notices(from:to:now:) on made-up readings, so they say
 /// exactly what real ones would. The Notifications toggles still apply.
 func testNotifications() {
-    Task { _ = await showUpdateNotification(nextPatch(appVersion)) }
     let now = Date.now, reset = now.addingTimeInterval(3 * 86400 + 4 * 3600)
     let open = Limit(percent: 99, resetsAt: reset), reached = Limit(percent: 100, resetsAt: reset, locked: true)
     func week(_ percent: Int) -> Usage { Usage(week: Limit(percent: percent, resetsAt: reset)) }

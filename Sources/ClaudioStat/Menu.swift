@@ -176,7 +176,8 @@ extension AppDelegate {
             check.image = NSImage(systemSymbolName: "arrow.down.circle", accessibilityDescription: nil)
         }
         // A blank image lines the title up with the icon rows.
-        submenu(tr("auto"), "updateEvery", [(86400, tr("daily")), (604800, tr("weekly")), (0, tr("never"))]).image = NSImage(size: NSSize(width: 16, height: 16))
+        let hourly = offersHourly(appVersion, defaults) ? [(3600, tr("hourly"))] : []
+        submenu(tr("auto"), "updateEvery", hourly + [(86400, tr("daily")), (604800, tr("weekly")), (0, tr("never"))]).image = NSImage(size: NSSize(width: 16, height: 16))
         menu.addItem(.separator())
         let quit = NSMenuItem(title: tr("quit"), action: #selector(NSApplication.terminate), keyEquivalent: "q")
         quit.image = NSImage(systemSymbolName: "xmark.square", accessibilityDescription: nil)
@@ -192,6 +193,7 @@ extension AppDelegate {
             defaults.set(value, forKey: key)
             log.notice("\(key, privacy: .public) = \(String(describing: value), privacy: .public)")
         }
+        if let every = picks["updateEvery"] as? Int { setUpdateEvery(every, in: defaults) }
         if picks["interval"] != nil || picks["onlyWhileClaude"] != nil { reschedule() }
         if shown != before { profilesChanged() }
         render()

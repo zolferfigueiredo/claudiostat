@@ -74,7 +74,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Every setting with its default. The bar screenshots test checks each one is in them or marked as not on the bar.
     static let settings: [String: Any] = [
         "interval": 180, "showPace": false, "showBudget": false, "showResets": false, "onlyWhileClaude": false,
-        "menuBar": "both", "icon": "app", "speedColors": "day", "workHours": 8, "updateEvery": 604800,
+        "menuBar": "both", "icon": "app", "speedColors": "day", "workHours": 8, "updateEvery": isBeta(appVersion) ? 86400 : 604800,
         "notifyReached": true, "notifyReset": true, "notifyWeek": true, "smartAlerts": "low",
         "loadingIcon": true, "loadingText": false, "showDetails": true, "showProfile": false,
         "detailsLayout": "blocks", "compactText": true, "background": false,
@@ -139,8 +139,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         minute.tolerance = 10
         RunLoop.main.add(minute, forMode: .common)
 
-        let updates = Timer(timeInterval: 3600, target: self, selector: #selector(autoCheck), userInfo: nil, repeats: true)
-        updates.tolerance = 600
+        let updates = Timer(timeInterval: 600, target: self, selector: #selector(autoCheck), userInfo: nil, repeats: true)
+        updates.tolerance = 60
         RunLoop.main.add(updates, forMode: .common)
         rememberBeta(appVersion, defaults)
         autoCheck()
