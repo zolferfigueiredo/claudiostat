@@ -74,7 +74,7 @@ S and W turn orange when they come within 5 points of how much of their window h
 - **Remembers 12 months.** **Usage history…** shows what you used by hour, day and week, with the average, the peak, the trend and the time before. It stays on your Mac.
 - **Zero tokens.** It sends Claude Code one `get_usage` request and no prompt, so a refresh takes nothing from your limits.
 - **Never sees your login.** Signing in runs Claude Code's own `claude auth login` in your browser. ClaudioStat never sees or stores a credential.
-- **Shows when tokens are going.** The icon pulses while Claude Code is writing a reply on this Mac.
+- **Shows when tokens are going.** The icon blinks while Claude Code is writing a reply on this Mac.
 - **Tells you in time.** Notifications when a limit is reached, when it resets, and when the week hits 80% and 90%. **Smart alerts** speak up when a limit is about to run out too early, when you use far more than usual, when your use speeds up, and when a full limit is almost back.
 - **Sleeps when Claude does.** While neither the Claude app nor Claude Code in a terminal is running, it stops asking, and the last numbers dim so you can tell they're old.
 - **Speaks 12 languages.** Deutsch, English, Español, Français, Italiano, Polski, Português, Русский, Українська, 中文, 日本語 and 한국어. It starts in your Mac's language, and **Language** in Settings changes it.
@@ -118,7 +118,7 @@ Every refresh, ClaudioStat runs your installed Claude Code once, headless, and s
     - **Notifications**: a limit reached, its reset, and the week at 80% and 90%. All on. **Smart alerts**: Off, Low (default), Medium or High, which says how readily they speak up.
   - **Menu Bar**: **Display**: icon and text, icon only or text only, with the app icon or a plain star. A letter without a value yet is left out, and with none the bar shows just the icon. **Compact text** (on) puts the text on two lines. **Background** (off) puts a soft rounded background behind the icon and text.
     Under **Data**: whether the menu bar starts with the profile's name (off), **Resets in …** (off), whether it shows P and B (off), whether P and B count per day or per hour (**Pace and budget**), and **Daily working time**: the hours a day you use Claude, 24 down to 4 (8 by default), so P and B leave out the rest of the day.
-    Under **Show activity**: **Icon** (on) and **Text** (off) pick what pulses while Claude Code writes a reply.
+    Under **Show activity**: **Icon** (on) and **Text** (off) pick what blinks while Claude Code writes a reply.
   - **History**: the same view as **Usage history…** in the menu.
   - **About**: the version, **Check for updates…** and the website. Once you have run a beta, also **Check for beta releases**, on from then: it stays there in the final versions, and off stays off. Without it you are never offered a beta.
 - **Show usage details** (on): every limit with its reset countdown and, under Session and Week, an estimate once there is enough to go by. Then pace and the budget. With several profiles shown, each in its own block or submenu.

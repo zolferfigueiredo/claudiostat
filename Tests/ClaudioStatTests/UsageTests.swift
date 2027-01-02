@@ -292,13 +292,6 @@ private func sample(_ time: String, s: Int, sReset: Date = reset, w: Int = 60) -
     #expect(paces(usage, samples: Array(samples.suffix(2)), colors: "day", now: now).week.speed == 48)  // 1 point in half an hour
 }
 
-@Test func fadeRedrawsSeldomInSmallSteps() {
-    #expect(fadeStep >= 0.25)
-    let steps = stride(from: 0, through: fadeLength, by: fadeStep).map { fade(at: Date(timeIntervalSinceReferenceDate: $0)) }
-    #expect(abs(steps.max()! - 1) < 0.001 && abs(steps.min()! - 0.4) < 0.001)
-    #expect(zip(steps, steps.dropFirst()).allSatisfy { abs($0 - $1) < 0.16 })
-}
-
 // Trimmed from real Claude Code transcripts: one line per entry, newest last.
 @Test func thinkingFromTheTranscriptTail() {
     let prompt = #"{"type":"user","message":{"role":"user","content":"Fix the menu"}}"#
