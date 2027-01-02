@@ -1,0 +1,16 @@
+{
+  "version": "0.14.0-beta.6",
+  "date": "2027-01-02",
+  "de": ["„Aktivität zeigen“ blinkt jetzt: Während Claude eine Antwort schreibt, wechseln Symbol oder Zahlen jede Sekunde zwischen hell und dunkel, statt langsam zu verblassen. Das braucht auch weniger Prozessorleistung."],
+  "en": ["Show activity now blinks: while Claude is writing a reply, the icon or the numbers switch between bright and dark every second instead of fading. It uses less CPU too."],
+  "es": ["Mostrar actividad ahora parpadea: mientras Claude escribe una respuesta, el icono o los números alternan entre claro y oscuro cada segundo en lugar de desvanecerse. También usa menos CPU."],
+  "fr": ["Afficher l’activité clignote désormais : pendant que Claude écrit une réponse, l’icône ou les chiffres passent du clair au sombre chaque seconde au lieu de s’estomper. Cela utilise aussi moins de processeur."],
+  "it": ["Mostra attività ora lampeggia: mentre Claude scrive una risposta, l’icona o i numeri passano da chiaro a scuro ogni secondo invece di sfumare. Usa anche meno CPU."],
+  "ja": ["「アクティビティを表示」が点滅に変わりました。Claude の返信中、アイコンや数字はゆっくり薄くなる代わりに、1 秒ごとに明るい表示と暗い表示が切り替わります。CPU の使用量も減りました。"],
+  "ko": ["'활동 표시'가 이제 깜박입니다. Claude가 답변을 작성하는 동안 아이콘이나 숫자가 서서히 흐려지는 대신 1초마다 밝게와 어둡게 바뀝니다. CPU도 더 적게 씁니다."],
+  "pl": ["Pokaż aktywność teraz miga: gdy Claude pisze odpowiedź, ikona lub liczby co sekundę przełączają się między jasnym a ciemnym, zamiast stopniowo blaknąć. Zużywa też mniej mocy procesora."],
+  "pt": ["Mostrar atividade agora pisca: enquanto o Claude escreve uma resposta, o ícone ou os números alternam entre claro e escuro a cada segundo, em vez de esmaecer. Também usa menos CPU."],
+  "ru": ["«Показывать активность» теперь мигает: пока Claude пишет ответ, значок или цифры каждую секунду становятся то яркими, то тёмными, а не плавно гаснут. Процессор при этом нагружается меньше."],
+  "uk": ["«Показувати активність» тепер блимає: поки Claude пише відповідь, іконка або цифри щосекунди стають то яскравими, то темними, а не плавно згасають. Процесор при цьому навантажується менше."],
+  "zh": ["“显示活动”现在改为闪烁：Claude 正在写回复时，图标或数字每秒在亮和暗之间切换，不再渐隐渐显。占用的 CPU 也更少。"]
+}
