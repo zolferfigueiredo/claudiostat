@@ -505,6 +505,17 @@ nonisolated func redrawn(_ image: NSImage?, alpha: CGFloat = 1, lift: CGFloat = 
     return copy
 }
 
+/// Seconds between two redraws of the fade. Each one makes macOS draw the item again for every display's menu bar: 20 a
+/// second took 38% of a core with three displays.
+nonisolated let fadeStep: TimeInterval = 0.25
+/// Seconds from full opacity back to full.
+nonisolated let fadeLength: TimeInterval = 3
+
+/// The fade's opacity at `now`, between 100% and 40%.
+nonisolated func fade(at now: Date) -> CGFloat {
+    0.7 + 0.3 * cos(now.timeIntervalSinceReferenceDate * 2 * .pi / fadeLength)
+}
+
 /// The text at `alpha` opacity, colored parts keeping their color.
 nonisolated func faded(_ text: NSAttributedString, _ alpha: CGFloat) -> NSAttributedString {
     let copy = NSMutableAttributedString(attributedString: text), all = NSRange(location: 0, length: copy.length)

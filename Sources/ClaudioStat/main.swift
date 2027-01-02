@@ -397,12 +397,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 : defaults.string(forKey: "icon") == "app" ? appIcon : star(tint)
         let sign = counted.contains { accounts[$0]?.usage?.hasReset == true } ? joined([resetSign()]) : NSAttributedString()
         let title = shown.isEmpty ? joined([NSAttributedString(string: tr("add_a_profile"))]) : mode == "icon" ? sign : bar
-        // While Claude Code writes a reply: 100% to 40% opacity and back every 1.5 seconds.
+        // While Claude Code writes a reply the icon or numbers fade out and back.
         // A session quiet for 10 minutes has stopped, however its transcript ends.
         let thinking = midReply.values.contains { now.timeIntervalSince($0) < 600 }
         let fadeIcon = thinking && mode != "numbers" && defaults.bool(forKey: "loadingIcon")
         let fadeText = thinking && mode != "icon" && defaults.bool(forKey: "loadingText")
-        let alpha = 0.7 + 0.3 * cos(now.timeIntervalSinceReferenceDate * 2 * .pi / 1.5)
+        let alpha = fade(at: now)
         let icon = fadeIcon ? redrawn(image, alpha: alpha) : image
         let background = defaults.bool(forKey: "background"),
             spoken =
@@ -438,7 +438,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         button.appearsDisabled = paused
         if (fadeIcon || fadeText) != (pulse != nil) {
             pulse?.invalidate()
-            pulse = fadeIcon || fadeText ? Timer(timeInterval: 0.05, target: self, selector: #selector(render as () -> Void), userInfo: nil, repeats: true) : nil
+            pulse = fadeIcon || fadeText ? Timer(timeInterval: fadeStep, target: self, selector: #selector(render as () -> Void), userInfo: nil, repeats: true) : nil
             if let pulse { RunLoop.main.add(pulse, forMode: .common) }
         }
         let line =

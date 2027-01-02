@@ -1,0 +1,16 @@
+{
+  "version": "0.14.0-beta.5",
+  "date": "2027-01-02",
+  "de": ["„Aktivität zeigen“ braucht nur noch etwa ein Drittel der bisherigen Prozessorleistung, während Claude eine Antwort schreibt. Symbol oder Zahlen pulsieren dafür langsamer."],
+  "en": ["Show activity now uses about a third of the CPU it did while Claude is writing a reply. The icon or the numbers pulse more slowly for it."],
+  "es": ["Mostrar actividad ahora usa cerca de un tercio de la CPU que usaba mientras Claude escribe una respuesta. A cambio, el icono o los números pulsan más despacio."],
+  "fr": ["Afficher l’activité n’utilise plus qu’environ un tiers du processeur qu’il utilisait pendant que Claude écrit une réponse. En échange, l’icône ou les chiffres pulsent plus lentement."],
+  "it": ["Mostra attività ora usa circa un terzo della CPU che usava mentre Claude scrive una risposta. In cambio, l’icona o i numeri pulsano più lentamente."],
+  "ja": ["「アクティビティを表示」が Claude の返信中に使う CPU が、これまでの約 3 分の 1 になりました。その分、アイコンや数字の点滅はゆっくりになります。"],
+  "ko": ["Claude가 답변을 작성하는 동안 '활동 표시'가 쓰는 CPU가 이전의 약 3분의 1로 줄었습니다. 대신 아이콘이나 숫자가 더 천천히 깜박입니다."],
+  "pl": ["Pokaż aktywność zużywa teraz około jednej trzeciej dotychczasowej mocy procesora, gdy Claude pisze odpowiedź. W zamian ikona lub liczby pulsują wolniej."],
+  "pt": ["Mostrar atividade agora usa cerca de um terço da CPU que usava enquanto o Claude escreve uma resposta. Em troca, o ícone ou os números pulsam mais devagar."],
+  "ru": ["«Показывать активность» теперь нагружает процессор примерно втрое меньше, пока Claude пишет ответ. Зато значок или цифры пульсируют медленнее."],
+  "uk": ["«Показувати активність» тепер навантажує процесор приблизно втричі менше, поки Claude пише відповідь. Натомість іконка або цифри пульсують повільніше."],
+  "zh": ["Claude 正在写回复时，“显示活动”占用的 CPU 现在约为原来的三分之一。相应地，图标或数字闪动得更慢。"]
+}

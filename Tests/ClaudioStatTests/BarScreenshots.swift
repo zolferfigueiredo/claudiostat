@@ -25,8 +25,8 @@ private let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"]
 /// A Monday noon, nudged to where the loading fade is faintest, so every run draws the same pictures.
 private let now: Date = {
     let noon = ISO8601DateFormatter().date(from: "2026-10-26T12:00:00Z")!
-    let phase = noon.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.5)
-    return noon.addingTimeInterval((0.75 - phase + 1.5).truncatingRemainder(dividingBy: 1.5))
+    let phase = noon.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: fadeLength)
+    return noon.addingTimeInterval((fadeLength * 1.5 - phase).truncatingRemainder(dividingBy: fadeLength))
 }()
 private let work = "/tmp/claudiostat-screenshots/.claude-work"
 
