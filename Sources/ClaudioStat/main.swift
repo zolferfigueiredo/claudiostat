@@ -46,7 +46,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var codeRunning = false  // Claude Code, in a terminal or in the Claude app
     var busy = false
     var timer: Timer?
-    var pulse: Timer?  // redraws the icon or numbers while they fade
+    var blink: Timer?  // turns the icon or numbers dark and bright again while Claude Code writes a reply
+    var dark = false
     var midReply: [String: Date] = [:]  // Claude Code transcripts mid-reply, by when they were last written
     var sessions: FSEventStreamRef?  // watches the shown profiles' transcripts and ~/.claude's
     var lastBar = ""
@@ -340,6 +341,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc func render() { render(at: .now) }
 
+    @objc func blinked() {
+        dark.toggle()
+        render()
+    }
+
     /// The bar at `now`: the bar screenshots pass a fixed time.
     func render(at now: Date) {
         let shown = shown
@@ -397,27 +403,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 : defaults.string(forKey: "icon") == "app" ? appIcon : star(tint)
         let sign = counted.contains { accounts[$0]?.usage?.hasReset == true } ? joined([resetSign()]) : NSAttributedString()
         let title = shown.isEmpty ? joined([NSAttributedString(string: tr("add_a_profile"))]) : mode == "icon" ? sign : bar
-        // While Claude Code writes a reply the icon or numbers fade out and back.
+        // While Claude Code writes a reply the icon or numbers go dark and bright.
         // A session quiet for 10 minutes has stopped, however its transcript ends.
         let thinking = midReply.values.contains { now.timeIntervalSince($0) < 600 }
-        let fadeIcon = thinking && mode != "numbers" && defaults.bool(forKey: "loadingIcon")
-        let fadeText = thinking && mode != "icon" && defaults.bool(forKey: "loadingText")
-        let alpha = fade(at: now)
-        let icon = fadeIcon ? redrawn(image, alpha: alpha) : image
+        let blinkIcon = thinking && mode != "numbers" && defaults.bool(forKey: "loadingIcon")
+        let blinkText = thinking && mode != "icon" && defaults.bool(forKey: "loadingText")
+        let alpha = dark ? 0.4 : 1
+        let icon = blinkIcon && dark ? redrawn(image, alpha: alpha) : image
         let background = defaults.bool(forKey: "background"),
             spoken =
                 (alert.map { "\($0) · " } ?? "")
                 + bar.string.replacingOccurrences(of: resetSign().string, with: tr("reset_available"))
         if !compact.isEmpty, mode != "icon" {
             // A title has one line, so the two go beside the icon in its image, which appearsDisabled dims whole.
-            let lines = twoLines(compact), both = beside(icon, fadeText ? redrawn(lines, alpha: alpha) ?? lines : lines)
+            let lines = twoLines(compact), both = beside(icon, blinkText && dark ? redrawn(lines, alpha: alpha) ?? lines : lines)
             both.accessibilityDescription = spoken
             button.image = background ? backed(both) : both
             button.attributedTitle = NSAttributedString()
             button.imagePosition = .imageOnly
         } else {
             // appearsDisabled leaves colored text alone, so paused text is faded to half here.
-            let textAlpha = (fadeText ? alpha : 1) * (paused ? 0.5 : 1)
+            let textAlpha = (blinkText ? alpha : 1) * (paused ? 0.5 : 1)
             let text = textAlpha < 1 ? faded(title, textAlpha) : title
             if background {
                 // The background goes behind the icon and the text together, so the text goes in the image too.
@@ -436,10 +442,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // the image's own description.
         button.setAccessibilityLabel(!spoken.isEmpty ? spoken : title.length > 0 ? title.string : "ClaudioStat")
         button.appearsDisabled = paused
-        if (fadeIcon || fadeText) != (pulse != nil) {
-            pulse?.invalidate()
-            pulse = fadeIcon || fadeText ? Timer(timeInterval: fadeStep, target: self, selector: #selector(render as () -> Void), userInfo: nil, repeats: true) : nil
-            if let pulse { RunLoop.main.add(pulse, forMode: .common) }
+        if (blinkIcon || blinkText) != (blink != nil) {
+            blink?.invalidate()
+            // Each redraw makes macOS draw the item again for every display's menu bar: 20 a second took 38% of a core with
+            // three displays.
+            blink = blinkIcon || blinkText ? Timer(timeInterval: 1, target: self, selector: #selector(blinked), userInfo: nil, repeats: true) : nil
+            if let blink { RunLoop.main.add(blink, forMode: .common) }
         }
         let line =
             (alert.map { "⚠ \($0) · " } ?? "") + bar.string + " · pace S \(pace.session) W \(pace.week)"

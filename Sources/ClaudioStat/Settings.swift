@@ -257,7 +257,7 @@ struct MenuBarSettings: View {
                         ForEach([24, 16, 12, 8, 6, 4], id: \.self) { Text(plural("hours", $0)).tag($0) }
                     }
                 }
-                // They pulse while tokens are being spent.
+                // They blink while tokens are being spent.
                 Section(tr("loading")) {
                     Toggle(tr("loading_icon"), isOn: setting("loadingIcon")).disabled(mode == "numbers")
                     Toggle(tr("loading_text"), isOn: setting("loadingText")).disabled(mode == "icon")

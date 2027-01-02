@@ -22,12 +22,8 @@ private let offTheBar: Set<String> = [
 /// Where screenshots.sh wants the pictures. Without it the test is skipped: it puts an item in the menu bar while it runs.
 private let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"]
 
-/// A Monday noon, nudged to where the loading fade is faintest, so every run draws the same pictures.
-private let now: Date = {
-    let noon = ISO8601DateFormatter().date(from: "2026-10-26T12:00:00Z")!
-    let phase = noon.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: fadeLength)
-    return noon.addingTimeInterval((fadeLength * 1.5 - phase).truncatingRemainder(dividingBy: fadeLength))
-}()
+/// A Monday noon, so every run draws the same pictures.
+private let now = ISO8601DateFormatter().date(from: "2026-10-26T12:00:00Z")!
 private let work = "/tmp/claudiostat-screenshots/.claude-work"
 
 /// One profile's readings: S resets in 1h13, W and F in 3d18h, so the hands on S's and W's rings are at 76% and 46%.
@@ -247,6 +243,7 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
     NSApp.applicationIconImage = NSImage(contentsOf: root.appending(path: "Icon/icon.png"))
     defaults.register(defaults: AppDelegate.settings)
     let app = AppDelegate()
+    app.dark = true  // the look that shows a reply is being written
     defer { NSStatusBar.system.removeStatusItem(app.item) }
 
     var gallery = "# ClaudioStat bar looks\n\nEvery look of the menu bar, dark on the left and light on the right. Made by `screenshots.sh`.\n"
@@ -273,6 +270,6 @@ private let work = "/tmp/claudiostat-screenshots/.claude-work"
         }
         gallery += "| \(look.name) | ![\(look.name)](\(file)) |\n"
     }
-    app.pulse?.invalidate()
+    app.blink?.invalidate()
     try gallery.write(to: out.appending(path: "README.md"), atomically: true, encoding: .utf8)
 }
